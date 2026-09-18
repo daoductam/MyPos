@@ -1,0 +1,93 @@
+- generic [active] [ref=f9e1]:
+  - generic [ref=f9e2]:
+    - generic [ref=f9e271]:
+      - complementary [ref=f9e283]:
+        - generic [ref=f9e284]:
+          - generic [ref=f9e285]: POS Pro
+          - navigation [ref=f9e292]:
+            - link "Bảng điều khiển" [ref=f9e293] [cursor=pointer]:
+              - /url: /super-admin/dashboard
+            - link "Cửa hàng" [ref=f9e300] [cursor=pointer]:
+              - /url: /super-admin/stores
+            - link "Gói đăng ký" [ref=f9e307] [cursor=pointer]:
+              - /url: /super-admin/subscriptions
+            - link "Yêu cầu chờ xử lý" [ref=f9e312] [cursor=pointer]:
+              - /url: /super-admin/requests
+            - link "Cài đặt" [ref=f9e317] [cursor=pointer]:
+              - /url: /super-admin/settings
+          - button "Đăng xuất" [ref=f9e323]
+      - generic [ref=f9e328]:
+        - banner [ref=f9e329]:
+          - generic [ref=f9e330]:
+            - textbox "Tìm kiếm cửa hàng, yêu cầu, hoặc cài đặt..." [ref=f9e335]
+            - generic [ref=f9e336]:
+              - button "Change language" [ref=f9e338]:
+                - generic [ref=f9e342]: 🇻🇳 Tiếng Việt
+              - button [ref=f9e343]
+              - button "Quản trị viên Siêu quản trị" [ref=f9e345]:
+                - generic [ref=f9e350]:
+                  - generic [ref=f9e351]: Quản trị viên
+                  - generic [ref=f9e352]: Siêu quản trị
+        - main [ref=f9e353]:
+          - generic [ref=f9e499]:
+            - generic [ref=f9e500]:
+              - heading "Cửa hàng" [level=2] [ref=f9e501]
+              - paragraph [ref=f9e502]: Xem và quản lý tất cả các cửa hàng đã đăng ký
+            - generic [ref=f9e503]:
+              - generic [ref=f9e505]:
+                - textbox "Tìm kiếm theo tên cửa hàng hoặc ID..." [ref=f9e510]
+                - combobox [ref=f9e511]:
+                  - generic: Tất cả trạng thái
+              - table [ref=f9e514]:
+                - rowgroup [ref=f9e515]:
+                  - row [ref=f9e516]:
+                    - columnheader "ID Cửa hàng" [ref=f9e517]
+                    - columnheader "Tên cửa hàng" [ref=f9e518]
+                    - columnheader "Chủ sở hữu" [ref=f9e519]
+                    - columnheader "Ngày đăng ký" [ref=f9e520]
+                    - columnheader "Trạng thái" [ref=f9e521]
+                    - columnheader "Hành động" [ref=f9e522]
+                - rowgroup [ref=f9e523]:
+                  - row [ref=f9e524]:
+                    - cell "1" [ref=f9e525]
+                    - cell "Tâm Coffee" [ref=f9e526]
+                    - cell "DAO DUC TAM" [ref=f9e527]
+                    - cell "4/5/2026" [ref=f9e528]
+                    - cell "Đang hoạt động" [ref=f9e529]
+                    - cell [ref=f9e531]:
+                      - button "Xem chi tiết" [ref=f9e532]
+                  - row [ref=f9e533]:
+                    - cell "2" [ref=f9e534]
+                    - cell "D Mart HN" [ref=f9e535]
+                    - cell "Store Admin" [ref=f9e536]
+                    - cell "6/28/2026" [ref=f9e537]
+                    - cell "Đang hoạt động" [ref=f9e538]
+                    - cell [ref=f9e540]:
+                      - button "Xem chi tiết" [ref=f9e541]
+                  - row [ref=f9e542]:
+                    - cell "52" [ref=f9e543]
+                    - cell "Tâm 5" [ref=f9e544]
+                    - cell "Tâm 1" [ref=f9e545]
+                    - cell "9/17/2026" [ref=f9e546]
+                    - cell "Chờ duyệt" [ref=f9e547]
+                    - cell [ref=f9e549]:
+                      - button "Xem chi tiết" [ref=f9e550]
+                  - row [ref=f9e551]:
+                    - cell "102" [ref=f9e552]
+                    - cell "tam 7" [ref=f9e553]
+                    - cell "tam7" [ref=f9e554]
+                    - cell "9/17/2026" [ref=f9e555]
+                    - cell "Chờ duyệt" [ref=f9e556]
+                    - cell [ref=f9e558]:
+                      - button "Xem chi tiết" [ref=f9e559]
+                  - row [ref=f9e560]:
+                    - cell "152" [ref=f9e561]
+                    - cell "E2E MiniMart" [ref=f9e562]
+                    - cell "E2E POS Owner" [ref=f9e563]
+                    - cell "9/18/2026" [ref=f9e564]
+                    - cell "Chờ duyệt" [ref=f9e565]
+                    - cell [ref=f9e567]:
+                      - button "Xem chi tiết" [ref=f9e568]
+    - region "Notifications (F8)":
+      - list
+  - generic [aria-hidden] [ref=f9e498]: "0"

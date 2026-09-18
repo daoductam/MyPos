@@ -1,0 +1,40 @@
+- generic [ref=f10e2]:
+  - generic [ref=f10e216]:
+    - button "Change language" [ref=f10e219]:
+      - generic [ref=f10e223]: 🇻🇳 Tiếng Việt
+    - generic [ref=f10e235]:
+      - generic [ref=f10e236]:
+        - link [ref=f10e237] [cursor=pointer]:
+          - /url: /
+          - heading "Chào mừng trở lại" [level=1] [ref=f10e243]
+        - paragraph [ref=f10e244]: Đăng nhập vào tài khoản của bạn để tiếp tục
+      - generic [ref=f10e245]:
+        - generic [ref=f10e246]:
+          - generic [ref=f10e247]:
+            - generic [ref=f10e248]: Email Address
+            - textbox "Email Address" [ref=f10e249]:
+              - /placeholder: Nhập email của bạn
+              - text: e2e.owner.20260918.1427@example.com
+          - generic [ref=f10e250]:
+            - generic [ref=f10e251]: Mật khẩu
+            - generic [ref=f10e252]:
+              - textbox "Mật khẩu" [ref=f10e253]:
+                - /placeholder: Nhập mật khẩu của bạn
+                - text: E2eOwner@123
+              - button [ref=f10e254]
+          - generic [ref=f10e258]:
+            - generic [ref=f10e259]:
+              - checkbox "Ghi nhớ đăng nhập" [ref=f10e260]
+              - generic [ref=f10e261]: Ghi nhớ đăng nhập
+            - button "Quên mật khẩu?" [ref=f10e262]
+          - button "Đăng nhập" [ref=f10e263]
+        - generic [ref=f10e264]: Hoặc tiếp tục với
+        - generic [ref=f10e269]:
+          - button "Google" [ref=f10e270]
+          - button "Facebook" [ref=f10e271]
+      - paragraph [ref=f10e273]:
+        - text: Chưa có tài khoản?
+        - link "Đăng ký tại đây" [ref=f10e274] [cursor=pointer]:
+          - /url: /auth/onboarding
+  - region "Notifications (F8)":
+    - list

@@ -1,0 +1,40 @@
+- generic [ref=f22e2]:
+  - generic [ref=f22e3]:
+    - button "Change language" [ref=f22e6]:
+      - generic [ref=f22e10]: 🇻🇳 Tiếng Việt
+    - generic [ref=f22e22]:
+      - generic [ref=f22e23]:
+        - link [ref=f22e24] [cursor=pointer]:
+          - /url: /
+          - heading "Chào mừng trở lại" [level=1] [ref=f22e30]
+        - paragraph [ref=f22e31]: Đăng nhập vào tài khoản của bạn để tiếp tục
+      - generic [ref=f22e32]:
+        - generic [ref=f22e33]:
+          - generic [ref=f22e34]:
+            - generic [ref=f22e35]: Email Address
+            - textbox "Email Address" [ref=f22e36]:
+              - /placeholder: Nhập email của bạn
+              - text: e2e.cashier.20260918.1427@example.com
+          - generic [ref=f22e37]:
+            - generic [ref=f22e38]: Mật khẩu
+            - generic [ref=f22e39]:
+              - textbox "Mật khẩu" [ref=f22e40]:
+                - /placeholder: Nhập mật khẩu của bạn
+                - text: Cashier@123
+              - button [ref=f22e41]
+          - generic [ref=f22e45]:
+            - generic [ref=f22e46]:
+              - checkbox "Ghi nhớ đăng nhập" [ref=f22e47]
+              - generic [ref=f22e48]: Ghi nhớ đăng nhập
+            - button "Quên mật khẩu?" [ref=f22e49]
+          - button "Đăng nhập" [ref=f22e50]
+        - generic [ref=f22e51]: Hoặc tiếp tục với
+        - generic [ref=f22e56]:
+          - button "Google" [ref=f22e57]
+          - button "Facebook" [ref=f22e58]
+      - paragraph [ref=f22e60]:
+        - text: Chưa có tài khoản?
+        - link "Đăng ký tại đây" [ref=f22e61] [cursor=pointer]:
+          - /url: /auth/onboarding
+  - region "Notifications (F8)":
+    - list

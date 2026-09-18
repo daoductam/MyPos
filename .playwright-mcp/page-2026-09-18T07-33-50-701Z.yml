@@ -1,0 +1,92 @@
+- generic [active] [ref=f7e1]:
+  - generic [ref=f7e2]:
+    - generic [ref=f7e3]:
+      - complementary [ref=f7e15]:
+        - generic [ref=f7e16]:
+          - generic [ref=f7e17]: E2E MiniMart
+          - navigation [ref=f7e24]:
+            - link "Bảng điều khiển" [ref=f7e25] [cursor=pointer]:
+              - /url: /store/dashboard
+            - link "Doanh số" [ref=f7e32] [cursor=pointer]:
+              - /url: /store/sales
+            - link "Sản phẩm" [ref=f7e37] [cursor=pointer]:
+              - /url: /store/products
+            - link "Kho hàng" [ref=f7e43] [cursor=pointer]:
+              - /url: /store/inventory
+            - link "Danh mục" [ref=f7e49] [cursor=pointer]:
+              - /url: /store/categories
+            - link "Chi nhánh" [ref=f7e54] [cursor=pointer]:
+              - /url: /store/branches
+            - link "Nhân viên" [ref=f7e60] [cursor=pointer]:
+              - /url: /store/employees
+            - link "Báo cáo" [ref=f7e67] [cursor=pointer]:
+              - /url: /store/reports
+            - link "Cảnh báo" [ref=f7e70] [cursor=pointer]:
+              - /url: /store/alerts
+          - generic [ref=f7e75]:
+            - link "Cài đặt" [ref=f7e76] [cursor=pointer]:
+              - /url: /store/settings
+            - link "Nâng cấp gói" [ref=f7e81] [cursor=pointer]:
+              - /url: /store/upgrade
+            - button "Đăng xuất" [ref=f7e86]
+      - generic [ref=f7e91]:
+        - banner [ref=f7e92]:
+          - generic [ref=f7e93]:
+            - textbox "Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng..." [ref=f7e98]
+            - generic [ref=f7e99]:
+              - button [ref=f7e100]
+              - button "vi Ngôn ngữ" [ref=f7e102]:
+                - generic [ref=f7e103]: vi
+                - generic [ref=f7e105]: Ngôn ngữ
+              - button "E2E POS Owner STORE ADMIN" [ref=f7e106]:
+                - generic [ref=f7e111]:
+                  - generic [ref=f7e112]: E2E POS Owner
+                  - generic [ref=f7e113]: STORE ADMIN
+        - main [ref=f7e114]:
+          - generic [ref=f7e115]:
+            - generic [ref=f7e116]:
+              - generic [ref=f7e117]:
+                - heading "Quản lý sản phẩm" [level=1] [ref=f7e118]
+                - paragraph [ref=f7e119]: Quản lý toàn bộ danh mục sản phẩm của cửa hàng.
+              - button "Thêm sản phẩm" [ref=f7e120]
+            - generic [ref=f7e121]:
+              - generic [ref=f7e122]:
+                - textbox "Tìm kiếm sản phẩm..." [ref=f7e127]
+                - button "Tìm kiếm" [disabled]
+              - button "Làm mới" [ref=f7e128]
+            - table [ref=f7e183]:
+              - rowgroup [ref=f7e184]:
+                - row [ref=f7e185]:
+                  - columnheader "ID" [ref=f7e186]
+                  - columnheader "Hình ảnh" [ref=f7e187]
+                  - columnheader "Sản phẩm" [ref=f7e188]
+                  - columnheader "Danh mục" [ref=f7e189]
+                  - columnheader "Giá" [ref=f7e190]
+                  - columnheader "Thao tác" [ref=f7e191]
+              - rowgroup [ref=f7e192]:
+                - row [ref=f7e193]:
+                  - cell "#153" [ref=f7e194]
+                  - cell [ref=f7e195]:
+                    - img "Sữa chua Vinamilk" [ref=f7e196]
+                  - cell "Sữa chua Vinamilk... Sữa chua Vinamilk hộp 100g" [ref=f7e197]:
+                    - generic [ref=f7e198]:
+                      - generic [ref=f7e199]: Sữa chua Vinamilk...
+                      - generic [ref=f7e200]: Sữa chua Vinamilk hộp 100g
+                  - cell "Sữa và đồ uống" [ref=f7e201]
+                  - cell "VNĐ 8000" [ref=f7e206]:
+                    - generic [ref=f7e207]:
+                      - generic [ref=f7e208]: VNĐ
+                      - text: "8000"
+                  - cell [ref=f7e209]:
+                    - generic [ref=f7e210]:
+                      - button [ref=f7e211]
+                      - button [ref=f7e212]
+                      - button [ref=f7e213]
+    - region "Notifications (F8)":
+      - list [ref=f7e215]:
+        - listitem [ref=f7e216]:
+          - generic [ref=f7e217]:
+            - generic [ref=f7e218]: Thành công
+            - generic [ref=f7e219]: Thêm sản phẩm thành công
+          - button [ref=f7e220]
+  - status [ref=f7e225]: Notification Thành côngThêm sản phẩm thành công

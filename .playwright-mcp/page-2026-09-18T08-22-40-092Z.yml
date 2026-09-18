@@ -1,0 +1,86 @@
+- generic [active] [ref=f18e1]:
+  - generic [ref=f18e2]:
+    - generic [ref=f18e1183]:
+      - complementary [ref=f18e1195]:
+        - generic [ref=f18e1196]:
+          - generic [ref=f18e1197]: E2E MiniMart
+          - navigation [ref=f18e1204]:
+            - link "Bảng điều khiển" [ref=f18e1205] [cursor=pointer]:
+              - /url: /store/dashboard
+            - link "Doanh số" [ref=f18e1212] [cursor=pointer]:
+              - /url: /store/sales
+            - link "Sản phẩm" [ref=f18e1217] [cursor=pointer]:
+              - /url: /store/products
+            - link "Kho hàng" [ref=f18e1223] [cursor=pointer]:
+              - /url: /store/inventory
+            - link "Danh mục" [ref=f18e1229] [cursor=pointer]:
+              - /url: /store/categories
+            - link "Chi nhánh" [ref=f18e1234] [cursor=pointer]:
+              - /url: /store/branches
+            - link "Nhân viên" [ref=f18e1240] [cursor=pointer]:
+              - /url: /store/employees
+            - link "Báo cáo" [ref=f18e1247] [cursor=pointer]:
+              - /url: /store/reports
+            - link "Cảnh báo" [ref=f18e1250] [cursor=pointer]:
+              - /url: /store/alerts
+          - generic [ref=f18e1255]:
+            - link "Cài đặt" [ref=f18e1256] [cursor=pointer]:
+              - /url: /store/settings
+            - button "Đăng xuất" [ref=f18e1261]
+      - generic [ref=f18e1266]:
+        - banner [ref=f18e1267]:
+          - generic [ref=f18e1268]:
+            - textbox "Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng..." [ref=f18e1273]
+            - generic [ref=f18e1274]:
+              - button [ref=f18e1275]
+              - button "vi Ngôn ngữ" [ref=f18e1277]:
+                - generic [ref=f18e1278]: vi
+                - generic [ref=f18e1280]: Ngôn ngữ
+              - button "E2E Store Manager STORE MANAGER" [ref=f18e1281]:
+                - generic [ref=f18e1286]:
+                  - generic [ref=f18e1287]: E2E Store Manager
+                  - generic [ref=f18e1288]: STORE MANAGER
+        - main [ref=f18e1289]:
+          - generic [ref=f18e1290]:
+            - generic [ref=f18e1291]:
+              - heading "Bảng điều khiển cửa hàng" [level=2] [ref=f18e1292]
+              - paragraph [ref=f18e1293]: Tổng quan về hiệu suất cửa hàng của bạn.
+            - generic [ref=f18e1294]:
+              - generic [ref=f18e1295]:
+                - generic [ref=f18e1299]: Tổng Thu Nhập
+                - generic [ref=f18e1303]:
+                  - generic [ref=f18e1304]: 16.800 ₫
+                  - paragraph [ref=f18e1305]: Tổng doanh thu tích lũy từ các chi nhánh
+              - generic [ref=f18e1306]:
+                - generic [ref=f18e1310]: Tổng Doanh Số
+                - generic [ref=f18e1316]:
+                  - generic [ref=f18e1317]: "2"
+                  - paragraph [ref=f18e1318]: Tổng số đơn đặt hàng đã thanh toán
+              - generic [ref=f18e1319]:
+                - generic [ref=f18e1323]: Khách Hàng Mới
+                - generic [ref=f18e1330]:
+                  - generic [ref=f18e1331]: "0"
+                  - paragraph [ref=f18e1332]: Khách hàng đăng ký thành viên
+              - generic [ref=f18e1333]:
+                - generic [ref=f18e1337]: Chi Nhánh Hoạt Động
+                - generic [ref=f18e1342]:
+                  - generic [ref=f18e1343]: "1"
+                  - paragraph [ref=f18e1344]: Số chi nhánh đang hoạt động
+            - generic [ref=f18e1345]:
+              - generic [ref=f18e1347]:
+                - generic [ref=f18e1348]: Xu hướng doanh số
+                - generic [ref=f18e1353]: Đang tải dữ liệu biểu đồ...
+              - generic [ref=f18e1357]:
+                - generic [ref=f18e1358]: Doanh số gần đây
+                - generic [ref=f18e1369]:
+                  - paragraph [ref=f18e1370]: Chưa có giao dịch gần đây
+                  - paragraph [ref=f18e1371]: Các đơn hàng mới thanh toán tại chi nhánh sẽ xuất hiện ở đây.
+    - region "Notifications (F8)":
+      - list [ref=f18e592]:
+        - listitem [ref=f18e1373]:
+          - generic [ref=f18e1374]:
+            - generic [ref=f18e1375]: Thành công
+            - generic [ref=f18e1376]: Đăng nhập thành công!
+          - button [ref=f18e1377]
+  - generic [aria-hidden] [ref=f18e745]: "0"
+  - status [ref=f18e1382]: Notification Thành côngĐăng nhập thành công!

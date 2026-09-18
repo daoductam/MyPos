@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/use-toast";
 import { createBranch, updateBranch } from "@/Redux Toolkit/features/branch/branchThunks";
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/utils/api";
 
 const BranchForm = ({ initialValues, onSubmit, onCancel, isEditing }) => {
   const { t } = useTranslation();
@@ -17,13 +18,12 @@ const BranchForm = ({ initialValues, onSubmit, onCancel, isEditing }) => {
   const validationSchema = Yup.object({
     name: Yup.string().required(t('storeModule.branches.validation.nameRequired')),
     address: Yup.string().required(t('storeModule.branches.validation.addressRequired')),
-    manager: Yup.string().nullable(),
     phone: Yup.string().required(t('storeModule.branches.validation.phoneRequired')),
   });
 
   const handleSubmit = async (values, { setSubmitting }) => {
     try {
-      const jwt = localStorage.getItem("jwt");
+      const jwt = getAccessToken();
       if (!store?.id) {
         toast({
           title: t('toast.error'),
@@ -61,7 +61,6 @@ const BranchForm = ({ initialValues, onSubmit, onCancel, isEditing }) => {
   const defaultValues = {
     name: initialValues?.name || "",
     address: initialValues?.address || "",
-    manager: initialValues?.manager || "",
     phone: initialValues?.phone || "",
   };
 
@@ -96,18 +95,6 @@ const BranchForm = ({ initialValues, onSubmit, onCancel, isEditing }) => {
               className="w-full pl-4 pr-4 py-3 border rounded-lg shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-400 bg-white/10 text-white placeholder-gray-400 border-white/20 hover:border-white/40"
             />
             <ErrorMessage name="address" component="div" className="text-red-400 text-sm" />
-          </div>
-
-          <div className="space-y-2">
-            <label htmlFor="manager" className="block text-sm font-medium text-gray-300">{t('storeModule.branches.form.manager')}</label>
-            <Field
-              as={Input}
-              id="manager"
-              name="manager"
-              placeholder={t('storeModule.branches.form.managerPlaceholder')}
-              className="w-full pl-4 pr-4 py-3 border rounded-lg shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-400 bg-white/10 text-white placeholder-gray-400 border-white/20 hover:border-white/40"
-            />
-            <ErrorMessage name="manager" component="div" className="text-red-400 text-sm" />
           </div>
 
           <div className="space-y-2">

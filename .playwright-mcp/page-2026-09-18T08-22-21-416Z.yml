@@ -1,0 +1,149 @@
+- generic [active] [ref=f18e1]:
+  - generic [ref=f18e2]:
+    - generic [ref=f18e805]:
+      - complementary [ref=f18e817]:
+        - generic [ref=f18e818]:
+          - generic [ref=f18e819]: Quản trị chi nhánh
+          - generic [ref=f18e826]:
+            - heading "E2E Cầu Giấy" [level=3] [ref=f18e827]
+            - paragraph [ref=f18e828]: 456 Cầu Giấy, Hà Nội
+          - navigation [ref=f18e829]:
+            - list [ref=f18e830]:
+              - listitem [ref=f18e831]:
+                - link [ref=f18e832] [cursor=pointer]:
+                  - /url: /branch/dashboard
+              - listitem [ref=f18e839]:
+                - link [ref=f18e840] [cursor=pointer]:
+                  - /url: /branch/orders
+              - listitem [ref=f18e845]:
+                - link [ref=f18e846] [cursor=pointer]:
+                  - /url: /branch/refunds
+              - listitem [ref=f18e853]:
+                - link [ref=f18e854] [cursor=pointer]:
+                  - /url: /branch/transactions
+              - listitem [ref=f18e858]:
+                - link [ref=f18e859] [cursor=pointer]:
+                  - /url: /branch/inventory
+              - listitem [ref=f18e865]:
+                - link [ref=f18e866] [cursor=pointer]:
+                  - /url: /branch/employees
+              - listitem [ref=f18e873]:
+                - link [ref=f18e874] [cursor=pointer]:
+                  - /url: /branch/customers
+              - listitem [ref=f18e880]:
+                - link [ref=f18e881] [cursor=pointer]:
+                  - /url: /branch/reports
+              - listitem [ref=f18e886]:
+                - link [ref=f18e887] [cursor=pointer]:
+                  - /url: /branch/settings
+          - button "Đăng xuất" [ref=f18e893]
+      - generic [ref=f18e894]:
+        - banner [ref=f18e895]:
+          - generic [ref=f18e896]:
+            - generic [ref=f18e897]:
+              - heading "E2E Cầu Giấy" [level=1] [ref=f18e898]
+              - paragraph [ref=f18e899]: Friday, September 18, 2026
+            - generic [ref=f18e900]:
+              - button "3" [ref=f18e901]
+              - generic [ref=f18e908]:
+                - paragraph [ref=f18e909]: E2E Branch Admin
+                - paragraph [ref=f18e910]: e2e.admin.20260918.1427@example.com
+        - main [ref=f18e911]:
+          - generic [ref=f18e912]:
+            - generic [ref=f18e913]:
+              - heading "Bảng điều khiển chi nhánh" [level=1] [ref=f18e914]
+              - paragraph [ref=f18e915]: E2E Cầu Giấy
+            - generic [ref=f18e916]:
+              - generic [ref=f18e920]:
+                - paragraph [ref=f18e921]: Doanh số hôm nay
+                - heading "16.800 ₫" [level=3] [ref=f18e922]
+                - paragraph [ref=f18e923]: 0.00%
+              - generic [ref=f18e930]:
+                - paragraph [ref=f18e931]: Tổng đơn hàng
+                - heading "2" [level=3] [ref=f18e932]
+                - paragraph [ref=f18e933]: 0.00%
+              - generic [ref=f18e941]:
+                - paragraph [ref=f18e942]: Nhân viên hoạt động
+                - heading "1" [level=3] [ref=f18e943]
+                - paragraph [ref=f18e944]: 0.00%
+              - generic [ref=f18e954]:
+                - paragraph [ref=f18e955]: Sắp hết hàng
+                - heading "0" [level=3] [ref=f18e956]
+                - paragraph [ref=f18e957]: "-100.00%"
+            - generic [ref=f18e963]:
+              - generic [ref=f18e964]: Chi tiết thanh toán
+              - generic [ref=f18e968]:
+                - generic [ref=f18e969]: CASH
+                - generic [ref=f18e974]:
+                  - generic [ref=f18e977]: 16.800 ₫
+                  - generic [ref=f18e978]: 100%
+                  - generic [ref=f18e979]: (2 txns)
+            - generic [ref=f18e980]:
+              - generic [ref=f18e981]:
+                - generic [ref=f18e982]: Doanh số hàng ngày
+                - application [ref=f18e988]:
+                  - generic [ref=f18e993]:
+                    - generic [ref=f18e994]:
+                      - generic [ref=f18e995]: 2026-09-12
+                      - generic [ref=f18e997]: 2026-09-13
+                      - generic [ref=f18e999]: 2026-09-14
+                      - generic [ref=f18e1001]: 2026-09-15
+                      - generic [ref=f18e1003]: 2026-09-16
+                      - generic [ref=f18e1005]: 2026-09-17
+                      - generic [ref=f18e1007]: 2026-09-18
+                    - generic [ref=f18e1009]:
+                      - generic [ref=f18e1010]: 0 ₫
+                      - generic [ref=f18e1012]: 4.500 ₫
+                      - generic [ref=f18e1014]: 9.000 ₫
+                      - generic [ref=f18e1016]: 13.500 ₫
+                      - generic [ref=f18e1018]: 18.000 ₫
+              - generic [ref=f18e1020]:
+                - generic [ref=f18e1021]: Hiệu suất sản phẩm
+                - generic [ref=f18e1026]:
+                  - generic [ref=f18e1027]: Sữa chua Vinamilk
+                  - application [ref=f18e1031]
+            - generic [ref=f18e1032]:
+              - generic [ref=f18e1033]:
+                - generic [ref=f18e1034]:
+                  - generic [ref=f18e1035]: Hiệu suất thu ngân
+                  - generic [ref=f18e1036]: Top 5 thu ngân
+                - application [ref=f18e1045]:
+                  - generic [ref=f18e1050]:
+                    - generic [ref=f18e1051]:
+                      - generic [ref=f18e1052]: 0 ₫
+                      - generic [ref=f18e1054]: 4.500 ₫
+                      - generic [ref=f18e1056]: 9.000 ₫
+                      - generic [ref=f18e1058]: 13.500 ₫
+                      - generic [ref=f18e1060]: 18.000 ₫
+                    - generic [ref=f18e1062]: E2ECashier
+              - generic [ref=f18e1065]:
+                - generic [ref=f18e1066]: Đơn hàng gần đây
+                - table [ref=f18e1071]:
+                  - rowgroup [ref=f18e1072]:
+                    - row [ref=f18e1073]:
+                      - columnheader "Mã đơn hàng" [ref=f18e1074]
+                      - columnheader "Khách hàng" [ref=f18e1075]
+                      - columnheader "Số tiền" [ref=f18e1076]
+                      - columnheader "Trạng thái" [ref=f18e1077]
+                      - columnheader "Thời gian" [ref=f18e1078]
+                  - rowgroup [ref=f18e1079]:
+                    - row [ref=f18e1080]:
+                      - cell "8" [ref=f18e1081]
+                      - cell "—" [ref=f18e1082]
+                      - cell "8.800 ₫" [ref=f18e1083]
+                      - cell "REFUNDED" [ref=f18e1084]
+                      - cell "15:01 18 thg 9, 2026" [ref=f18e1086]
+                    - row [ref=f18e1087]:
+                      - cell "7" [ref=f18e1088]
+                      - cell "—" [ref=f18e1089]
+                      - cell "8.000 ₫" [ref=f18e1090]
+                      - cell "REFUNDED" [ref=f18e1091]
+                      - cell "14:54 18 thg 9, 2026" [ref=f18e1093]
+    - region "Notifications (F8)":
+      - list [ref=f18e592]:
+        - listitem [ref=f18e1095]:
+          - generic [ref=f18e1096]:
+            - generic [ref=f18e1097]: Thành công
+            - generic [ref=f18e1098]: Đăng nhập thành công!
+          - button [ref=f18e1099]
+  - generic [aria-hidden] [ref=f18e745]: "0"

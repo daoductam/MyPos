@@ -1,9 +1,9 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import api from "@/utils/api";
+import api, { getAccessToken } from "@/utils/api";
 
 
 const getAuthToken = () => {
-  const token = localStorage.getItem('jwt');
+  const token = getAccessToken();
   if (!token) {
     throw new Error('No JWT token found');
   }

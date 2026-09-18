@@ -1,0 +1,86 @@
+- generic [ref=f18e2]:
+  - generic [ref=f18e422]:
+    - complementary [ref=f18e434]:
+      - generic [ref=f18e435]:
+        - generic [ref=f18e436]: Quản lý chi nhánh
+        - navigation [ref=f18e443]:
+          - list [ref=f18e444]:
+            - listitem [ref=f18e445]:
+              - link [ref=f18e446] [cursor=pointer]:
+                - /url: /branch/dashboard
+            - listitem [ref=f18e453]:
+              - link [ref=f18e454] [cursor=pointer]:
+                - /url: /branch/orders
+            - listitem [ref=f18e459]:
+              - link [ref=f18e460] [cursor=pointer]:
+                - /url: /branch/refunds
+            - listitem [ref=f18e467]:
+              - link [ref=f18e468] [cursor=pointer]:
+                - /url: /branch/transactions
+            - listitem [ref=f18e472]:
+              - link [ref=f18e473] [cursor=pointer]:
+                - /url: /branch/inventory
+            - listitem [ref=f18e479]:
+              - link [ref=f18e480] [cursor=pointer]:
+                - /url: /branch/employees
+            - listitem [ref=f18e487]:
+              - link [ref=f18e488] [cursor=pointer]:
+                - /url: /branch/customers
+            - listitem [ref=f18e494]:
+              - link [ref=f18e495] [cursor=pointer]:
+                - /url: /branch/reports
+            - listitem [ref=f18e500]:
+              - link [ref=f18e501] [cursor=pointer]:
+                - /url: /branch/settings
+        - button "Đăng xuất" [ref=f18e507]
+    - generic [ref=f18e508]:
+      - banner [ref=f18e509]:
+        - generic [ref=f18e510]:
+          - generic [ref=f18e511]:
+            - heading "Branch Dashboard" [level=1] [ref=f18e512]
+            - paragraph [ref=f18e513]: Friday, September 18, 2026
+          - generic [ref=f18e514]:
+            - button "3" [ref=f18e515]
+            - generic [ref=f18e522]:
+              - paragraph [ref=f18e523]: E2E Branch Manager
+              - paragraph [ref=f18e524]: e2e.manager.20260918.1427@example.com
+      - main [ref=f18e525]:
+        - generic [ref=f18e526]:
+          - generic [ref=f18e527]:
+            - heading "Bảng điều khiển chi nhánh" [level=1] [ref=f18e528]
+            - paragraph [ref=f18e529]: Loading branch...
+          - generic [ref=f18e530]: auth.noData
+          - generic [ref=f18e532]:
+            - generic [ref=f18e533]: Chi tiết thanh toán
+            - generic [ref=f18e535]: No data available
+          - generic [ref=f18e538]:
+            - generic [ref=f18e539]:
+              - generic [ref=f18e540]: Doanh số hàng ngày
+              - application [ref=f18e546]
+            - generic [ref=f18e551]:
+              - generic [ref=f18e552]: Hiệu suất sản phẩm
+              - application [ref=f18e558]
+          - generic [ref=f18e559]:
+            - generic [ref=f18e560]:
+              - generic [ref=f18e561]:
+                - generic [ref=f18e562]: Hiệu suất thu ngân
+                - generic [ref=f18e563]: Top 5 thu ngân
+              - application [ref=f18e572]
+            - generic [ref=f18e577]:
+              - generic [ref=f18e578]: Đơn hàng gần đây
+              - table [ref=f18e583]:
+                - rowgroup [ref=f18e584]:
+                  - row [ref=f18e585]:
+                    - columnheader "Mã đơn hàng" [ref=f18e586]
+                    - columnheader "Khách hàng" [ref=f18e587]
+                    - columnheader "Số tiền" [ref=f18e588]
+                    - columnheader "Trạng thái" [ref=f18e589]
+                    - columnheader "Thời gian" [ref=f18e590]
+                - rowgroup
+  - region "Notifications (F8)":
+    - list [ref=f18e592]:
+      - listitem [ref=f18e593]:
+        - generic [ref=f18e594]:
+          - generic [ref=f18e595]: Thành công
+          - generic [ref=f18e596]: Đăng nhập thành công!
+        - button [ref=f18e597]

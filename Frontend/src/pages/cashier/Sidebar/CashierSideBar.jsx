@@ -9,6 +9,7 @@ import { Separator } from "@/components/ui/separator";
 import { logout } from "../../../Redux Toolkit/features/user/userThunks";
 import BranchInfo from "./BranchInfo";
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/utils/api";
 
 const CashierSideBar = ({ navItems, onClose }) => {
   const { t, i18n } = useTranslation();
@@ -23,7 +24,7 @@ const CashierSideBar = ({ navItems, onClose }) => {
       dispatch(
         getBranchById({
           id: userProfile.branchId,
-          jwt: localStorage.getItem("jwt"),
+          jwt: getAccessToken(),
         })
       );
       

@@ -33,10 +33,12 @@ import { paymentMethods } from "../payment/data";
 
 import { handleDownloadOrderPDF } from "./pdf/pdfUtils";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
 const OrderHistoryPage = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { toast } = useToast();
   const { userProfile } = useSelector((state) => state.user);
   const { orders, loading, error } = useSelector((state) => state.order);
@@ -135,11 +137,7 @@ const OrderHistoryPage = () => {
   };
 
   const handleInitiateReturn = (order) => {
-    // In a real app, this would navigate to the return page with the order pre-selected
-    toast({
-      title: t('dashboard.cashier.orderHistory.toast.initiatingReturn'),
-      description: t('dashboard.cashier.orderHistory.toast.initiatingReturnDesc', { id: order.id }),
-    });
+    navigate('/cashier/returns', { state: { order } });
   };
 
   

@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/utils/api";
 
 const EmployeeForm = ({ initialData, onSubmit, roles }) => {
   const { t } = useTranslation();
@@ -43,7 +44,7 @@ const EmployeeForm = ({ initialData, onSubmit, roles }) => {
     dispatch(
       getAllBranchesByStore({
         storeId: store?.id,
-        jwt: localStorage.getItem("jwt"),
+        jwt: getAccessToken(),
       })
     );
   }, [dispatch, store?.id]);

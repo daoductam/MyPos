@@ -1,0 +1,122 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - complementary:
+        - generic:
+          - generic: E2E MiniMart
+          - navigation:
+            - link:
+              - /url: /store/dashboard
+              - generic: Bảng điều khiển
+            - link:
+              - /url: /store/sales
+              - generic: Doanh số
+            - link:
+              - /url: /store/products
+              - generic: Sản phẩm
+            - link:
+              - /url: /store/inventory
+              - generic: Kho hàng
+            - link:
+              - /url: /store/categories
+              - generic: Danh mục
+            - link:
+              - /url: /store/branches
+              - generic: Chi nhánh
+            - link:
+              - /url: /store/employees
+              - generic: Nhân viên
+            - link:
+              - /url: /store/reports
+              - generic: Báo cáo
+            - link:
+              - /url: /store/alerts
+              - generic: Cảnh báo
+          - generic:
+            - link:
+              - /url: /store/settings
+              - generic: Cài đặt
+            - link:
+              - /url: /store/upgrade
+              - generic: Nâng cấp gói
+            - button:
+              - generic: Đăng xuất
+      - generic:
+        - banner:
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng...
+            - generic:
+              - button
+              - button:
+                - generic: vi
+                - generic: Ngôn ngữ
+              - button:
+                - generic:
+                  - generic: E2E POS Owner
+                  - generic: STORE ADMIN
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Quản lý sản phẩm
+                - paragraph: Quản lý toàn bộ danh mục sản phẩm của cửa hàng.
+              - button: Thêm sản phẩm
+            - generic:
+              - generic:
+                - generic:
+                  - textbox:
+                    - /placeholder: Tìm kiếm sản phẩm...
+                - button [disabled]: Tìm kiếm
+              - button: Làm mới
+            - generic:
+              - generic:
+                - generic:
+                  - heading [level=3]: Không tìm thấy sản phẩm nào
+                  - paragraph: Thêm sản phẩm đầu tiên để bắt đầu.
+    - list
+  - dialog [aria-hidden]:
+    - generic:
+      - heading [level=2]: Thêm sản phẩm mới
+      - paragraph: Nhập thông tin cho sản phẩm mới.
+    - generic:
+      - generic:
+        - generic: URL Hình ảnh
+        - textbox:
+          - /placeholder: Dán URL hình ảnh
+      - generic:
+        - generic: Tên sản phẩm
+        - textbox:
+          - /placeholder: Nhập tên sản phẩm
+      - generic:
+        - generic: Mã SKU
+        - textbox:
+          - /placeholder: Nhập mã SKU
+      - generic:
+        - generic: Thương hiệu
+        - textbox:
+          - /placeholder: Nhập thương hiệu
+      - generic:
+        - generic: Danh mục
+        - combobox [expanded]:
+          - generic: Chọn danh mục
+        - combobox [aria-hidden]
+      - generic:
+        - generic:
+          - generic: Giá gốc (MRP)
+          - spinbutton
+        - generic:
+          - generic: Giá bán
+          - spinbutton
+      - generic:
+        - generic: Mô tả
+        - textbox:
+          - /placeholder: Nhập mô tả sản phẩm
+      - generic:
+        - button: Hủy
+        - button: Thêm Sản phẩm
+    - button:
+      - generic: Close
+  - listbox [ref=f7e178]:
+    - option "Sữa và đồ uống" [active] [ref=f7e179]

@@ -7,6 +7,7 @@ import { searchProducts } from "@/Redux Toolkit/features/product/productThunks";
 import { useSelector } from "react-redux";
 
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/utils/api";
 
 const ProductSearch = ({ onSearch }) => {
   const { t } = useTranslation();
@@ -21,7 +22,7 @@ const ProductSearch = ({ onSearch }) => {
 
     setIsSearching(true);
     try {
-      const token = localStorage.getItem("jwt");
+      const token = getAccessToken();
       const results = await dispatch(
         searchProducts({ query: searchQuery, storeId: store.id, token })
       ).unwrap();

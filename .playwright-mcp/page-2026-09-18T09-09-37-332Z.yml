@@ -1,0 +1,128 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - complementary:
+        - generic:
+          - generic: E2E MiniMart
+          - navigation:
+            - link:
+              - /url: /store/dashboard
+              - generic: Bảng điều khiển
+            - link:
+              - /url: /store/sales
+              - generic: Doanh số
+            - link:
+              - /url: /store/products
+              - generic: Sản phẩm
+            - link:
+              - /url: /store/inventory
+              - generic: Kho hàng
+            - link:
+              - /url: /store/categories
+              - generic: Danh mục
+            - link:
+              - /url: /store/branches
+              - generic: Chi nhánh
+            - link:
+              - /url: /store/employees
+              - generic: Nhân viên
+            - link:
+              - /url: /store/reports
+              - generic: Báo cáo
+            - link:
+              - /url: /store/alerts
+              - generic: Cảnh báo
+          - generic:
+            - link:
+              - /url: /store/settings
+              - generic: Cài đặt
+            - link:
+              - /url: /store/upgrade
+              - generic: Nâng cấp gói
+            - button:
+              - generic: Đăng xuất
+      - generic:
+        - banner:
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng...
+            - generic:
+              - button
+              - button:
+                - generic: vi
+                - generic: Ngôn ngữ
+              - button:
+                - generic:
+                  - generic: E2E POS Owner
+                  - generic: STORE ADMIN
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Kho hàng
+                - paragraph: Quản lý số lượng tồn kho sản phẩm theo từng chi nhánh của cửa hàng.
+              - generic:
+                - generic:
+                  - generic: "Chi nhánh:"
+                  - combobox:
+                    - generic: E2E Cầu Giấy
+                - button: Thêm sản phẩm mới
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - searchbox
+                  - generic:
+                    - combobox:
+                      - generic: Tất cả danh mục
+                  - generic:
+                    - heading [level=3]: "Tồn kho:"
+                    - paragraph: "53"
+            - generic:
+              - generic:
+                - generic:
+                  - table:
+                    - rowgroup:
+                      - row:
+                        - columnheader: SKU
+                        - columnheader: Sản phẩm
+                        - columnheader: Tồn kho
+                        - columnheader: Danh mục
+                        - columnheader: Thao tác
+                    - rowgroup:
+                      - row:
+                        - cell: SUA-VNM-001
+                        - cell: Sữa chua Vinamilk...
+                        - cell: "52"
+                        - cell: Sữa và đồ uống
+                        - cell:
+                          - button
+                      - row:
+                        - cell: SUA-VNM-001
+                        - cell: Sữa chua Vinamilk...
+                        - cell: "1"
+                        - cell: Sữa và đồ uống
+                        - cell:
+                          - button
+    - list:
+      - listitem [ref=f8e188]:
+        - generic [ref=f8e189]:
+          - generic [ref=f8e190]: Thành công
+          - generic [ref=f8e191]: Đã thêm tồn kho
+        - button [ref=f8e192]
+  - dialog [ref=f8e171]:
+    - heading "Thêm sản phẩm mới" [level=2] [ref=f8e173]
+    - generic [ref=f8e174]:
+      - generic [ref=f8e175]:
+        - text: Sản phẩm
+        - combobox [ref=f8e176]:
+          - generic: Tìm kiếm sản phẩm...
+      - generic [ref=f8e177]:
+        - text: Tồn kho
+        - spinbutton "Tồn kho" [ref=f8e178]: "1"
+    - generic [ref=f8e179]:
+      - button "Hủy" [ref=f8e180]
+      - button "Thêm sản phẩm mới" [active] [ref=f8e181]
+    - button "Close" [ref=f8e182]
+  - status

@@ -32,6 +32,15 @@ const inventorySlice = createSlice({
       })
       .addCase(createInventory.fulfilled, (state, action) => {
         state.loading = false;
+        // The backend upserts by branch/product. Replace any stale duplicate
+        // rows in the current client state before adding the canonical row.
+        state.inventories = state.inventories.filter(
+          (inventory) =>
+            !(
+              inventory.branchId === action.payload.branchId &&
+              inventory.productId === action.payload.productId
+            )
+        );
         state.inventories.push(action.payload);
       })
       .addCase(createInventory.rejected, (state, action) => {

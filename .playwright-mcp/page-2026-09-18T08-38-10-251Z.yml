@@ -1,0 +1,47 @@
+- generic [active] [ref=f21e1]:
+  - generic [ref=f21e2]:
+    - generic [ref=f21e3]:
+      - button "Change language" [ref=f21e6]:
+        - generic [ref=f21e10]: 🇻🇳 Tiếng Việt
+      - generic [ref=f21e22]:
+        - generic [ref=f21e23]:
+          - link [ref=f21e24] [cursor=pointer]:
+            - /url: /
+            - heading "Chào mừng trở lại" [level=1] [ref=f21e30]
+          - paragraph [ref=f21e31]: Đăng nhập vào tài khoản của bạn để tiếp tục
+        - generic [ref=f21e32]:
+          - generic [ref=f21e33]:
+            - generic [ref=f21e34]:
+              - generic [ref=f21e35]: Email Address
+              - textbox "Email Address" [ref=f21e36]:
+                - /placeholder: Nhập email của bạn
+                - text: e2e.cashier.20260918.1427@example.com
+            - generic [ref=f21e37]:
+              - generic [ref=f21e38]: Mật khẩu
+              - generic [ref=f21e39]:
+                - textbox "Mật khẩu" [ref=f21e40]:
+                  - /placeholder: Nhập mật khẩu của bạn
+                  - text: Cashier@123
+                - button [ref=f21e41]
+            - generic [ref=f21e45]:
+              - generic [ref=f21e46]:
+                - checkbox "Ghi nhớ đăng nhập" [ref=f21e47]
+                - generic [ref=f21e48]: Ghi nhớ đăng nhập
+              - button "Quên mật khẩu?" [ref=f21e49]
+            - button "Đăng nhập" [ref=f21e50]
+          - generic [ref=f21e51]: Hoặc tiếp tục với
+          - generic [ref=f21e56]:
+            - button "Google" [ref=f21e57]
+            - button "Facebook" [ref=f21e58]
+        - paragraph [ref=f21e60]:
+          - text: Chưa có tài khoản?
+          - link "Đăng ký tại đây" [ref=f21e61] [cursor=pointer]:
+            - /url: /auth/onboarding
+    - region "Notifications (F8)":
+      - list [ref=f21e63]:
+        - listitem [ref=f21e64]:
+          - generic [ref=f21e65]:
+            - generic [ref=f21e66]: Lỗi
+            - generic [ref=f21e67]: Login failed
+          - button [ref=f21e68]
+  - status [ref=f21e73]: Notification LỗiLogin failed

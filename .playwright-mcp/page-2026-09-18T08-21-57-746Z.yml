@@ -1,0 +1,42 @@
+- generic [active] [ref=f18e1]:
+  - generic [ref=f18e2]:
+    - generic [ref=f18e746]:
+      - button "Change language" [ref=f18e749]:
+        - generic [ref=f18e753]: 🇻🇳 Tiếng Việt
+      - generic [ref=f18e765]:
+        - generic [ref=f18e766]:
+          - link [ref=f18e767] [cursor=pointer]:
+            - /url: /
+            - heading "Chào mừng trở lại" [level=1] [ref=f18e773]
+          - paragraph [ref=f18e774]: Đăng nhập vào tài khoản của bạn để tiếp tục
+        - generic [ref=f18e775]:
+          - generic [ref=f18e776]:
+            - generic [ref=f18e777]:
+              - generic [ref=f18e778]: Email Address
+              - textbox "Email Address" [ref=f18e779]:
+                - /placeholder: Nhập email của bạn
+                - text: e2e.manager.20260918.1427@example.com
+            - generic [ref=f18e780]:
+              - generic [ref=f18e781]: Mật khẩu
+              - generic [ref=f18e782]:
+                - textbox "Mật khẩu" [ref=f18e783]:
+                  - /placeholder: Nhập mật khẩu của bạn
+                  - text: Manager@123
+                - button [ref=f18e784]
+            - generic [ref=f18e788]:
+              - generic [ref=f18e789]:
+                - checkbox "Ghi nhớ đăng nhập" [ref=f18e790]
+                - generic [ref=f18e791]: Ghi nhớ đăng nhập
+              - button "Quên mật khẩu?" [ref=f18e792]
+            - button "Đăng nhập" [ref=f18e793]
+          - generic [ref=f18e794]: Hoặc tiếp tục với
+          - generic [ref=f18e799]:
+            - button "Google" [ref=f18e800]
+            - button "Facebook" [ref=f18e801]
+        - paragraph [ref=f18e803]:
+          - text: Chưa có tài khoản?
+          - link "Đăng ký tại đây" [ref=f18e804] [cursor=pointer]:
+            - /url: /auth/onboarding
+    - region "Notifications (F8)":
+      - list
+  - generic [aria-hidden] [ref=f18e745]: 2026-09-12

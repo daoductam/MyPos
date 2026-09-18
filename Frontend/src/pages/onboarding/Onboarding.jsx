@@ -49,7 +49,7 @@ const Onboarding = () => {
               const storeRes = await dispatch(getStoreByAdmin(token)).unwrap();
               if (storeRes && storeRes.id) {
                 // Store exists, redirect to dashboard or show message
-                navigate('/');
+                navigate('/store');
                 return;
               } else {
                 // No store, skip to store details
@@ -123,7 +123,7 @@ const Onboarding = () => {
           
         })).unwrap();
         // On success, redirect or show success
-        navigate('/');
+        navigate('/store');
       } catch (err) {
         setLocalError(err || 'Store creation failed');
       }
@@ -328,7 +328,7 @@ const Onboarding = () => {
             <div className="mt-6 text-center">
               <p className="text-sm text-gray-400">
                 {t('onboarding.alreadyAccount')}{' '}
-                <a href="/login" className="font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
+                <a href="/auth/login" className="font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
                   {t('onboarding.signInHere')}
                 </a>
               </p>

@@ -83,6 +83,7 @@ public class StoreController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<List<StoreDTO>> getAllStores(
             @RequestParam(required = false) StoreStatus status
     ) {
@@ -90,6 +91,7 @@ public class StoreController {
     }
 
     @PutMapping("/{storeId}/moderate")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public StoreDTO moderateStore(
             @PathVariable Long storeId,
             @RequestParam StoreStatus action

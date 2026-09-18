@@ -1,0 +1,47 @@
+- generic [active] [ref=f13e1]:
+  - generic [ref=f13e2]:
+    - generic [ref=f13e5]:
+      - button "Change language" [ref=f13e8]:
+        - generic [ref=f13e12]: 🇻🇳 Tiếng Việt
+      - generic [ref=f13e24]:
+        - generic [ref=f13e25]:
+          - link [ref=f13e26] [cursor=pointer]:
+            - /url: /
+            - heading "Chào mừng trở lại" [level=1] [ref=f13e32]
+          - paragraph [ref=f13e33]: Đăng nhập vào tài khoản của bạn để tiếp tục
+        - generic [ref=f13e34]:
+          - generic [ref=f13e35]:
+            - generic [ref=f13e36]:
+              - generic [ref=f13e37]: Email Address
+              - textbox "Email Address" [ref=f13e38]:
+                - /placeholder: Nhập email của bạn
+                - text: e2e.owner.20260918.1427@example.com
+            - generic [ref=f13e39]:
+              - generic [ref=f13e40]: Mật khẩu
+              - generic [ref=f13e41]:
+                - textbox "Mật khẩu" [ref=f13e42]:
+                  - /placeholder: Nhập mật khẩu của bạn
+                  - text: E2eOwner@123
+                - button [ref=f13e43]
+            - generic [ref=f13e47]:
+              - generic [ref=f13e48]:
+                - checkbox "Ghi nhớ đăng nhập" [ref=f13e49]
+                - generic [ref=f13e50]: Ghi nhớ đăng nhập
+              - button "Quên mật khẩu?" [ref=f13e51]
+            - button "Đăng nhập" [ref=f13e52]
+          - generic [ref=f13e53]: Hoặc tiếp tục với
+          - generic [ref=f13e58]:
+            - button "Google" [ref=f13e59]
+            - button "Facebook" [ref=f13e60]
+        - paragraph [ref=f13e62]:
+          - text: Chưa có tài khoản?
+          - link "Đăng ký tại đây" [ref=f13e63] [cursor=pointer]:
+            - /url: /auth/onboarding
+    - region "Notifications (F8)":
+      - list [ref=f13e65]:
+        - listitem [ref=f13e66]:
+          - generic [ref=f13e67]:
+            - generic [ref=f13e68]: Lỗi
+            - generic [ref=f13e69]: Login failed
+          - button [ref=f13e70]
+  - status [ref=f13e75]: Notification LỗiLogin failed

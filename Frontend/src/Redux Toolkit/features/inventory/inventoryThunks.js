@@ -1,11 +1,11 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import api from '@/utils/api';
+import api, { getAccessToken } from '@/utils/api';
 
 // 🔹 Create inventory
 export const createInventory = createAsyncThunk(
   'inventory/create',
   async (dto, { rejectWithValue }) => {
-    const token = localStorage.getItem('jwt');
+    const token = getAccessToken();
     const config = {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -26,7 +26,7 @@ export const createInventory = createAsyncThunk(
 export const updateInventory = createAsyncThunk(
   'inventory/update',
   async ({ id, dto }, { rejectWithValue }) => {
-    const token = localStorage.getItem('jwt');
+    const token = getAccessToken();
     const config = {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -47,7 +47,7 @@ export const updateInventory = createAsyncThunk(
 export const deleteInventory = createAsyncThunk(
   'inventory/delete',
   async (id, { rejectWithValue }) => {
-    const token = localStorage.getItem('jwt');
+    const token = getAccessToken();
      const config = {
        headers: {
          Authorization: `Bearer ${token}`,
@@ -68,7 +68,7 @@ export const deleteInventory = createAsyncThunk(
 export const getInventoryById = createAsyncThunk(
   'inventory/getById',
   async (id, { rejectWithValue }) => {
-    const token = localStorage.getItem('jwt');
+    const token = getAccessToken();
     const config = {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -89,7 +89,7 @@ export const getInventoryById = createAsyncThunk(
 export const getInventoryByBranch = createAsyncThunk(
   'inventory/getByBranch',
   async (branchId, { rejectWithValue }) => {
-    const token = localStorage.getItem('jwt');
+    const token = getAccessToken();
     const config = {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -110,7 +110,7 @@ export const getInventoryByBranch = createAsyncThunk(
 export const getInventoryByProduct = createAsyncThunk(
   'inventory/getByProduct',
   async (productId, { rejectWithValue }) => {
-    const token = localStorage.getItem('jwt');
+    const token = getAccessToken();
     const config = {
       headers: {
         Authorization: `Bearer ${token}`,

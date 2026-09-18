@@ -1,9 +1,9 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import api from '@/utils/api';
+import api, { getAccessToken } from '@/utils/api';
 
 // Helper function to get JWT token
 const getAuthToken = () => {
-  const token = localStorage.getItem('jwt');
+  const token = getAccessToken();
   if (!token) {
     throw new Error('No JWT token found');
   }
@@ -113,4 +113,4 @@ export const getPaymentBreakdown = createAsyncThunk(
       return rejectWithValue(err.response?.data?.message || 'Failed to fetch payment breakdown');
     }
   }
-); 
+);

@@ -1,0 +1,94 @@
+- generic [ref=f18e2]:
+  - generic [ref=f18e3]:
+    - complementary [ref=f18e15]:
+      - generic [ref=f18e16]:
+        - generic [ref=f18e17]: E2E MiniMart
+        - navigation [ref=f18e24]:
+          - link "Bảng điều khiển" [ref=f18e25] [cursor=pointer]:
+            - /url: /store/dashboard
+          - link "Doanh số" [ref=f18e32] [cursor=pointer]:
+            - /url: /store/sales
+          - link "Sản phẩm" [ref=f18e37] [cursor=pointer]:
+            - /url: /store/products
+          - link "Kho hàng" [ref=f18e43] [cursor=pointer]:
+            - /url: /store/inventory
+          - link "Danh mục" [ref=f18e49] [cursor=pointer]:
+            - /url: /store/categories
+          - link "Chi nhánh" [ref=f18e54] [cursor=pointer]:
+            - /url: /store/branches
+          - link "Nhân viên" [ref=f18e60] [cursor=pointer]:
+            - /url: /store/employees
+          - link "Báo cáo" [ref=f18e67] [cursor=pointer]:
+            - /url: /store/reports
+          - link "Cảnh báo" [ref=f18e70] [cursor=pointer]:
+            - /url: /store/alerts
+        - generic [ref=f18e75]:
+          - link "Cài đặt" [ref=f18e76] [cursor=pointer]:
+            - /url: /store/settings
+          - link "Nâng cấp gói" [ref=f18e81] [cursor=pointer]:
+            - /url: /store/upgrade
+          - button "Đăng xuất" [ref=f18e86]
+    - generic [ref=f18e91]:
+      - banner [ref=f18e92]:
+        - generic [ref=f18e93]:
+          - textbox "Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng..." [ref=f18e98]
+          - generic [ref=f18e99]:
+            - button [ref=f18e100]
+            - button "vi Ngôn ngữ" [ref=f18e102]:
+              - generic [ref=f18e103]: vi
+              - generic [ref=f18e105]: Ngôn ngữ
+            - button "E2E POS Owner STORE ADMIN" [ref=f18e106]:
+              - generic [ref=f18e111]:
+                - generic [ref=f18e112]: E2E POS Owner
+                - generic [ref=f18e113]: STORE ADMIN
+      - main [ref=f18e114]:
+        - generic [ref=f18e115]:
+          - generic [ref=f18e116]:
+            - generic [ref=f18e117]:
+              - heading "Quản lý nhân viên" [level=1] [ref=f18e118]
+              - paragraph [ref=f18e119]: Quản lý đội ngũ nhân viên và vai trò trong cửa hàng của bạn.
+            - button "Thêm nhân viên" [ref=f18e120]
+          - table [ref=f18e126]:
+            - rowgroup [ref=f18e127]:
+              - row [ref=f18e128]:
+                - columnheader "Họ tên" [ref=f18e129]
+                - columnheader "Liên hệ" [ref=f18e130]
+                - columnheader "Vai trò" [ref=f18e131]
+                - columnheader "Chi nhánh" [ref=f18e132]
+                - columnheader "Hành động" [ref=f18e133]
+            - rowgroup [ref=f18e134]:
+              - row [ref=f18e135]:
+                - cell "E2E Cashier" [ref=f18e136]
+                - cell "e2e.cashier.20260918.1427@example.com 0900000002" [ref=f18e137]:
+                  - generic [ref=f18e138]: e2e.cashier.20260918.1427@example.com
+                  - generic [ref=f18e143]: "0900000002"
+                - cell "Thu ngân (Cashier)" [ref=f18e147]
+                - cell "E2E Cầu Giấy" [ref=f18e148]
+                - cell [ref=f18e154]:
+                  - generic [ref=f18e155]:
+                    - button [ref=f18e156]
+                    - button [ref=f18e157]
+              - row [ref=f18e206]:
+                - cell "E2E Branch Manager" [ref=f18e207]
+                - cell "e2e.manager.20260918.1427@example.com 0900000003" [ref=f18e208]:
+                  - generic [ref=f18e209]: e2e.manager.20260918.1427@example.com
+                  - generic [ref=f18e214]: "0900000003"
+                - cell "Quản lý chi nhánh (Branch Manager)" [ref=f18e218]
+                - cell "E2E Cầu Giấy" [ref=f18e219]
+                - cell [ref=f18e225]:
+                  - generic [ref=f18e226]:
+                    - button [ref=f18e227]
+                    - button [ref=f18e228]
+              - row [ref=f18e277]:
+                - cell "E2E Branch Admin" [ref=f18e278]
+                - cell "e2e.admin.20260918.1427@example.com 0900000004" [ref=f18e279]:
+                  - generic [ref=f18e280]: e2e.admin.20260918.1427@example.com
+                  - generic [ref=f18e285]: "0900000004"
+                - cell "Quản trị chi nhánh (Branch Admin)" [ref=f18e289]
+                - cell "E2E Cầu Giấy" [ref=f18e290]
+                - cell [ref=f18e296]:
+                  - generic [ref=f18e297]:
+                    - button [ref=f18e298]
+                    - button [ref=f18e299]
+  - region "Notifications (F8)":
+    - list

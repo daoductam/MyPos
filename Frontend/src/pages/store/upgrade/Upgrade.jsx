@@ -6,6 +6,8 @@ import { Badge } from "../../../components/ui/badge";
 import { CheckCircle, Loader2 } from "lucide-react";
 import { getAllSubscriptionPlans } from "../../../Redux Toolkit/features/subscriptionPlan/subscriptionPlanThunks";
 import { createPaymentLinkThunk } from "../../../Redux Toolkit/features/payment/paymentThunks";
+import { getStoreByAdmin } from "../../../Redux Toolkit/features/store/storeThunks";
+import { getStoreSubscriptions } from "../../../Redux Toolkit/features/subscription/subscriptionThunks";
 import { useTranslation } from "react-i18next";
 import { useToast } from "../../../components/ui/use-toast";
 
@@ -15,6 +17,7 @@ const Upgrade = () => {
   const { toast } = useToast();
   const { plans, loading: plansLoading } = useSelector((state) => state.subscriptionPlan);
   const { store } = useSelector((state) => state.store);
+  const { subscriptions } = useSelector((state) => state.subscription);
   const [selectedPlanId, setSelectedPlanId] = useState(null);
   const [paymentLoading, setPaymentLoading] = useState(false);
 
@@ -22,7 +25,13 @@ const Upgrade = () => {
     dispatch(getAllSubscriptionPlans());
   }, [dispatch]);
 
-  const currentPlanId = store?.subscription?.planId;
+  useEffect(() => {
+    if (store?.id) {
+      dispatch(getStoreSubscriptions({ storeId: store.id }));
+    }
+  }, [dispatch, store?.id]);
+
+  const currentPlanId = subscriptions.find((item) => item.status === "ACTIVE")?.plan?.id;
 
   // Format currency to VND
   const formatCurrency = (amount) => {
@@ -37,7 +46,11 @@ const Upgrade = () => {
     setPaymentLoading(true);
     try {
       // Default to STRIPE for demo.
-      await dispatch(createPaymentLinkThunk({ planId, paymentMethod: "STRIPE" })).unwrap();
+      const payment = await dispatch(createPaymentLinkThunk({ planId, paymentMethod: "STRIPE" })).unwrap();
+      if (payment?.mock) {
+        await dispatch(getStoreByAdmin()).unwrap();
+        await dispatch(getStoreSubscriptions({ storeId: store.id })).unwrap();
+      }
       toast({
         title: t('toast.success'),
         description: t('storeModule.upgrade.checkoutOpened') || "Đang mở cổng thanh toán...",

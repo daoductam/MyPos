@@ -1,0 +1,75 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - generic:
+        - generic: POS Pro
+        - generic:
+          - button:
+            - generic: 🇻🇳 Tiếng Việt
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=1]:
+                - text: Thiết lập cửa hàng số của bạn
+                - generic: trong vài phút
+              - paragraph: Hướng dẫn từng bước giúp bạn dễ dàng thiết lập doanh nghiệp và bắt đầu bán hàng ngay.
+              - generic:
+                - generic: Tạo tài khoản quản trị
+                - generic: Thiết lập thông tin cửa hàng
+                - generic: Sẵn sàng bán hàng ngay lập tức
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=2]: Bước 2 / 2
+                - generic: Thông tin cửa hàng
+            - generic:
+              - generic:
+                - generic: Thông tin cửa hàng
+                - paragraph: Hãy cho chúng tôi biết về doanh nghiệp của bạn
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic: Tên cửa hàng
+                        - generic:
+                          - textbox:
+                            - /placeholder: Nhập tên cửa hàng của bạn
+                            - text: E2E MiniMart
+                    - generic:
+                      - generic:
+                        - generic: Loại hình kinh doanh
+                        - generic:
+                          - combobox [expanded]:
+                            - generic: Chọn loại hình kinh doanh
+                          - combobox [aria-hidden]
+                    - generic:
+                      - generic:
+                        - generic: Địa chỉ cửa hàng
+                        - generic:
+                          - textbox:
+                            - /placeholder: Nhập địa chỉ cửa hàng (không bắt buộc)
+                            - text: 123 Cầu Giấy, Hà Nội
+                    - generic:
+                      - generic:
+                        - button: Quay lại
+                        - button: Hoàn tất thiết lập
+            - generic:
+              - paragraph:
+                - text: Đã có tài khoản?
+                - link:
+                  - /url: /login
+                  - text: Đăng nhập tại đây
+    - list
+  - listbox [ref=e123]:
+    - group "Loại hình kinh doanh" [ref=e124]:
+      - option "Cửa hàng bán lẻ" [active] [ref=e126] [cursor=pointer]
+      - option "Nhà hàng" [ref=e129] [cursor=pointer]
+      - option "Quán Cà phê / Đồ uống" [ref=e132] [cursor=pointer]
+      - option "Nhà thuốc" [ref=e135] [cursor=pointer]
+      - option "Cửa hàng tạp hóa / Tiện lợi" [ref=e138] [cursor=pointer]
+      - option "Cửa hàng điện tử" [ref=e141] [cursor=pointer]
+      - option "Cửa hàng thời trang" [ref=e144] [cursor=pointer]
+      - option "Khác" [ref=e147] [cursor=pointer]

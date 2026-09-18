@@ -1,0 +1,60 @@
+- generic [ref=f6e2]:
+  - generic [ref=f6e3]:
+    - complementary [ref=f6e15]:
+      - generic [ref=f6e16]:
+        - generic [ref=f6e17]: POS Pro
+        - navigation [ref=f6e24]:
+          - link "Bảng điều khiển" [ref=f6e25] [cursor=pointer]:
+            - /url: /store/dashboard
+          - link "Doanh số" [ref=f6e32] [cursor=pointer]:
+            - /url: /store/sales
+          - link "Sản phẩm" [ref=f6e37] [cursor=pointer]:
+            - /url: /store/products
+          - link "Kho hàng" [ref=f6e43] [cursor=pointer]:
+            - /url: /store/inventory
+          - link "Danh mục" [ref=f6e49] [cursor=pointer]:
+            - /url: /store/categories
+          - link "Chi nhánh" [ref=f6e54] [cursor=pointer]:
+            - /url: /store/branches
+          - link "Nhân viên" [ref=f6e60] [cursor=pointer]:
+            - /url: /store/employees
+          - link "Báo cáo" [ref=f6e67] [cursor=pointer]:
+            - /url: /store/reports
+          - link "Cảnh báo" [ref=f6e70] [cursor=pointer]:
+            - /url: /store/alerts
+        - generic [ref=f6e75]:
+          - link "Cài đặt" [ref=f6e76] [cursor=pointer]:
+            - /url: /store/settings
+          - link "Nâng cấp gói" [ref=f6e81] [cursor=pointer]:
+            - /url: /store/upgrade
+          - button "Đăng xuất" [ref=f6e86]
+    - generic [ref=f6e91]:
+      - banner [ref=f6e92]:
+        - generic [ref=f6e93]:
+          - textbox "Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng..." [ref=f6e98]
+          - generic [ref=f6e99]:
+            - button [ref=f6e100]
+            - button "vi Ngôn ngữ" [ref=f6e102]:
+              - generic [ref=f6e103]: vi
+              - generic [ref=f6e105]: Ngôn ngữ
+            - button "E2E POS Owner STORE ADMIN" [ref=f6e106]:
+              - generic [ref=f6e111]:
+                - generic [ref=f6e112]: E2E POS Owner
+                - generic [ref=f6e113]: STORE ADMIN
+      - main [ref=f6e114]:
+        - generic [ref=f6e115]:
+          - generic [ref=f6e116]:
+            - generic [ref=f6e117]:
+              - heading "Quản lý sản phẩm" [level=1] [ref=f6e118]
+              - paragraph [ref=f6e119]: Quản lý toàn bộ danh mục sản phẩm của cửa hàng.
+            - button "Thêm sản phẩm" [ref=f6e120]
+          - generic [ref=f6e121]:
+            - generic [ref=f6e122]:
+              - textbox "Tìm kiếm sản phẩm..." [ref=f6e127]
+              - button "Tìm kiếm" [disabled]
+            - button "Làm mới" [ref=f6e128]
+          - generic [ref=f6e131]:
+            - heading "Không tìm thấy sản phẩm nào" [level=3] [ref=f6e132]
+            - paragraph [ref=f6e133]: Thêm sản phẩm đầu tiên để bắt đầu.
+  - region "Notifications (F8)":
+    - list

@@ -1,0 +1,118 @@
+- generic [active] [ref=f10e1]:
+  - generic [ref=f10e2]:
+    - generic [ref=f10e275]:
+      - generic [ref=f10e288]:
+        - heading "POS Pro" [level=1] [ref=f10e295]
+        - navigation [ref=f10e296]:
+          - link "Máy bán hàng POS" [ref=f10e297] [cursor=pointer]:
+            - /url: /cashier
+          - link "Lịch sử đơn hàng" [ref=f10e304] [cursor=pointer]:
+            - /url: /cashier/orders
+          - link "Trả hàng/Hoàn tiền" [ref=f10e310] [cursor=pointer]:
+            - /url: /cashier/returns
+          - link "Khách hàng" [ref=f10e316] [cursor=pointer]:
+            - /url: /cashier/customers
+          - link "Tổng kết ca làm việc" [ref=f10e324] [cursor=pointer]:
+            - /url: /cashier/shift-summary
+        - generic [ref=f10e330]:
+          - heading "Thông tin chi nhánh" [level=3] [ref=f10e331]
+          - paragraph [ref=f10e332]:
+            - strong [ref=f10e333]: "Họ tên:"
+            - text: E2E Cầu Giấy
+          - paragraph [ref=f10e334]:
+            - strong [ref=f10e335]: "Địa chỉ:"
+            - text: 456 Cầu Giấy, Hà Nội
+        - generic [ref=f10e336]:
+          - generic [ref=f10e337]: Ngôn ngữ
+          - generic [ref=f10e343]:
+            - button "Tiếng Việt" [ref=f10e344]
+            - button "English" [ref=f10e345]
+          - button "Kết thúc ca & Đăng xuất" [ref=f10e346]
+      - main [ref=f10e347]:
+        - generic [ref=f10e348]:
+          - generic [ref=f10e350]:
+            - generic [ref=f10e351]:
+              - heading "Máy bán hàng POS" [level=1] [ref=f10e352]
+              - paragraph [ref=f10e353]: Tạo đơn hàng mới
+            - generic [ref=f10e354]:
+              - generic [ref=f10e355]: "F1: Tìm kiếm | F2: Giảm giá | F3: Khách hàng | Ctrl+Enter: Thanh toán"
+              - button "3" [ref=f10e356]
+              - generic [ref=f10e358]:
+                - button "VI" [ref=f10e359]
+                - button "EN" [ref=f10e360]
+          - generic [ref=f10e361]:
+            - generic [ref=f10e362]:
+              - generic [ref=f10e363]:
+                - textbox "Tìm kiếm sản phẩm hoặc quét mã vạch (F1)" [ref=f10e368]
+                - generic [ref=f10e369]:
+                  - generic [ref=f10e370]: 1 sản phẩm được tìm thấy
+                  - button "Quét" [ref=f10e372]
+              - generic [ref=f10e376] [cursor=pointer]:
+                - generic [ref=f10e377]:
+                  - img "Sữa chua Vinamilk" [ref=f10e378]
+                  - generic [ref=f10e379]: Sữa và đồ uống
+                - generic [ref=f10e380]:
+                  - heading "Sữa chua Vinamilk" [level=3] [ref=f10e381]
+                  - paragraph [ref=f10e382]: SUA-VNM-001
+                  - paragraph [ref=f10e383]: VNĐ 8000
+            - generic [ref=f10e384]:
+              - generic [ref=f10e386]:
+                - heading "Giỏ hàng (sản phẩm)" [level=2] [ref=f10e387]
+                - generic [ref=f10e392]:
+                  - button "Đã giữ (0)" [ref=f10e393]
+                  - button "Xóa" [ref=f10e394]
+              - generic [ref=f10e444]:
+                - generic [ref=f10e445]:
+                  - heading "Sữa chua Vinamilk" [level=3] [ref=f10e446]
+                  - paragraph [ref=f10e447]: SUA-VNM-001
+                - generic [ref=f10e448]:
+                  - generic [ref=f10e449]:
+                    - button [ref=f10e450]
+                    - generic [ref=f10e451]: "1"
+                    - button [ref=f10e452]
+                  - generic [ref=f10e453]:
+                    - paragraph [ref=f10e454]: VNĐ 8000
+                    - paragraph [ref=f10e455]: VNĐ 8000.00
+                  - button [ref=f10e456]
+              - generic [ref=f10e458]:
+                - generic [ref=f10e459]:
+                  - generic [ref=f10e460]: "Tạm tính:"
+                  - generic [ref=f10e461]: VNĐ 8.000
+                - generic [ref=f10e462]:
+                  - generic [ref=f10e463]: "Thuế (10% VAT):"
+                  - generic [ref=f10e464]: VNĐ 800
+                - generic [ref=f10e465]:
+                  - generic [ref=f10e466]: "Giảm giá:"
+                  - generic [ref=f10e467]: "- VNĐ 0"
+                - generic [ref=f10e468]:
+                  - generic [ref=f10e469]: "Tổng cộng:"
+                  - generic [ref=f10e470]: VNĐ 8.800
+            - generic [ref=f10e403]:
+              - generic [ref=f10e404]:
+                - heading "Khách hàng" [level=2] [ref=f10e405]
+                - button "Chọn khách hàng" [ref=f10e409]
+              - generic [ref=f10e410]:
+                - heading "Chiết khấu" [level=2] [ref=f10e411]
+                - generic [ref=f10e415]:
+                  - spinbutton "Số tiền chiết khấu" [ref=f10e416]
+                  - generic [ref=f10e417]:
+                    - button "%" [ref=f10e418]
+                    - button "VNĐ" [ref=f10e419]
+              - generic [ref=f10e420]:
+                - heading "Ghi chú đơn hàng" [level=2] [ref=f10e421]
+                - textbox "Thêm ghi chú cho đơn hàng..." [ref=f10e425]
+              - generic [ref=f10e427]:
+                - generic [ref=f10e428]:
+                  - generic [ref=f10e429]: VNĐ 8.800
+                  - paragraph [ref=f10e430]: Tổng số tiền
+                - generic [ref=f10e431]:
+                  - button "Thanh toán" [ref=f10e471]
+                  - button "Giữ đơn hàng" [ref=f10e472]
+    - region "Notifications (F8)":
+      - list [ref=f10e214]:
+        - listitem [ref=f10e474]:
+          - generic [ref=f10e475]:
+            - generic [ref=f10e476]: Added to cart
+            - generic [ref=f10e477]: Sữa chua Vinamilk added to cart
+          - button [ref=f10e478]
+  - status [ref=f10e483]

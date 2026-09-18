@@ -1,0 +1,86 @@
+- generic [ref=f11e2]:
+  - generic [ref=f11e3]:
+    - generic [ref=f11e16]:
+      - heading "POS Pro" [level=1] [ref=f11e23]
+      - navigation [ref=f11e24]:
+        - link "Máy bán hàng POS" [ref=f11e25] [cursor=pointer]:
+          - /url: /cashier
+        - link "Lịch sử đơn hàng" [active] [ref=f11e32] [cursor=pointer]:
+          - /url: /cashier/orders
+        - link "Trả hàng/Hoàn tiền" [ref=f11e38] [cursor=pointer]:
+          - /url: /cashier/returns
+        - link "Khách hàng" [ref=f11e44] [cursor=pointer]:
+          - /url: /cashier/customers
+        - link "Tổng kết ca làm việc" [ref=f11e52] [cursor=pointer]:
+          - /url: /cashier/shift-summary
+      - generic [ref=f11e58]:
+        - heading "Thông tin chi nhánh" [level=3] [ref=f11e59]
+        - paragraph [ref=f11e60]:
+          - strong [ref=f11e61]: "Họ tên:"
+          - text: E2E Cầu Giấy
+        - paragraph [ref=f11e62]:
+          - strong [ref=f11e63]: "Địa chỉ:"
+          - text: 456 Cầu Giấy, Hà Nội
+      - generic [ref=f11e64]:
+        - generic [ref=f11e65]: Ngôn ngữ
+        - generic [ref=f11e71]:
+          - button "Tiếng Việt" [ref=f11e72]
+          - button "English" [ref=f11e73]
+        - button "Kết thúc ca & Đăng xuất" [ref=f11e74]
+    - main [ref=f11e75]:
+      - generic [ref=f11e718]:
+        - generic [ref=f11e719]:
+          - generic [ref=f11e720]:
+            - heading "Lịch sử đơn hàng" [level=1] [ref=f11e721]
+            - paragraph [ref=f11e722]: Xem lại tất cả các đơn hàng đã xử lý tại quầy này.
+          - button "Làm mới" [ref=f11e723]
+        - generic [ref=f11e725]:
+          - generic [ref=f11e726]:
+            - textbox "Tìm theo mã đơn hàng hoặc tên khách hàng..." [ref=f11e732]
+            - generic [ref=f11e733]:
+              - button "Hôm nay" [ref=f11e734]
+              - button "Tuần này" [ref=f11e735]
+              - button "Tháng này" [ref=f11e736]
+              - button "Tùy chỉnh" [ref=f11e737]
+            - generic [ref=f11e738]:
+              - button "Tất cả PT" [ref=f11e739]
+              - button "💵 Tiền mặt" [ref=f11e740]
+              - button "💳 Thẻ" [ref=f11e741]
+              - button "📱 Chuyển khoản / QR" [ref=f11e742]
+          - table [ref=f11e745]:
+            - rowgroup [ref=f11e746]:
+              - row [ref=f11e747]:
+                - columnheader "Mã đơn hàng" [ref=f11e748]
+                - columnheader "Ngày lập" [ref=f11e749]
+                - columnheader "Khách hàng" [ref=f11e750]
+                - columnheader "Tổng tiền" [ref=f11e751]
+                - columnheader "Thanh toán" [ref=f11e752]
+                - columnheader "Trạng thái" [ref=f11e753]
+                - columnheader "Thao tác" [ref=f11e754]
+            - rowgroup [ref=f11e755]:
+              - row [ref=f11e756]:
+                - cell "#8" [ref=f11e757]
+                - cell "15:01 18 thg 9, 2026" [ref=f11e758]
+                - cell "Khách lẻ" [ref=f11e759]
+                - cell "VNĐ 8.800" [ref=f11e760]
+                - cell "💵 Tiền mặt" [ref=f11e761]
+                - cell "Hoàn thành" [ref=f11e762]
+                - cell [ref=f11e764]:
+                  - generic [ref=f11e765]:
+                    - button [ref=f11e766]
+                    - button [ref=f11e767]
+                    - button [ref=f11e768]
+              - row [ref=f11e769]:
+                - cell "#7" [ref=f11e770]
+                - cell "14:54 18 thg 9, 2026" [ref=f11e771]
+                - cell "Khách lẻ" [ref=f11e772]
+                - cell "VNĐ 8.000" [ref=f11e773]
+                - cell "💵 Tiền mặt" [ref=f11e774]
+                - cell "Đã hoàn tiền" [ref=f11e775]
+                - cell [ref=f11e777]:
+                  - generic [ref=f11e778]:
+                    - button [ref=f11e779]
+                    - button [ref=f11e780]
+                    - button [ref=f11e781]
+  - region "Notifications (F8)":
+    - list

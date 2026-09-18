@@ -1,0 +1,120 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - complementary:
+        - generic:
+          - generic: E2E MiniMart
+          - navigation:
+            - link:
+              - /url: /store/dashboard
+              - generic: Bảng điều khiển
+            - link:
+              - /url: /store/sales
+              - generic: Doanh số
+            - link:
+              - /url: /store/products
+              - generic: Sản phẩm
+            - link:
+              - /url: /store/inventory
+              - generic: Kho hàng
+            - link:
+              - /url: /store/categories
+              - generic: Danh mục
+            - link:
+              - /url: /store/branches
+              - generic: Chi nhánh
+            - link:
+              - /url: /store/employees
+              - generic: Nhân viên
+            - link:
+              - /url: /store/reports
+              - generic: Báo cáo
+            - link:
+              - /url: /store/alerts
+              - generic: Cảnh báo
+          - generic:
+            - link:
+              - /url: /store/settings
+              - generic: Cài đặt
+            - link:
+              - /url: /store/upgrade
+              - generic: Nâng cấp gói
+            - button:
+              - generic: Đăng xuất
+      - generic:
+        - banner:
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng...
+            - generic:
+              - button
+              - button:
+                - generic: vi
+                - generic: Ngôn ngữ
+              - button:
+                - generic:
+                  - generic: E2E POS Owner
+                  - generic: STORE ADMIN
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Quản lý sản phẩm
+                - paragraph: Quản lý toàn bộ danh mục sản phẩm của cửa hàng.
+              - button: Thêm sản phẩm
+            - generic:
+              - generic:
+                - generic:
+                  - textbox:
+                    - /placeholder: Tìm kiếm sản phẩm...
+                - button [disabled]: Tìm kiếm
+              - button: Làm mới
+            - generic:
+              - generic:
+                - generic:
+                  - heading [level=3]: Không tìm thấy sản phẩm nào
+                  - paragraph: Thêm sản phẩm đầu tiên để bắt đầu.
+    - list
+  - dialog [ref=f7e135]:
+    - generic [ref=f7e136]:
+      - heading "Thêm sản phẩm mới" [level=2] [ref=f7e137]
+      - paragraph [ref=f7e138]: Nhập thông tin cho sản phẩm mới.
+    - generic [ref=f7e139]:
+      - generic [ref=f7e142] [cursor=pointer]
+      - generic [ref=f7e147]:
+        - generic [ref=f7e148]: URL Hình ảnh
+        - textbox "URL Hình ảnh" [ref=f7e149]:
+          - /placeholder: Dán URL hình ảnh
+      - generic [ref=f7e150]:
+        - generic [ref=f7e151]: Tên sản phẩm
+        - textbox "Tên sản phẩm" [ref=f7e152]:
+          - /placeholder: Nhập tên sản phẩm
+      - generic [ref=f7e153]:
+        - generic [ref=f7e154]: Mã SKU
+        - textbox "Mã SKU" [ref=f7e155]:
+          - /placeholder: Nhập mã SKU
+      - generic [ref=f7e156]:
+        - generic [ref=f7e157]: Thương hiệu
+        - textbox "Thương hiệu" [ref=f7e158]:
+          - /placeholder: Nhập thương hiệu
+      - generic [ref=f7e159]:
+        - generic [ref=f7e160]: Danh mục
+        - combobox [active] [ref=f7e161]:
+          - generic: Sữa và đồ uống
+        - combobox [aria-hidden] [ref=f7e162]
+      - generic [ref=f7e163]:
+        - generic [ref=f7e164]:
+          - generic [ref=f7e165]: Giá gốc (MRP)
+          - spinbutton "Giá gốc (MRP)" [ref=f7e166]
+        - generic [ref=f7e167]:
+          - generic [ref=f7e168]: Giá bán
+          - spinbutton "Giá bán" [ref=f7e169]
+      - generic [ref=f7e170]:
+        - generic [ref=f7e171]: Mô tả
+        - textbox "Mô tả" [ref=f7e172]:
+          - /placeholder: Nhập mô tả sản phẩm
+      - generic [ref=f7e173]:
+        - button "Hủy" [ref=f7e174]
+        - button "Thêm Sản phẩm" [ref=f7e175]
+    - button "Close" [ref=f7e176]

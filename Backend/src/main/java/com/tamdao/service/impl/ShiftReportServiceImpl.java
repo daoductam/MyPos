@@ -37,14 +37,16 @@ public class ShiftReportServiceImpl implements ShiftReportService {
         Branch branch = branchRepository.findById(branchId).orElseThrow(() ->
                 new BusinessException(ErrorCode.BRANCH_NOT_FOUND, "Branch not found with ID: " + branchId));
 
-        LocalDateTime startOfDay = shiftStart.withHour(0).withMinute(0).withSecond(0);
-        LocalDateTime endOfDay = shiftStart.withHour(23).withMinute(59).withSecond(59);
+        if (currentUser.getBranch() == null || !currentUser.getBranch().getId().equals(branch.getId())) {
+            throw new BusinessException(ErrorCode.UNAUTHORIZED,
+                    "Cashier can only start a shift for their assigned branch.");
+        }
 
-        Optional<ShiftReport> existing = shiftReportRepository
-                .findByCashierAndShiftStartBetween(currentUser, startOfDay, endOfDay);
+        Optional<ShiftReport> activeShift = shiftReportRepository
+                .findTopByCashierAndShiftEndIsNullOrderByShiftStartDesc(currentUser);
 
-        if (existing.isPresent()) {
-            throw new BusinessException(ErrorCode.INVALID_REQUEST, "Shift already started today.");
+        if (activeShift.isPresent()) {
+            throw new BusinessException(ErrorCode.INVALID_REQUEST, "Shift is already active.");
         }
 
         ShiftReport shift = new ShiftReport();
@@ -127,7 +129,11 @@ public class ShiftReportServiceImpl implements ShiftReportService {
 
         ShiftReport shift = shiftReportRepository
                 .findTopByCashierAndShiftEndIsNullOrderByShiftStartDesc(cashier)
-                .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "No active shift found for this cashier"));
+                .orElse(null);
+
+        if (shift == null) {
+            return null;
+        }
 
         LocalDateTime now = LocalDateTime.now();
 

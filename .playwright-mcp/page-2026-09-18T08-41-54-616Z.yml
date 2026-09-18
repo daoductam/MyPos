@@ -1,0 +1,95 @@
+- generic [active] [ref=f22e1]:
+  - generic [ref=f22e2]:
+    - generic [ref=f22e74]:
+      - generic [ref=f22e87]:
+        - heading "POS Pro" [level=1] [ref=f22e94]
+        - navigation [ref=f22e95]:
+          - link "Máy bán hàng POS" [ref=f22e96] [cursor=pointer]:
+            - /url: /cashier
+          - link "Lịch sử đơn hàng" [ref=f22e103] [cursor=pointer]:
+            - /url: /cashier/orders
+          - link "Trả hàng/Hoàn tiền" [ref=f22e109] [cursor=pointer]:
+            - /url: /cashier/returns
+          - link "Khách hàng" [ref=f22e115] [cursor=pointer]:
+            - /url: /cashier/customers
+          - link "Tổng kết ca làm việc" [ref=f22e123] [cursor=pointer]:
+            - /url: /cashier/shift-summary
+        - generic [ref=f22e129]:
+          - heading "Thông tin chi nhánh" [level=3] [ref=f22e130]
+          - paragraph [ref=f22e131]:
+            - strong [ref=f22e132]: "Họ tên:"
+            - text: E2E Cầu Giấy
+          - paragraph [ref=f22e133]:
+            - strong [ref=f22e134]: "Địa chỉ:"
+            - text: 456 Cầu Giấy, Hà Nội
+        - generic [ref=f22e135]:
+          - generic [ref=f22e136]: Ngôn ngữ
+          - generic [ref=f22e142]:
+            - button "Tiếng Việt" [ref=f22e143]
+            - button "English" [ref=f22e144]
+          - button "Kết thúc ca & Đăng xuất" [ref=f22e145]
+      - main [ref=f22e146]:
+        - generic [ref=f22e147]:
+          - generic [ref=f22e149]:
+            - generic [ref=f22e150]:
+              - heading "Máy bán hàng POS" [level=1] [ref=f22e151]
+              - paragraph [ref=f22e152]: Tạo đơn hàng mới
+            - generic [ref=f22e153]:
+              - generic [ref=f22e154]: "F1: Tìm kiếm | F2: Giảm giá | F3: Khách hàng | Ctrl+Enter: Thanh toán"
+              - button "3" [ref=f22e155]
+              - generic [ref=f22e157]:
+                - button "VI" [ref=f22e158]
+                - button "EN" [ref=f22e159]
+          - generic [ref=f22e160]:
+            - generic [ref=f22e161]:
+              - generic [ref=f22e162]:
+                - textbox "Tìm kiếm sản phẩm hoặc quét mã vạch (F1)" [ref=f22e167]
+                - generic [ref=f22e168]:
+                  - generic [ref=f22e169]: 1 sản phẩm được tìm thấy
+                  - button "Quét" [ref=f22e171]
+              - generic [ref=f22e175] [cursor=pointer]:
+                - generic [ref=f22e176]:
+                  - img "Sữa chua Vinamilk" [ref=f22e177]
+                  - generic [ref=f22e178]: Sữa và đồ uống
+                - generic [ref=f22e179]:
+                  - heading "Sữa chua Vinamilk" [level=3] [ref=f22e180]
+                  - paragraph [ref=f22e181]: SUA-VNM-001
+                  - paragraph [ref=f22e182]: VNĐ 8000
+            - generic [ref=f22e183]:
+              - generic [ref=f22e185]:
+                - heading "Giỏ hàng (sản phẩm)" [level=2] [ref=f22e186]
+                - generic [ref=f22e191]:
+                  - button "Đã giữ (0)" [ref=f22e192]
+                  - button "Xóa" [ref=f22e193]
+              - generic [ref=f22e195]:
+                - paragraph [ref=f22e364]: Giỏ hàng trống
+                - paragraph [ref=f22e365]: Thêm sản phẩm để bắt đầu đơn hàng
+            - generic [ref=f22e202]:
+              - generic [ref=f22e203]:
+                - heading "Khách hàng" [level=2] [ref=f22e204]
+                - button "Chọn khách hàng" [ref=f22e208]
+              - generic [ref=f22e209]:
+                - heading "Chiết khấu" [level=2] [ref=f22e210]
+                - generic [ref=f22e214]:
+                  - spinbutton "Số tiền chiết khấu" [ref=f22e215]
+                  - generic [ref=f22e216]:
+                    - button "%" [ref=f22e217]
+                    - button "VNĐ" [ref=f22e218]
+              - generic [ref=f22e219]:
+                - heading "Ghi chú đơn hàng" [level=2] [ref=f22e220]
+                - textbox "Thêm ghi chú cho đơn hàng..." [ref=f22e224]
+              - generic [ref=f22e226]:
+                - generic [ref=f22e227]:
+                  - generic [ref=f22e228]: VNĐ 0
+                  - paragraph [ref=f22e229]: Tổng số tiền
+                - generic [ref=f22e230]:
+                  - button "Thanh toán" [disabled]
+                  - button "Giữ đơn hàng" [disabled]
+    - region "Notifications (F8)":
+      - list [ref=f22e63]:
+        - listitem [ref=f22e367]:
+          - generic [ref=f22e368]:
+            - generic [ref=f22e369]: Đơn hàng đã hoàn thành
+            - generic [ref=f22e370]: Biên lai đã được in và đơn hàng được lưu thành công
+          - button [ref=f22e371]
+  - status [ref=f22e376]: Notification Đơn hàng đã hoàn thànhBiên lai đã được in và đơn hàng được lưu thành công

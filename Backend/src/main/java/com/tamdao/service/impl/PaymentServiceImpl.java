@@ -18,7 +18,9 @@ import com.tamdao.modal.User;
 import com.tamdao.payload.response.PaymentLinkResponse;
 import com.tamdao.repository.PaymentOrderRepository;
 import com.tamdao.repository.SubscriptionPlanRepository;
+import com.tamdao.repository.StoreRepository;
 import com.tamdao.service.PaymentService;
+import com.tamdao.service.SubscriptionService;
 import lombok.RequiredArgsConstructor;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Value;
@@ -39,8 +41,13 @@ public class PaymentServiceImpl implements PaymentService {
     @Value("${razorpay.api.secret}")
     private String apiSecret;
 
+    @Value("${app.payment.mock-enabled:false}")
+    private boolean mockPaymentEnabled;
+
     private final PaymentOrderRepository paymentOrderRepository;
     private final SubscriptionPlanRepository subscriptionPlanRepository;
+    private final StoreRepository storeRepository;
+    private final SubscriptionService subscriptionService;
 
     @Override
     public PaymentLinkResponse createOrder(User user,
@@ -59,9 +66,32 @@ public class PaymentServiceImpl implements PaymentService {
         order.setUser(user);
         order.setAmount(amount);
         order.setPlanId(planId);
+        order.setPaymentMethod(paymentMethod);
         PaymentOrder paymentOrder = paymentOrderRepository.save(order);
 
         PaymentLinkResponse res = new PaymentLinkResponse();
+        res.setPayment_order_id(paymentOrder.getId());
+
+        if (mockPaymentEnabled) {
+            var store = storeRepository.findByStoreAdminId(user.getId());
+            if (store == null) {
+                throw new BusinessException(ErrorCode.RESOURCE_NOT_FOUND,
+                        "Store not found for the current store admin");
+            }
+
+            paymentOrder.setStatus(PaymentOrderStatus.SUCCESS);
+            paymentOrderRepository.save(paymentOrder);
+            subscriptionService.upgradeSubscription(
+                    store.getId(),
+                    planId,
+                    "MOCK",
+                    "mock-payment-" + paymentOrder.getId());
+
+            res.setMock(true);
+            res.setPayment_link_id("mock-" + paymentOrder.getId());
+            return res;
+        }
+
         if (paymentMethod.equals(PaymentMethod.RAZORPAY)) {
             PaymentLink payment = createRazorpayPaymentLink(user,
                     paymentOrder.getAmount(),
@@ -75,7 +105,7 @@ public class PaymentServiceImpl implements PaymentService {
             String paymentLink = createStripePaymentLink(
                     user,
                     paymentOrder.getAmount(),
-                    paymentOrder.getPlanId()
+                    paymentOrder.getId()
             );
             res.setPayment_link_url(paymentLink);
         }

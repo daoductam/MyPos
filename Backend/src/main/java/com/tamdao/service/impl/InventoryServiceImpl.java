@@ -14,6 +14,7 @@ import com.tamdao.service.InventoryService;
 import com.tamdao.util.SecurityUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -29,11 +30,29 @@ public class InventoryServiceImpl implements InventoryService {
     private final com.tamdao.service.UserService userService;
 
     @Override
+    @Transactional
     public InventoryDTO createInventory(InventoryDTO dto) {
         Branch branch = branchRepository.findById(dto.getBranchId())
                 .orElseThrow(() -> new BusinessException(ErrorCode.BRANCH_NOT_FOUND, "Branch not found"));
         Product product = productRepository.findById(dto.getProductId())
                 .orElseThrow(() -> new BusinessException(ErrorCode.PRODUCT_NOT_FOUND, "Product not found"));
+
+        List<Inventory> existingInventories = inventoryRepository
+                .findAllByBranchIdAndProductId(dto.getBranchId(), dto.getProductId());
+
+        if (!existingInventories.isEmpty()) {
+            Inventory inventory = existingInventories.get(0);
+            int totalQuantity = existingInventories.stream()
+                    .mapToInt(existing -> existing.getQuantity() == null ? 0 : existing.getQuantity())
+                    .sum();
+            inventory.setQuantity(totalQuantity + dto.getQuantity());
+
+            for (Inventory duplicate : existingInventories.subList(1, existingInventories.size())) {
+                inventoryRepository.deleteDuplicateById(duplicate.getId());
+            }
+
+            return InventoryMapper.toDto(inventoryRepository.save(inventory));
+        }
 
         Inventory inventory = InventoryMapper.toEntity(dto, branch, product);
         return InventoryMapper.toDto(inventoryRepository.save(inventory));

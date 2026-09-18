@@ -6,6 +6,7 @@ import { useDispatch } from 'react-redux';
 import { deleteProduct } from '@/Redux Toolkit/features/product/productThunks';
 import { toast } from '@/components/ui/use-toast';
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/utils/api";
 
 const ProductTable = ({ products, loading, onEdit, onView, userRole }) => {
   const dispatch = useDispatch();
@@ -15,7 +16,7 @@ const ProductTable = ({ products, loading, onEdit, onView, userRole }) => {
 
   const handleDeleteProduct = async (id) => {
     try {
-      const token = localStorage.getItem("jwt");
+      const token = getAccessToken();
       await dispatch(deleteProduct({ id, token })).unwrap();
       toast({ title: t('toast.success'), description: t('toast.productDeleted') });
     } catch (err) {

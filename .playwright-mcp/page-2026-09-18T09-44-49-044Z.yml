@@ -1,0 +1,78 @@
+- generic [ref=f20e2]:
+  - generic [ref=f20e3]:
+    - complementary [ref=f20e15]:
+      - generic [ref=f20e16]:
+        - generic [ref=f20e17]: Quản lý chi nhánh
+        - navigation [ref=f20e24]:
+          - list [ref=f20e25]:
+            - listitem [ref=f20e26]:
+              - link [ref=f20e27] [cursor=pointer]:
+                - /url: /branch/dashboard
+            - listitem [ref=f20e34]:
+              - link [ref=f20e35] [cursor=pointer]:
+                - /url: /branch/orders
+            - listitem [ref=f20e40]:
+              - link [ref=f20e41] [cursor=pointer]:
+                - /url: /branch/refunds
+            - listitem [ref=f20e48]:
+              - link [ref=f20e49] [cursor=pointer]:
+                - /url: /branch/transactions
+            - listitem [ref=f20e53]:
+              - link [ref=f20e54] [cursor=pointer]:
+                - /url: /branch/inventory
+            - listitem [ref=f20e60]:
+              - link [ref=f20e61] [cursor=pointer]:
+                - /url: /branch/employees
+            - listitem [ref=f20e68]:
+              - link [ref=f20e69] [cursor=pointer]:
+                - /url: /branch/customers
+            - listitem [ref=f20e75]:
+              - link [ref=f20e76] [cursor=pointer]:
+                - /url: /branch/reports
+            - listitem [ref=f20e81]:
+              - link [ref=f20e82] [cursor=pointer]:
+                - /url: /branch/settings
+        - button "Đăng xuất" [ref=f20e88]
+    - generic [ref=f20e89]:
+      - banner [ref=f20e90]:
+        - generic [ref=f20e91]:
+          - generic [ref=f20e92]:
+            - heading "Branch Dashboard" [level=1] [ref=f20e93]
+            - paragraph [ref=f20e94]: Friday, September 18, 2026
+          - generic [ref=f20e95]:
+            - button "3" [ref=f20e96]
+            - generic [ref=f20e103]:
+              - paragraph [ref=f20e104]: E2E Branch Manager
+              - paragraph [ref=f20e105]: e2e.manager.20260918.1427@example.com
+      - main [ref=f20e106]:
+        - generic [ref=f20e107]:
+          - generic [ref=f20e108]:
+            - generic [ref=f20e109]:
+              - heading "Quản lý kho hàng" [level=1] [ref=f20e110]
+              - paragraph [ref=f20e111]: Xem và quản lý tất cả các đơn hàng của chi nhánh.
+            - generic [ref=f20e112]:
+              - button "Thêm sản phẩm mới" [ref=f20e113]
+              - button "Tải xuống" [ref=f20e114]
+          - generic [ref=f20e117]:
+            - searchbox "Tìm kiếm sản phẩm..." [ref=f20e122]
+            - combobox [ref=f20e124]:
+              - generic: Tất cả danh mục
+            - generic [ref=f20e125]:
+              - heading "Tồn kho:" [level=3] [ref=f20e126]
+              - paragraph [ref=f20e127]: "0"
+          - table [ref=f20e131]:
+            - rowgroup [ref=f20e132]:
+              - row [ref=f20e133]:
+                - columnheader "SKU" [ref=f20e134]
+                - columnheader "Sản phẩm" [ref=f20e135]
+                - columnheader "Tồn kho" [ref=f20e136]
+                - columnheader "Danh mục" [ref=f20e137]
+                - columnheader "Thao tác" [ref=f20e138]
+            - rowgroup [ref=f20e139]:
+              - row [ref=f20e140]:
+                - cell [ref=f20e141]:
+                  - generic [ref=f20e142]:
+                    - heading "Không tìm thấy đơn hàng" [level=3] [ref=f20e143]
+                    - paragraph [ref=f20e144]: Không có đơn hàng nào khớp với bộ lọc hiện tại.
+  - region "Notifications (F8)":
+    - list

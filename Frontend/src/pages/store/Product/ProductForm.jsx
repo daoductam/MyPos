@@ -23,6 +23,7 @@ import { X } from "lucide-react";
 import { useState } from "react";
 import { uploadToCloudinary } from "../../../utils/uploadToCloudinary";
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/utils/api";
 
 const ProductForm = ({
   initialValues,
@@ -72,7 +73,7 @@ const ProductForm = ({
       if (!store?.id) {
         throw new Error(t('toast.fetchError') + ": Store ID is missing");
       }
-      const token = localStorage.getItem("jwt");
+      const token = getAccessToken();
       const dto = {
         ...values,
         mrp: parseFloat(values.mrp) || 0,
@@ -110,7 +111,7 @@ const ProductForm = ({
   };
 
   useEffect(() => {
-    const token = localStorage.getItem("jwt");
+    const token = getAccessToken();
     if (store?.id && token) {
       dispatch(getCategoriesByStore({ storeId: store.id, token }));
     }

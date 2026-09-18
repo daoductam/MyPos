@@ -28,6 +28,8 @@ import com.tamdao.util.SecurityUtil;
 @Transactional
 public class OrderServiceImpl implements OrderService {
 
+    private static final double VAT_RATE = 0.10d;
+
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
     private final BranchRepository branchRepository;
@@ -97,7 +99,8 @@ public class OrderServiceImpl implements OrderService {
             orderItems.add(orderItem);
         }
 
-        double total = orderItems.stream().mapToDouble(OrderItem::getPrice).sum();
+        double subtotal = orderItems.stream().mapToDouble(OrderItem::getPrice).sum();
+        double total = subtotal * (1 + VAT_RATE);
         order.setTotalAmount(total);
         order.setItems(orderItems);
 

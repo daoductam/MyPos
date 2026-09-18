@@ -3,6 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import { branchAdminRole } from "../../../utils/userRole";
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/utils/api";
 
 import EmployeeStats from "./EmployeeStats";
 import EmployeeTable from "./EmployeeTable";
@@ -59,7 +60,7 @@ const BranchEmployees = () => {
           username: newEmployeeData.email.split("@")[0],
         },
         branchId: branch.id,
-        token: localStorage.getItem("jwt"),
+        token: getAccessToken(),
       };
       dispatch(createBranchEmployee(data));
       setIsAddDialogOpen(false);
@@ -67,11 +68,11 @@ const BranchEmployees = () => {
   };
 
   const handleEditEmployee = (updatedEmployeeData) => {
-    if (selectedEmployee?.id && localStorage.getItem("jwt")) {
+    if (selectedEmployee?.id && getAccessToken()) {
       const data = {
         employeeId: selectedEmployee.id,
         employeeDetails: updatedEmployeeData,
-        token: localStorage.getItem("jwt"),
+        token: getAccessToken(),
 
       }
       dispatch(
@@ -83,7 +84,7 @@ const BranchEmployees = () => {
 
   const handleDeleteEmployee = (employee) => {
     if (window.confirm(t('dashboard.branchManager.employees.deleteConfirm', `Bạn có chắc chắn muốn xóa nhân viên ${employee.fullName}?`))) {
-      dispatch(deleteEmployee({ employeeId: employee.id, token: localStorage.getItem("jwt") })).then(() => {
+      dispatch(deleteEmployee({ employeeId: employee.id, token: getAccessToken() })).then(() => {
         // Refresh list
         if (branch?.id) {
           dispatch(findBranchEmployees({ branchId: branch?.id }));

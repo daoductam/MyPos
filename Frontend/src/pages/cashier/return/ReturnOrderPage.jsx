@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { getOrdersByBranch } from "../../../Redux Toolkit/features/order/orderThunks";
 import OrderTable from "./components/OrderTable";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
 
 // Return reasons
 
@@ -19,6 +20,7 @@ const ReturnOrderPage = () => {
   const [showReceiptDialog, setShowReceiptDialog] = useState(false);
 
   const dispatch = useDispatch();
+  const location = useLocation();
   const { branch } = useSelector((state) => state.branch);
 
   // Fetch orders for the branch on mount or when branch changes
@@ -28,6 +30,12 @@ const ReturnOrderPage = () => {
       dispatch(getOrdersByBranch({ branchId: branch.id }));
     }
   }, [dispatch, branch]);
+
+  useEffect(() => {
+    if (location.state?.order) {
+      setSelectedOrder(location.state.order);
+    }
+  }, [location.state]);
 
 
 

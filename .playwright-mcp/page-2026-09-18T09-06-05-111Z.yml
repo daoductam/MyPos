@@ -1,0 +1,94 @@
+- generic [active] [ref=f5e1]:
+  - generic [ref=f5e2]:
+    - generic [ref=f5e3]:
+      - complementary [ref=f5e15]:
+        - generic [ref=f5e16]:
+          - generic [ref=f5e17]: E2E MiniMart
+          - navigation [ref=f5e24]:
+            - link "Bảng điều khiển" [ref=f5e25] [cursor=pointer]:
+              - /url: /store/dashboard
+            - link "Doanh số" [ref=f5e32] [cursor=pointer]:
+              - /url: /store/sales
+            - link "Sản phẩm" [ref=f5e37] [cursor=pointer]:
+              - /url: /store/products
+            - link "Kho hàng" [ref=f5e43] [cursor=pointer]:
+              - /url: /store/inventory
+            - link "Danh mục" [ref=f5e49] [cursor=pointer]:
+              - /url: /store/categories
+            - link "Chi nhánh" [ref=f5e54] [cursor=pointer]:
+              - /url: /store/branches
+            - link "Nhân viên" [ref=f5e60] [cursor=pointer]:
+              - /url: /store/employees
+            - link "Báo cáo" [ref=f5e67] [cursor=pointer]:
+              - /url: /store/reports
+            - link "Cảnh báo" [ref=f5e70] [cursor=pointer]:
+              - /url: /store/alerts
+          - generic [ref=f5e75]:
+            - link "Cài đặt" [ref=f5e76] [cursor=pointer]:
+              - /url: /store/settings
+            - link "Nâng cấp gói" [ref=f5e81] [cursor=pointer]:
+              - /url: /store/upgrade
+            - button "Đăng xuất" [ref=f5e86]
+      - generic [ref=f5e91]:
+        - banner [ref=f5e92]:
+          - generic [ref=f5e93]:
+            - textbox "Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng..." [ref=f5e98]
+            - generic [ref=f5e99]:
+              - button [ref=f5e100]
+              - button "vi Ngôn ngữ" [ref=f5e102]:
+                - generic [ref=f5e103]: vi
+                - generic [ref=f5e105]: Ngôn ngữ
+              - button "E2E POS Owner STORE ADMIN" [ref=f5e106]:
+                - generic [ref=f5e111]:
+                  - generic [ref=f5e112]: E2E POS Owner
+                  - generic [ref=f5e113]: STORE ADMIN
+        - main [ref=f5e114]:
+          - generic [ref=f5e115]:
+            - generic [ref=f5e116]:
+              - generic [ref=f5e117]:
+                - heading "Kho hàng" [level=1] [ref=f5e118]
+                - paragraph [ref=f5e119]: Quản lý số lượng tồn kho sản phẩm theo từng chi nhánh của cửa hàng.
+              - generic [ref=f5e120]:
+                - generic [ref=f5e121]:
+                  - generic [ref=f5e126]: "Chi nhánh:"
+                  - combobox [ref=f5e127]:
+                    - generic: E2E Cầu Giấy
+                - button "Thêm sản phẩm mới" [ref=f5e158]
+            - generic [ref=f5e130]:
+              - searchbox "Tìm kiếm sản phẩm..." [ref=f5e135]
+              - combobox [ref=f5e137]:
+                - generic: Tất cả danh mục
+              - generic [ref=f5e138]:
+                - heading "Tồn kho:" [level=3] [ref=f5e139]
+                - paragraph [ref=f5e140]: "51"
+            - table [ref=f5e144]:
+              - rowgroup [ref=f5e145]:
+                - row [ref=f5e146]:
+                  - columnheader "SKU" [ref=f5e147]
+                  - columnheader "Sản phẩm" [ref=f5e148]
+                  - columnheader "Tồn kho" [ref=f5e149]
+                  - columnheader "Danh mục" [ref=f5e150]
+                  - columnheader "Thao tác" [ref=f5e151]
+              - rowgroup [ref=f5e152]:
+                - row [ref=f5e243]:
+                  - cell "SUA-VNM-001" [ref=f5e160]
+                  - cell "Sữa chua Vinamilk..." [ref=f5e161]
+                  - cell "50" [ref=f5e244]
+                  - cell "Sữa và đồ uống" [ref=f5e163]
+                  - cell [ref=f5e164]:
+                    - button [ref=f5e165]
+                - row [ref=f5e184]:
+                  - cell "SUA-VNM-001" [ref=f5e185]
+                  - cell "Sữa chua Vinamilk..." [ref=f5e186]
+                  - cell "1" [ref=f5e187]
+                  - cell "Sữa và đồ uống" [ref=f5e188]
+                  - cell [ref=f5e189]:
+                    - button [ref=f5e190]
+    - region "Notifications (F8)":
+      - list [ref=f5e192]:
+        - listitem [ref=f5e246]:
+          - generic [ref=f5e247]:
+            - generic [ref=f5e248]: Thành công
+            - generic [ref=f5e249]: Đã thêm tồn kho
+          - button [ref=f5e250]
+  - status [ref=f5e255]: Notification Thành côngĐã thêm tồn kho

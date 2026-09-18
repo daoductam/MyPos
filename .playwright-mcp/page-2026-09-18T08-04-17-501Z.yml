@@ -1,0 +1,130 @@
+- generic [ref=f11e2]:
+  - generic [ref=f11e3]:
+    - generic [ref=f11e16]:
+      - heading "POS Pro" [level=1] [ref=f11e23]
+      - navigation [ref=f11e24]:
+        - link "Máy bán hàng POS" [ref=f11e25] [cursor=pointer]:
+          - /url: /cashier
+        - link "Lịch sử đơn hàng" [ref=f11e32] [cursor=pointer]:
+          - /url: /cashier/orders
+        - link "Trả hàng/Hoàn tiền" [ref=f11e38] [cursor=pointer]:
+          - /url: /cashier/returns
+        - link "Khách hàng" [ref=f11e44] [cursor=pointer]:
+          - /url: /cashier/customers
+        - link "Tổng kết ca làm việc" [active] [ref=f11e52] [cursor=pointer]:
+          - /url: /cashier/shift-summary
+      - generic [ref=f11e58]:
+        - heading "Thông tin chi nhánh" [level=3] [ref=f11e59]
+        - paragraph [ref=f11e60]:
+          - strong [ref=f11e61]: "Họ tên:"
+          - text: E2E Cầu Giấy
+        - paragraph [ref=f11e62]:
+          - strong [ref=f11e63]: "Địa chỉ:"
+          - text: 456 Cầu Giấy, Hà Nội
+      - generic [ref=f11e64]:
+        - generic [ref=f11e65]: Ngôn ngữ
+        - generic [ref=f11e71]:
+          - button "Tiếng Việt" [ref=f11e72]
+          - button "English" [ref=f11e73]
+        - button "Kết thúc ca & Đăng xuất" [ref=f11e74]
+    - main [ref=f11e75]:
+      - generic [ref=f11e918]:
+        - generic [ref=f11e920]:
+          - heading "Tổng kết ca làm việc" [level=1] [ref=f11e921]
+          - generic [ref=f11e922]:
+            - button "In hóa đơn" [ref=f11e923]
+            - button "Kết thúc ca & Đăng xuất" [ref=f11e924]
+        - generic [ref=f11e925]:
+          - generic [ref=f11e926]:
+            - generic [ref=f11e928]:
+              - heading "Thông tin ca" [level=2] [ref=f11e929]
+              - generic [ref=f11e930]:
+                - generic [ref=f11e931]:
+                  - generic [ref=f11e932]: "Thu ngân:"
+                  - generic [ref=f11e933]: E2E Cashier
+                - generic [ref=f11e934]:
+                  - generic [ref=f11e935]: "Bắt đầu ca:"
+                  - generic [ref=f11e936]: 14:48 18 thg 9, 2026
+                - generic [ref=f11e937]:
+                  - generic [ref=f11e938]: "Kết thúc ca:"
+                  - generic [ref=f11e939]: đang diễn ra
+                - generic [ref=f11e940]:
+                  - generic [ref=f11e941]: "Thời lượng:"
+                  - generic [ref=f11e942]: "--"
+            - generic [ref=f11e944]:
+              - heading "Tóm tắt doanh số" [level=2] [ref=f11e945]
+              - generic [ref=f11e946]:
+                - generic [ref=f11e947]:
+                  - generic [ref=f11e948]: "Tổng đơn hàng:"
+                  - generic [ref=f11e949]: "2"
+                - generic [ref=f11e950]:
+                  - generic [ref=f11e951]: "Tổng doanh số:"
+                  - generic [ref=f11e952]: VNĐ 16.800
+                - generic [ref=f11e953]:
+                  - generic [ref=f11e954]: "Tổng hoàn tiền:"
+                  - generic [ref=f11e955]: "-VNĐ 16.800"
+                - generic [ref=f11e956]:
+                  - generic [ref=f11e957]: "Doanh số ròng:"
+                  - generic [ref=f11e958]: VNĐ 0
+          - generic [ref=f11e959]:
+            - generic [ref=f11e961]:
+              - heading "Tóm tắt thanh toán" [level=2] [ref=f11e962]
+              - generic [ref=f11e969]:
+                - generic [ref=f11e970]:
+                  - generic [ref=f11e971]: 💵 Tiền mặt
+                  - generic [ref=f11e972]: VNĐ 16.800
+                - generic [ref=f11e973]:
+                  - generic [ref=f11e974]: 2 giao dịch
+                  - generic [ref=f11e975]: 100.0%
+            - generic [ref=f11e977]:
+              - heading "Sản phẩm bán chạy nhất" [level=2] [ref=f11e978]
+              - generic [ref=f11e980]:
+                - generic [ref=f11e981]: "1"
+                - generic [ref=f11e982]:
+                  - generic [ref=f11e983]:
+                    - generic [ref=f11e984]: Sữa chua Vinamilk
+                    - generic [ref=f11e985]: VNĐ 8.000
+                  - generic [ref=f11e986]: đã bán sản phẩm
+          - generic [ref=f11e988]:
+            - generic [ref=f11e990]:
+              - heading "Đơn hàng gần đây" [level=2] [ref=f11e991]
+              - table [ref=f11e993]:
+                - rowgroup [ref=f11e994]:
+                  - row [ref=f11e995]:
+                    - columnheader "Mã đơn hàng" [ref=f11e996]
+                    - columnheader "Ngày lập" [ref=f11e997]
+                    - columnheader "Thanh toán" [ref=f11e998]
+                    - columnheader "Tổng tiền" [ref=f11e999]
+                - rowgroup [ref=f11e1000]:
+                  - row [ref=f11e1001]:
+                    - cell "8" [ref=f11e1002]
+                    - cell "15:01" [ref=f11e1003]
+                    - cell "💵 Tiền mặt" [ref=f11e1004]
+                    - cell "VNĐ 8.800" [ref=f11e1009]
+                  - row [ref=f11e1010]:
+                    - cell "7" [ref=f11e1011]
+                    - cell "14:54" [ref=f11e1012]
+                    - cell "💵 Tiền mặt" [ref=f11e1013]
+                    - cell "VNĐ 8.000" [ref=f11e1018]
+            - generic [ref=f11e1020]:
+              - heading "Hoàn tiền" [level=2] [ref=f11e1021]
+              - table [ref=f11e1023]:
+                - rowgroup [ref=f11e1024]:
+                  - row [ref=f11e1025]:
+                    - columnheader "Mã hoàn tiền" [ref=f11e1026]
+                    - columnheader "Mã đơn hàng" [ref=f11e1027]
+                    - columnheader "Lý do" [ref=f11e1028]
+                    - columnheader "Số tiền" [ref=f11e1029]
+                - rowgroup [ref=f11e1030]:
+                  - row [ref=f11e1031]:
+                    - cell "RFD-1" [ref=f11e1032]
+                    - cell "ORD-7" [ref=f11e1033]
+                    - cell "Sản phẩm bị hỏng" [ref=f11e1034]
+                    - cell "VNĐ 8.000" [ref=f11e1035]
+                  - row [ref=f11e1036]:
+                    - cell "RFD-2" [ref=f11e1037]
+                    - cell "ORD-8" [ref=f11e1038]
+                    - cell "Khách hàng đổi ý" [ref=f11e1039]
+                    - cell "VNĐ 8.800" [ref=f11e1040]
+  - region "Notifications (F8)":
+    - list

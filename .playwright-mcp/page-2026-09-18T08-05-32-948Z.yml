@@ -1,0 +1,85 @@
+- generic [ref=f12e2]:
+  - generic [ref=f12e62]:
+    - complementary [ref=f12e74]:
+      - generic [ref=f12e75]:
+        - generic [ref=f12e76]: POS Pro
+        - navigation [ref=f12e83]:
+          - link "Bảng điều khiển" [ref=f12e84] [cursor=pointer]:
+            - /url: /store/dashboard
+          - link "Doanh số" [ref=f12e91] [cursor=pointer]:
+            - /url: /store/sales
+          - link "Sản phẩm" [ref=f12e96] [cursor=pointer]:
+            - /url: /store/products
+          - link "Kho hàng" [ref=f12e102] [cursor=pointer]:
+            - /url: /store/inventory
+          - link "Danh mục" [ref=f12e108] [cursor=pointer]:
+            - /url: /store/categories
+          - link "Chi nhánh" [ref=f12e113] [cursor=pointer]:
+            - /url: /store/branches
+          - link "Nhân viên" [ref=f12e119] [cursor=pointer]:
+            - /url: /store/employees
+          - link "Báo cáo" [ref=f12e126] [cursor=pointer]:
+            - /url: /store/reports
+          - link "Cảnh báo" [ref=f12e129] [cursor=pointer]:
+            - /url: /store/alerts
+        - generic [ref=f12e134]:
+          - link "Cài đặt" [ref=f12e135] [cursor=pointer]:
+            - /url: /store/settings
+          - link "Nâng cấp gói" [ref=f12e140] [cursor=pointer]:
+            - /url: /store/upgrade
+          - button "Đăng xuất" [ref=f12e145]
+    - generic [ref=f12e150]:
+      - banner [ref=f12e151]:
+        - generic [ref=f12e152]:
+          - textbox "Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng..." [ref=f12e157]
+          - generic [ref=f12e158]:
+            - button [ref=f12e159]
+            - button "vi Ngôn ngữ" [ref=f12e161]:
+              - generic [ref=f12e162]: vi
+              - generic [ref=f12e164]: Ngôn ngữ
+            - button "E2E POS Owner STORE ADMIN" [ref=f12e165]:
+              - generic [ref=f12e170]:
+                - generic [ref=f12e171]: E2E POS Owner
+                - generic [ref=f12e172]: STORE ADMIN
+      - main [ref=f12e173]:
+        - generic [ref=f12e174]:
+          - generic [ref=f12e175]:
+            - heading "Bảng điều khiển cửa hàng" [level=2] [ref=f12e176]
+            - paragraph [ref=f12e177]: Tổng quan về hiệu suất cửa hàng của bạn.
+          - generic [ref=f12e178]:
+            - generic [ref=f12e179]:
+              - generic [ref=f12e183]: Tổng Thu Nhập
+              - generic [ref=f12e187]:
+                - generic [ref=f12e188]: 0 ₫
+                - paragraph [ref=f12e189]: Tổng doanh thu tích lũy từ các chi nhánh
+            - generic [ref=f12e190]:
+              - generic [ref=f12e194]: Tổng Doanh Số
+              - generic [ref=f12e200]:
+                - generic [ref=f12e201]: "0"
+                - paragraph [ref=f12e202]: Tổng số đơn đặt hàng đã thanh toán
+            - generic [ref=f12e203]:
+              - generic [ref=f12e207]: Khách Hàng Mới
+              - generic [ref=f12e214]:
+                - generic [ref=f12e215]: "0"
+                - paragraph [ref=f12e216]: Khách hàng đăng ký thành viên
+            - generic [ref=f12e217]:
+              - generic [ref=f12e221]: Chi Nhánh Hoạt Động
+              - generic [ref=f12e226]:
+                - generic [ref=f12e227]: "0"
+                - paragraph [ref=f12e228]: Số chi nhánh đang hoạt động
+          - generic [ref=f12e229]:
+            - generic [ref=f12e231]:
+              - generic [ref=f12e232]: Xu hướng doanh số
+              - generic [ref=f12e237]: Đang tải dữ liệu biểu đồ...
+            - generic [ref=f12e241]:
+              - generic [ref=f12e242]: Doanh số gần đây
+              - generic [ref=f12e253]:
+                - paragraph [ref=f12e254]: Chưa có giao dịch gần đây
+                - paragraph [ref=f12e255]: Các đơn hàng mới thanh toán tại chi nhánh sẽ xuất hiện ở đây.
+  - region "Notifications (F8)":
+    - list [ref=f12e257]:
+      - listitem [ref=f12e258]:
+        - generic [ref=f12e259]:
+          - generic [ref=f12e260]: Thành công
+          - generic [ref=f12e261]: Đăng nhập thành công!
+        - button [ref=f12e262]

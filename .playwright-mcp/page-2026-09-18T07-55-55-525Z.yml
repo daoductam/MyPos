@@ -1,0 +1,52 @@
+- generic [ref=f11e2]:
+  - generic [ref=f11e3]:
+    - generic [ref=f11e16]:
+      - heading "POS Pro" [level=1] [ref=f11e23]
+      - navigation [ref=f11e24]:
+        - link "Máy bán hàng POS" [ref=f11e25] [cursor=pointer]:
+          - /url: /cashier
+        - link "Lịch sử đơn hàng" [ref=f11e32] [cursor=pointer]:
+          - /url: /cashier/orders
+        - link "Trả hàng/Hoàn tiền" [active] [ref=f11e38] [cursor=pointer]:
+          - /url: /cashier/returns
+        - link "Khách hàng" [ref=f11e44] [cursor=pointer]:
+          - /url: /cashier/customers
+        - link "Tổng kết ca làm việc" [ref=f11e52] [cursor=pointer]:
+          - /url: /cashier/shift-summary
+      - generic [ref=f11e58]:
+        - heading "Thông tin chi nhánh" [level=3] [ref=f11e59]
+        - paragraph [ref=f11e60]:
+          - strong [ref=f11e61]: "Họ tên:"
+          - text: E2E Cầu Giấy
+        - paragraph [ref=f11e62]:
+          - strong [ref=f11e63]: "Địa chỉ:"
+          - text: 456 Cầu Giấy, Hà Nội
+      - generic [ref=f11e64]:
+        - generic [ref=f11e65]: Ngôn ngữ
+        - generic [ref=f11e71]:
+          - button "Tiếng Việt" [ref=f11e72]
+          - button "English" [ref=f11e73]
+        - button "Kết thúc ca & Đăng xuất" [ref=f11e74]
+    - main [ref=f11e75]:
+      - generic [ref=f11e341]:
+        - heading "Trả hàng / Hoàn tiền" [level=1] [ref=f11e343]
+        - table [ref=f11e348]:
+          - rowgroup [ref=f11e349]:
+            - row [ref=f11e350]:
+              - columnheader "Mã đơn hàng" [ref=f11e351]
+              - columnheader "Ngày lập" [ref=f11e352]
+              - columnheader "Khách hàng" [ref=f11e353]
+              - columnheader "Tổng tiền" [ref=f11e354]
+              - columnheader "Thanh toán" [ref=f11e355]
+              - columnheader "Thao tác" [ref=f11e356]
+          - rowgroup [ref=f11e357]:
+            - row [ref=f11e358]:
+              - cell "7" [ref=f11e359]
+              - cell "14:54 18 thg 9, 2026" [ref=f11e360]
+              - cell "Khách lẻ" [ref=f11e361]
+              - cell "VNĐ 8000.00" [ref=f11e362]
+              - cell "💵 Tiền mặt" [ref=f11e363]
+              - cell [ref=f11e364]:
+                - button "Chọn để trả hàng" [ref=f11e365]
+  - region "Notifications (F8)":
+    - list

@@ -1,0 +1,145 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - generic:
+        - generic:
+          - generic:
+            - heading [level=1]: POS Pro
+          - navigation:
+            - link:
+              - /url: /cashier
+              - generic: Máy bán hàng POS
+            - link:
+              - /url: /cashier/orders
+              - generic: Lịch sử đơn hàng
+            - link:
+              - /url: /cashier/returns
+              - generic: Trả hàng/Hoàn tiền
+            - link:
+              - /url: /cashier/customers
+              - generic: Khách hàng
+            - link:
+              - /url: /cashier/shift-summary
+              - generic: Tổng kết ca làm việc
+          - generic:
+            - heading [level=3]: Thông tin chi nhánh
+            - paragraph:
+              - strong: "Họ tên:"
+              - text: E2E Cầu Giấy
+            - paragraph:
+              - strong: "Địa chỉ:"
+              - text: 456 Cầu Giấy, Hà Nội
+          - generic:
+            - generic: Ngôn ngữ
+            - generic:
+              - button: Tiếng Việt
+              - button: English
+            - button: Kết thúc ca & Đăng xuất
+      - main:
+        - generic:
+          - generic:
+            - heading [level=1]: Trả hàng / Hoàn tiền
+          - generic:
+            - generic:
+              - generic:
+                - button: ← Quay lại tìm kiếm đơn hàng
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - heading [level=2]: Đơn hàng 10
+                      - paragraph: 16:16 18 thg 9, 2026
+                    - generic: 💵 Tiền mặt
+                  - generic:
+                    - heading [level=3]: Họ tên
+                    - paragraph: Khách lẻ
+                  - generic:
+                    - heading [level=3]: Tóm tắt đơn hàng
+                    - generic:
+                      - generic:
+                        - generic: "dashboard.cashier.cart.totalItems:"
+                        - generic: "1"
+                      - generic:
+                        - generic: "dashboard.cashier.cart.total:"
+                        - generic: VNĐ 8800.00
+              - generic:
+                - heading [level=3]: Danh sách sản phẩm
+                - generic:
+                  - table:
+                    - rowgroup:
+                      - row:
+                        - columnheader: Sản phẩm
+                        - columnheader: SL
+                        - columnheader: Giá
+                        - columnheader: Thành tiền
+                    - rowgroup:
+                      - row:
+                        - cell: Sữa chua Vinamilk
+                        - cell: "1"
+                        - cell: VNĐ 8000.00
+                        - cell: VNĐ 8000.00
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: Lý do trả hàng
+                      - combobox:
+                        - generic: Sản phẩm bị hỏng
+                    - generic:
+                      - generic: Phương thức hoàn tiền
+                      - combobox:
+                        - generic: Phương thức thanh toán gốc (CASH)
+                    - generic:
+                      - generic:
+                        - generic: "Tổng tiền hoàn lại:"
+                        - generic: VNĐ 8800
+                    - button: Xử lý hoàn tiền
+    - list
+  - dialog [ref=f10e754]:
+    - heading "Biên lai trả hàng" [level=2] [ref=f10e756]
+    - generic [ref=f10e757]:
+      - generic [ref=f10e758]:
+        - heading "MÁY BÁN HÀNG POS" [level=3] [ref=f10e759]
+        - paragraph [ref=f10e760]: 123 Main Street, City
+        - paragraph [ref=f10e761]: "Tel: 123-456-7890"
+      - heading "BIÊN LAI TRẢ HÀNG" [level=4] [ref=f10e763]
+      - generic [ref=f10e764]:
+        - paragraph [ref=f10e765]:
+          - generic [ref=f10e766]: "Mã trả hàng:"
+          - text: RTN-66075
+        - paragraph [ref=f10e767]:
+          - generic [ref=f10e768]: "Đơn hàng gốc:"
+          - text: "10"
+        - paragraph [ref=f10e769]:
+          - generic [ref=f10e770]: "Ngày lập:"
+          - text: 9/18/2026, 4:17:46 PM
+        - paragraph [ref=f10e771]:
+          - generic [ref=f10e772]: "Khách hàng:"
+          - text: Khách lẻ
+      - table [ref=f10e774]:
+        - rowgroup [ref=f10e775]:
+          - row [ref=f10e776]:
+            - columnheader "Sản phẩm" [ref=f10e777]
+            - columnheader "SL" [ref=f10e778]
+            - columnheader "Giá" [ref=f10e779]
+            - columnheader "Thành tiền" [ref=f10e780]
+        - rowgroup [ref=f10e781]:
+          - row [ref=f10e782]:
+            - cell "Sữa chua Vinamilk..." [ref=f10e783]
+            - cell "1" [ref=f10e784]
+            - cell "VNĐ 8000.00" [ref=f10e785]
+            - cell "VNĐ 8000.00" [ref=f10e786]
+      - generic [ref=f10e787]:
+        - generic [ref=f10e788]:
+          - generic [ref=f10e789]: Tổng tiền hoàn lại
+          - generic [ref=f10e790]: VNĐ 8800
+        - generic [ref=f10e791]:
+          - generic [ref=f10e792]: Phương thức hoàn tiền
+          - generic [ref=f10e793]: 💵 Tiền mặt
+        - generic [ref=f10e794]: Lý do trả hàng
+      - generic [ref=f10e796]:
+        - paragraph [ref=f10e797]: Cảm ơn quý khách đã mua hàng!
+        - paragraph [ref=f10e798]: "Chính sách trả hàng: Sản phẩm có thể được trả lại trong vòng 7 ngày kể từ ngày mua kèm theo hóa đơn"
+    - button "In & Hoàn tất" [active] [ref=f10e800]
+    - button "Close" [ref=f10e801]

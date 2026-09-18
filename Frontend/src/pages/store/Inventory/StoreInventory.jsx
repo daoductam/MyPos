@@ -22,6 +22,7 @@ import InventoryFilters from "@/pages/Branch Manager/Inventory/InventoryFilters"
 import InventoryFormDialog from "@/pages/Branch Manager/Inventory/InventoryFormDialog";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/use-toast";
+import { getAccessToken } from "@/utils/api";
 
 const StoreInventory = () => {
   const { t } = useTranslation();
@@ -45,7 +46,7 @@ const StoreInventory = () => {
   // Load all branches and products of the store
   useEffect(() => {
     if (store?.id) {
-      const jwt = localStorage.getItem("jwt");
+      const jwt = getAccessToken();
       dispatch(getAllBranchesByStore({ storeId: store.id, jwt }));
       dispatch(getProductsByStore(store.id));
     }
@@ -98,7 +99,7 @@ const StoreInventory = () => {
           quantity: Number(quantity),
         })
       ).unwrap();
-      toast({ title: t('toast.success'), description: t('dashboard.branchManager.inventory.toast.added') || "Đã thêm tồn kho" });
+      toast({ title: t('toast.success'), description: t('dashboard.branchManager.inventory.toast.added', { defaultValue: "Đã thêm tồn kho" }) });
       setIsAddDialogOpen(false);
       setSelectedProductId("");
       setQuantity(1);
@@ -129,7 +130,7 @@ const StoreInventory = () => {
           },
         })
       ).unwrap();
-      toast({ title: t('toast.success'), description: t('dashboard.branchManager.inventory.toast.updated') || "Đã cập nhật tồn kho" });
+      toast({ title: t('toast.success'), description: t('dashboard.branchManager.inventory.toast.updated', { defaultValue: "Đã cập nhật tồn kho" }) });
       setIsEditDialogOpen(false);
       setEditInventory(null);
       setEditQuantity(1);

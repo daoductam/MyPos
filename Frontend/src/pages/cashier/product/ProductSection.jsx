@@ -15,6 +15,7 @@ import {
 import { getBranchById } from "../../../Redux Toolkit/features/branch/branchThunks";
 import { clearSearchResults } from '@/Redux Toolkit/features/product/productSlice';
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/utils/api";
 
 const ProductSection = ({searchInputRef}) => {
   const { t } = useTranslation();
@@ -46,7 +47,7 @@ const ProductSection = ({searchInputRef}) => {
       console.log("Fetching products...", { branch, userProfile });
 
       // Wait for branch to be loaded
-      if (branch?.storeId && localStorage.getItem("jwt")) {
+      if (branch?.storeId && getAccessToken()) {
         console.log("Fetching products for branch:", branch.storeId);
         try {
           await dispatch(
@@ -62,7 +63,7 @@ const ProductSection = ({searchInputRef}) => {
         }
       } else if (
         userProfile?.branchId &&
-        localStorage.getItem("jwt") &&
+        getAccessToken() &&
         !branch
       ) {
         // If branch is not loaded but we have branchId in userProfile, fetch branch first
@@ -71,7 +72,7 @@ const ProductSection = ({searchInputRef}) => {
           await dispatch(
             getBranchById({
               id: userProfile.branchId,
-              jwt: localStorage.getItem("jwt"),
+              jwt: getAccessToken(),
             })
           ).unwrap();
         } catch (error) {
@@ -95,7 +96,7 @@ const ProductSection = ({searchInputRef}) => {
       return (query) => {
         clearTimeout(timeoutId);
         timeoutId = setTimeout(() => {
-          if (query.trim() && branch?.storeId && localStorage.getItem("jwt")) {
+          if (query.trim() && branch?.storeId && getAccessToken()) {
             dispatch(
               searchProducts({
                 query: query.trim(),

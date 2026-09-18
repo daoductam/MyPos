@@ -3,7 +3,7 @@ import api, { getAccessToken } from "@/utils/api";
 
 // Helper function to get token
 const getAuthToken = () => {
-  const token = getAccessToken() || localStorage.getItem('jwt');
+  const token = getAccessToken();
   return token;
 };
 

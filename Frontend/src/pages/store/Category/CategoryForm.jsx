@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { createCategory, updateCategory } from '@/Redux Toolkit/features/category/categoryThunks';
 import { useToast } from '@/components/ui/use-toast';
 import { useTranslation } from 'react-i18next';
+import { getAccessToken } from '@/utils/api';
 
 const CategoryForm = ({ initialValues, onSubmit, onCancel, isEditing = false }) => {
   const dispatch = useDispatch();
@@ -29,7 +30,7 @@ const CategoryForm = ({ initialValues, onSubmit, onCancel, isEditing = false }) 
 
   const handleSubmit = async (values, { setSubmitting, resetForm }) => {
     try {
-      const token = localStorage.getItem('jwt');
+      const token = getAccessToken();
       const dto = {
         ...values,
         storeId: store.id,

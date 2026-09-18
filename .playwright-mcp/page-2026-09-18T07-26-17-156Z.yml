@@ -1,0 +1,108 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - complementary:
+        - generic:
+          - generic: E2E MiniMart
+          - navigation:
+            - link:
+              - /url: /store/dashboard
+              - generic: Bảng điều khiển
+            - link:
+              - /url: /store/sales
+              - generic: Doanh số
+            - link:
+              - /url: /store/products
+              - generic: Sản phẩm
+            - link:
+              - /url: /store/inventory
+              - generic: Kho hàng
+            - link:
+              - /url: /store/categories
+              - generic: Danh mục
+            - link:
+              - /url: /store/branches
+              - generic: Chi nhánh
+            - link:
+              - /url: /store/employees
+              - generic: Nhân viên
+            - link:
+              - /url: /store/reports
+              - generic: Báo cáo
+            - link:
+              - /url: /store/alerts
+              - generic: Cảnh báo
+          - generic:
+            - link:
+              - /url: /store/settings
+              - generic: Cài đặt
+            - link:
+              - /url: /store/upgrade
+              - generic: Nâng cấp gói
+            - button:
+              - generic: Đăng xuất
+      - generic:
+        - banner:
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng...
+            - generic:
+              - button
+              - button:
+                - generic: vi
+                - generic: Ngôn ngữ
+              - button:
+                - generic:
+                  - generic: E2E POS Owner
+                  - generic: STORE ADMIN
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Quản lý chi nhánh
+                - paragraph: Giám sát tất cả các địa điểm cửa hàng của bạn.
+              - button: Thêm chi nhánh
+            - generic:
+              - generic:
+                - generic:
+                  - table:
+                    - rowgroup:
+                      - row:
+                        - columnheader: Tên chi nhánh
+                        - columnheader: Địa chỉ
+                        - columnheader: Quản lý
+                        - columnheader: Điện thoại
+                        - columnheader: Hành động
+                    - rowgroup:
+                      - row:
+                        - cell:
+                          - generic:
+                            - heading [level=3]: Không tìm thấy chi nhánh
+                            - paragraph: Thêm chi nhánh đầu tiên để bắt đầu.
+    - list
+  - dialog [ref=f2e139]:
+    - generic [ref=f2e140]:
+      - heading "Thêm chi nhánh mới" [level=2] [ref=f2e141]
+      - paragraph [ref=f2e142]: Nhập thông tin chi tiết cho chi nhánh mới.
+    - generic [ref=f2e143]:
+      - generic [ref=f2e144]:
+        - generic [ref=f2e145]: Tên chi nhánh
+        - textbox "Tên chi nhánh" [active] [ref=f2e146]:
+          - /placeholder: Nhập tên chi nhánh
+      - generic [ref=f2e147]:
+        - generic [ref=f2e148]: Địa chỉ
+        - textbox "Địa chỉ" [ref=f2e149]:
+          - /placeholder: Nhập địa chỉ chi nhánh
+      - generic [ref=f2e150]:
+        - generic [ref=f2e151]: Tên quản lý
+        - textbox "Tên quản lý" [ref=f2e152]:
+          - /placeholder: Nhập tên quản lý
+      - generic [ref=f2e153]:
+        - generic [ref=f2e154]: Số điện thoại
+        - textbox "Số điện thoại" [ref=f2e155]:
+          - /placeholder: Nhập số điện thoại
+      - generic [ref=f2e156]:
+        - button "Hủy" [ref=f2e157]
+        - button "Thêm chi nhánh" [ref=f2e158]
+    - button "Close" [ref=f2e159]

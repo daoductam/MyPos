@@ -1,0 +1,120 @@
+- generic [ref=f12e2]:
+  - generic [ref=f12e62]:
+    - generic [ref=f12e75]:
+      - heading "POS Pro" [level=1] [ref=f12e82]
+      - navigation [ref=f12e83]:
+        - link "Máy bán hàng POS" [ref=f12e84] [cursor=pointer]:
+          - /url: /cashier
+        - link "Lịch sử đơn hàng" [ref=f12e91] [cursor=pointer]:
+          - /url: /cashier/orders
+        - link "Trả hàng/Hoàn tiền" [ref=f12e97] [cursor=pointer]:
+          - /url: /cashier/returns
+        - link "Khách hàng" [ref=f12e103] [cursor=pointer]:
+          - /url: /cashier/customers
+        - link "Tổng kết ca làm việc" [active] [ref=f12e111] [cursor=pointer]:
+          - /url: /cashier/shift-summary
+      - generic [ref=f12e117]:
+        - heading "Thông tin chi nhánh" [level=3] [ref=f12e118]
+        - paragraph [ref=f12e119]:
+          - strong [ref=f12e120]: "Họ tên:"
+          - text: E2E Cầu Giấy
+        - paragraph [ref=f12e121]:
+          - strong [ref=f12e122]: "Địa chỉ:"
+          - text: 456 Cầu Giấy, Hà Nội
+      - generic [ref=f12e123]:
+        - generic [ref=f12e124]: Ngôn ngữ
+        - generic [ref=f12e130]:
+          - button "Tiếng Việt" [ref=f12e131]
+          - button "English" [ref=f12e132]
+        - button "Kết thúc ca & Đăng xuất" [ref=f12e133]
+    - main [ref=f12e134]:
+      - generic [ref=f12e615]:
+        - generic [ref=f12e617]:
+          - heading "Tổng kết ca làm việc" [level=1] [ref=f12e618]
+          - generic [ref=f12e619]:
+            - button "In hóa đơn" [ref=f12e620]
+            - button "Kết thúc ca & Đăng xuất" [ref=f12e621]
+        - generic [ref=f12e622]:
+          - generic [ref=f12e623]:
+            - generic [ref=f12e625]:
+              - heading "Thông tin ca" [level=2] [ref=f12e626]
+              - generic [ref=f12e627]:
+                - generic [ref=f12e628]:
+                  - generic [ref=f12e629]: "Thu ngân:"
+                  - generic [ref=f12e630]: E2E Cashier
+                - generic [ref=f12e631]:
+                  - generic [ref=f12e632]: "Bắt đầu ca:"
+                  - generic [ref=f12e633]: 16:19 18 thg 9, 2026
+                - generic [ref=f12e634]:
+                  - generic [ref=f12e635]: "Kết thúc ca:"
+                  - generic [ref=f12e636]: đang diễn ra
+                - generic [ref=f12e637]:
+                  - generic [ref=f12e638]: "Thời lượng:"
+                  - generic [ref=f12e639]: "--"
+            - generic [ref=f12e641]:
+              - heading "Tóm tắt doanh số" [level=2] [ref=f12e642]
+              - generic [ref=f12e643]:
+                - generic [ref=f12e644]:
+                  - generic [ref=f12e645]: "Tổng đơn hàng:"
+                  - generic [ref=f12e646]: "1"
+                - generic [ref=f12e647]:
+                  - generic [ref=f12e648]: "Tổng doanh số:"
+                  - generic [ref=f12e649]: VNĐ 8.800
+                - generic [ref=f12e650]:
+                  - generic [ref=f12e651]: "Tổng hoàn tiền:"
+                  - generic [ref=f12e652]: "-VNĐ 8.800"
+                - generic [ref=f12e653]:
+                  - generic [ref=f12e654]: "Doanh số ròng:"
+                  - generic [ref=f12e655]: VNĐ 0
+          - generic [ref=f12e656]:
+            - generic [ref=f12e658]:
+              - heading "Tóm tắt thanh toán" [level=2] [ref=f12e659]
+              - generic [ref=f12e666]:
+                - generic [ref=f12e667]:
+                  - generic [ref=f12e668]: 💵 Tiền mặt
+                  - generic [ref=f12e669]: VNĐ 8.800
+                - generic [ref=f12e670]:
+                  - generic [ref=f12e671]: 1 giao dịch
+                  - generic [ref=f12e672]: 100.0%
+            - generic [ref=f12e674]:
+              - heading "Sản phẩm bán chạy nhất" [level=2] [ref=f12e675]
+              - generic [ref=f12e677]:
+                - generic [ref=f12e678]: "1"
+                - generic [ref=f12e679]:
+                  - generic [ref=f12e680]:
+                    - generic [ref=f12e681]: Sữa chua Vinamilk
+                    - generic [ref=f12e682]: VNĐ 8.000
+                  - generic [ref=f12e683]: đã bán sản phẩm
+          - generic [ref=f12e685]:
+            - generic [ref=f12e687]:
+              - heading "Đơn hàng gần đây" [level=2] [ref=f12e688]
+              - table [ref=f12e690]:
+                - rowgroup [ref=f12e691]:
+                  - row [ref=f12e692]:
+                    - columnheader "Mã đơn hàng" [ref=f12e693]
+                    - columnheader "Ngày lập" [ref=f12e694]
+                    - columnheader "Thanh toán" [ref=f12e695]
+                    - columnheader "Tổng tiền" [ref=f12e696]
+                - rowgroup [ref=f12e697]:
+                  - row [ref=f12e698]:
+                    - cell "11" [ref=f12e699]
+                    - cell "16:19" [ref=f12e700]
+                    - cell "💵 Tiền mặt" [ref=f12e701]
+                    - cell "VNĐ 8.800" [ref=f12e706]
+            - generic [ref=f12e708]:
+              - heading "Hoàn tiền" [level=2] [ref=f12e709]
+              - table [ref=f12e711]:
+                - rowgroup [ref=f12e712]:
+                  - row [ref=f12e713]:
+                    - columnheader "Mã hoàn tiền" [ref=f12e714]
+                    - columnheader "Mã đơn hàng" [ref=f12e715]
+                    - columnheader "Lý do" [ref=f12e716]
+                    - columnheader "Số tiền" [ref=f12e717]
+                - rowgroup [ref=f12e718]:
+                  - row [ref=f12e719]:
+                    - cell "RFD-5" [ref=f12e720]
+                    - cell "ORD-11" [ref=f12e721]
+                    - cell "Sản phẩm bị hỏng" [ref=f12e722]
+                    - cell "VNĐ 8.800" [ref=f12e723]
+  - region "Notifications (F8)":
+    - list

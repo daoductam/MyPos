@@ -1,0 +1,679 @@
+- generic [ref=f11e2]:
+  - generic [ref=f11e1065]:
+    - banner [ref=f11e1066]:
+      - generic [ref=f11e1068]:
+        - generic [ref=f11e1069]: POS Pro
+        - navigation [ref=f11e1078]:
+          - link "Tính năng" [ref=f11e1079] [cursor=pointer]:
+            - /url: "#features"
+          - link "Tại sao chọn chúng tôi" [ref=f11e1080] [cursor=pointer]:
+            - /url: "#why-us"
+          - link "Bản demo" [ref=f11e1081] [cursor=pointer]:
+            - /url: "#demo"
+          - link "Bảng giá" [ref=f11e1082] [cursor=pointer]:
+            - /url: "#pricing"
+          - link "Đánh giá" [ref=f11e1083] [cursor=pointer]:
+            - /url: "#testimonials"
+          - link "Liên hệ" [ref=f11e1084] [cursor=pointer]:
+            - /url: "#contact"
+        - generic [ref=f11e1085]:
+          - button "Change language" [ref=f11e1087]:
+            - generic [ref=f11e1091]: 🇻🇳 Tiếng Việt
+          - button "Đăng nhập" [ref=f11e1092]
+          - button "Yêu cầu Demo" [ref=f11e1093]
+    - main [ref=f11e1094]:
+      - generic [ref=f11e1097]:
+        - generic [ref=f11e1098]: "Tính năng mới: Đã có quản lý đa cửa hàng"
+        - heading [level=1] [ref=f11e1099]
+        - paragraph [ref=f11e1102]: Hợp nhất dữ liệu bán hàng, tồn kho và khách hàng vào một nền tảng trực quan duy nhất. Đưa ra quyết định thông minh hơn, làm hài lòng khách hàng và chứng kiến doanh nghiệp của bạn phát triển.
+        - generic [ref=f11e1103]:
+          - generic [ref=f11e1104]: Thanh toán nhanh
+          - generic [ref=f11e1111]: Phân tích thời gian thực
+          - generic [ref=f11e1116]: Truy cập bảo mật
+          - generic [ref=f11e1121]: Sẵn sàng cho Thuế (VAT)
+        - generic [ref=f11e1127]:
+          - button "Bắt đầu dùng thử miễn phí" [ref=f11e1128]
+          - button "Xem cách hoạt động" [ref=f11e1129]
+      - generic [ref=f11e1131]:
+        - generic [ref=f11e1132]:
+          - heading "Được tin dùng bởi các doanh nghiệp sáng tạo" [level=2] [ref=f11e1133]
+          - paragraph [ref=f11e1134]: Tham gia cùng hàng nghìn doanh nghiệp thành công sử dụng nền tảng của chúng tôi
+        - generic [ref=f11e1135]:
+          - generic [ref=f11e1136]: Thế Giới Di Động
+          - generic [ref=f11e1137]: Highlands Coffee
+          - generic [ref=f11e1138]: Sài Gòn Co.op
+          - generic [ref=f11e1139]: Thực phẩm Vissan
+          - generic [ref=f11e1140]: FPT Shop
+      - generic [ref=f11e1142]:
+        - generic [ref=f11e1143]:
+          - heading "Mọi thứ bạn cần để vận hành cửa hàng" [level=2] [ref=f11e1144]
+          - paragraph [ref=f11e1145]: Hệ thống POS toàn diện của chúng tôi bao gồm tất cả các tính năng cần thiết để các nhà bán lẻ hiện đại thành công.
+        - generic [ref=f11e1146]:
+          - generic [ref=f11e1147]:
+            - heading "Quét mã vạch & Thanh toán" [level=3] [ref=f11e1153]
+            - paragraph [ref=f11e1154]: Quét mã vạch cực nhanh với khả năng tra cứu sản phẩm và thanh toán tức thì
+          - generic [ref=f11e1155]:
+            - heading "Quản lý Kho & Tồn kho" [level=3] [ref=f11e1159]
+            - paragraph [ref=f11e1160]: Theo dõi tồn kho thời gian thực với cảnh báo tồn kho thấp và tự động đặt hàng
+          - generic [ref=f11e1161]:
+            - heading "Hồ sơ Khách hàng & Nhân viên" [level=3] [ref=f11e1168]
+            - paragraph [ref=f11e1169]: Hồ sơ toàn diện cho khách hàng và quản lý nhân viên dựa trên vai trò
+          - generic [ref=f11e1170]:
+            - heading "Kiểm soát truy cập theo vai trò" [level=3] [ref=f11e1174]
+            - paragraph [ref=f11e1175]: Kiểm soát truy cập an toàn với các quyền có thể tùy chỉnh cho các vai trò khác nhau
+          - generic [ref=f11e1176]:
+            - heading "Báo cáo bán hàng" [level=3] [ref=f11e1181]
+            - paragraph [ref=f11e1182]: Phân tích và báo cáo chi tiết để theo dõi hiệu suất và tăng trưởng
+          - generic [ref=f11e1183]:
+            - heading "Quản lý đa cửa hàng" [level=3] [ref=f11e1190]
+            - paragraph [ref=f11e1191]: Quản lý nhiều địa điểm từ một bảng điều khiển duy nhất với sự kiểm soát tập trung
+      - generic [ref=f11e1195]:
+        - generic [ref=f11e1196]:
+          - heading "Tại sao chọn hệ thống POS của chúng tôi?" [level=2] [ref=f11e1197]
+          - paragraph [ref=f11e1198]: Chúng tôi thiết kế hệ thống POS hướng tới các nhà bán lẻ hiện đại, tập trung vào sự dễ sử dụng, độ tin cậy và các tính năng mạnh mẽ thúc đẩy tăng trưởng kinh doanh.
+          - generic [ref=f11e1199]:
+            - generic [ref=f11e1200]: Giao diện dễ sử dụng
+            - generic [ref=f11e1205]: Hoạt động ngoại tuyến
+            - generic [ref=f11e1210]: Hóa đơn sẵn sàng cho Thuế (VAT)
+            - generic [ref=f11e1215]: Thiết kế thân thiện với di động
+            - generic [ref=f11e1220]: Hỗ trợ 24/7
+        - generic [ref=f11e1225]:
+          - generic [ref=f11e1226]:
+            - heading "Tốc độ cực nhanh" [level=4] [ref=f11e1229]
+            - paragraph [ref=f11e1230]: Giao dịch tức thì và đồng bộ dữ liệu thời gian thực.
+          - generic [ref=f11e1231]:
+            - heading "Bảo mật cấp Ngân hàng" [level=4] [ref=f11e1234]
+            - paragraph [ref=f11e1235]: Dữ liệu của bạn luôn tuyệt đối an toàn và được mã hóa.
+          - generic [ref=f11e1236]:
+            - heading "Hỗ trợ 24/7" [level=4] [ref=f11e1242]
+            - paragraph [ref=f11e1243]: Đội ngũ của chúng tôi luôn sẵn sàng hỗ trợ bạn thành công.
+      - generic [ref=f11e1246]:
+        - generic [ref=f11e1247]:
+          - heading "Khám phá Hành động" [level=2] [ref=f11e1248]
+          - paragraph [ref=f11e1249]: Trải nghiệm giao diện trực quan và các tính năng mạnh mẽ thông qua bản demo tương tác của chúng tôi
+        - generic [ref=f11e1250]:
+          - generic [ref=f11e1251]:
+            - heading "Khám phá tính năng" [level=3] [ref=f11e1252]
+            - generic [ref=f11e1253]:
+              - button "Máy POS" [ref=f11e1254]
+              - button "Phân tích" [ref=f11e1264]
+              - button "Kho hàng" [ref=f11e1270]
+              - button "Khách hàng" [ref=f11e1278]
+            - generic [ref=f11e1287]:
+              - heading "Tính năng chính:" [level=4] [ref=f11e1288]
+              - list [ref=f11e1289]:
+                - listitem [ref=f11e1290]:
+                  - generic [ref=f11e1291]: "1"
+                  - generic [ref=f11e1293]: Giao diện cảm ứng trực quan
+                - listitem [ref=f11e1294]:
+                  - generic [ref=f11e1295]: "2"
+                  - generic [ref=f11e1297]: Quét mã vạch cực nhanh
+                - listitem [ref=f11e1298]:
+                  - generic [ref=f11e1299]: "3"
+                  - generic [ref=f11e1301]: Tìm kiếm sản phẩm nhanh chóng
+                - listitem [ref=f11e1302]:
+                  - generic [ref=f11e1303]: "4"
+                  - generic [ref=f11e1305]: Phím tắt có thể tùy chỉnh
+                - listitem [ref=f11e1306]:
+                  - generic [ref=f11e1307]: "5"
+                  - generic [ref=f11e1309]: Nhiều phương thức thanh toán
+                - listitem [ref=f11e1310]:
+                  - generic [ref=f11e1311]: "6"
+                  - generic [ref=f11e1313]: Tùy chỉnh biên lai hóa đơn
+            - button "Yêu cầu Demo đầy đủ" [ref=f11e1315]
+          - generic [ref=f11e1316]:
+            - generic [ref=f11e1317]:
+              - generic [ref=f11e1318]:
+                - generic [ref=f11e1319]: Máy bán hàng POS - Thanh toán
+                - generic [ref=f11e1325]:
+                  - button [ref=f11e1326]
+                  - generic [ref=f11e1329]: Nhấn để xem
+              - generic [ref=f11e1330]:
+                - generic [ref=f11e1332]:
+                  - generic [ref=f11e1333]:
+                    - generic [ref=f11e1335]:
+                      - textbox "Tìm kiếm sản phẩm..." [ref=f11e1336]
+                      - button "Quét mã" [ref=f11e1337]
+                    - generic [ref=f11e1338]:
+                      - generic [ref=f11e1339] [cursor=pointer]:
+                        - paragraph [ref=f11e1342]: Sản phẩm 1
+                        - paragraph [ref=f11e1343]: 45.000đ
+                      - generic [ref=f11e1344] [cursor=pointer]:
+                        - paragraph [ref=f11e1347]: Sản phẩm 2
+                        - paragraph [ref=f11e1348]: 90.000đ
+                      - generic [ref=f11e1349] [cursor=pointer]:
+                        - paragraph [ref=f11e1352]: Sản phẩm 3
+                        - paragraph [ref=f11e1353]: 135.000đ
+                      - generic [ref=f11e1354] [cursor=pointer]:
+                        - paragraph [ref=f11e1357]: Sản phẩm 4
+                        - paragraph [ref=f11e1358]: 180.000đ
+                      - generic [ref=f11e1359] [cursor=pointer]:
+                        - paragraph [ref=f11e1362]: Sản phẩm 5
+                        - paragraph [ref=f11e1363]: 225.000đ
+                      - generic [ref=f11e1364] [cursor=pointer]:
+                        - paragraph [ref=f11e1367]: Sản phẩm 6
+                        - paragraph [ref=f11e1368]: 270.000đ
+                      - generic [ref=f11e1369] [cursor=pointer]:
+                        - paragraph [ref=f11e1372]: Sản phẩm 7
+                        - paragraph [ref=f11e1373]: 315.000đ
+                      - generic [ref=f11e1374] [cursor=pointer]:
+                        - paragraph [ref=f11e1377]: Sản phẩm 8
+                        - paragraph [ref=f11e1378]: 360.000đ
+                      - generic [ref=f11e1379] [cursor=pointer]:
+                        - paragraph [ref=f11e1382]: Sản phẩm 9
+                        - paragraph [ref=f11e1383]: 405.000đ
+                      - generic [ref=f11e1384] [cursor=pointer]:
+                        - paragraph [ref=f11e1387]: Sản phẩm 10
+                        - paragraph [ref=f11e1388]: 450.000đ
+                      - generic [ref=f11e1389] [cursor=pointer]:
+                        - paragraph [ref=f11e1392]: Sản phẩm 11
+                        - paragraph [ref=f11e1393]: 495.000đ
+                      - generic [ref=f11e1394] [cursor=pointer]:
+                        - paragraph [ref=f11e1397]: Sản phẩm 12
+                        - paragraph [ref=f11e1398]: 540.000đ
+                  - generic [ref=f11e1399]:
+                    - generic [ref=f11e1400]:
+                      - heading "Đơn hàng hiện tại" [level=3] [ref=f11e1401]
+                      - generic [ref=f11e1402]:
+                        - generic [ref=f11e1403]: "Sản phẩm: 3"
+                        - generic [ref=f11e1404]: "Tổng: 544.500đ"
+                    - generic [ref=f11e1405]:
+                      - generic [ref=f11e1406]:
+                        - generic [ref=f11e1407]:
+                          - paragraph [ref=f11e1408]: Sản phẩm 1
+                          - generic [ref=f11e1409]:
+                            - generic [ref=f11e1410]: 45.000đ
+                            - generic [ref=f11e1411]: ×
+                            - generic [ref=f11e1412]: "1"
+                        - paragraph [ref=f11e1413]: 45.000đ
+                      - generic [ref=f11e1414]:
+                        - generic [ref=f11e1415]:
+                          - paragraph [ref=f11e1416]: Sản phẩm 2
+                          - generic [ref=f11e1417]:
+                            - generic [ref=f11e1418]: 90.000đ
+                            - generic [ref=f11e1419]: ×
+                            - generic [ref=f11e1420]: "2"
+                        - paragraph [ref=f11e1421]: 180.000đ
+                      - generic [ref=f11e1422]:
+                        - generic [ref=f11e1423]:
+                          - paragraph [ref=f11e1424]: Sản phẩm 3
+                          - generic [ref=f11e1425]:
+                            - generic [ref=f11e1426]: 135.000đ
+                            - generic [ref=f11e1427]: ×
+                            - generic [ref=f11e1428]: "2"
+                        - paragraph [ref=f11e1429]: 270.000đ
+                    - generic [ref=f11e1430]:
+                      - generic [ref=f11e1431]:
+                        - generic [ref=f11e1432]: Tạm tính
+                        - generic [ref=f11e1433]: 495.000đ
+                      - generic [ref=f11e1434]:
+                        - generic [ref=f11e1435]: Thuế (VAT 10%)
+                        - generic [ref=f11e1436]: 49.500đ
+                      - generic [ref=f11e1437]:
+                        - generic [ref=f11e1438]: Tổng cộng
+                        - generic [ref=f11e1439]: 544.500đ
+                    - generic [ref=f11e1440]:
+                      - button "Tạm giữ" [ref=f11e1441]
+                      - button "Thanh toán" [ref=f11e1442]
+                - generic [ref=f11e1444]:
+                  - button [ref=f11e1445]
+                  - paragraph [ref=f11e1448]: Nhấn để xem Demo tương tác
+            - generic [ref=f11e1449]:
+              - paragraph [ref=f11e1450]: Bạn muốn xem thêm? Hãy đặt lịch hẹn demo cá nhân hóa với đội ngũ của chúng tôi.
+              - button "Đặt lịch Demo trực tiếp" [ref=f11e1451]
+      - generic [ref=f11e1454]:
+        - generic [ref=f11e1455]:
+          - generic [ref=f11e1456]: Ứng dụng di động
+          - heading "Quản lý kinh doanh ở mọi nơi với ứng dụng di động" [level=2] [ref=f11e1460]
+          - paragraph [ref=f11e1461]: Ứng dụng di động của chúng tôi cho phép bạn tự do quản lý cơ sở kinh doanh từ bất cứ đâu. Kiểm tra doanh số, cập nhật tồn kho và luôn kết nối với đội ngũ — tất cả từ điện thoại của bạn.
+          - generic [ref=f11e1462]:
+            - generic [ref=f11e1463]: Theo dõi doanh số thời gian thực
+            - generic [ref=f11e1468]: Quản lý tồn kho mọi lúc mọi nơi
+            - generic [ref=f11e1473]: Thông báo đẩy khi sắp hết hàng
+            - generic [ref=f11e1478]: Tạo biên lai trên di động
+            - generic [ref=f11e1483]: Quản lý khách hàng
+            - generic [ref=f11e1488]: Hoạt động ngoại tuyến
+          - generic [ref=f11e1493]:
+            - button "Tải cho iOS" [ref=f11e1494]
+            - button "Tải cho Android" [ref=f11e1495]
+        - generic [ref=f11e1496]:
+          - generic [ref=f11e1501]:
+            - generic [ref=f11e1504]:
+              - heading "POS Pro" [level=3] [ref=f11e1505]
+              - paragraph [ref=f11e1506]: Bảng điều khiển
+            - generic [ref=f11e1508]:
+              - generic [ref=f11e1509]:
+                - generic [ref=f11e1510]:
+                  - paragraph [ref=f11e1511]: Doanh số hôm nay
+                  - paragraph [ref=f11e1512]: 12,450K
+                  - paragraph [ref=f11e1513]: +8% so với hôm qua
+                - generic [ref=f11e1514]:
+                  - paragraph [ref=f11e1515]: Đơn hàng
+                  - paragraph [ref=f11e1516]: "48"
+                  - paragraph [ref=f11e1517]: +5 đơn mới hôm nay
+              - generic [ref=f11e1518]:
+                - generic [ref=f11e1519]:
+                  - heading "Đơn hàng gần đây" [level=4] [ref=f11e1520]
+                  - paragraph [ref=f11e1521]: Xem tất cả
+                - generic [ref=f11e1523]:
+                  - generic [ref=f11e1524]:
+                    - paragraph [ref=f11e1525]: "Đơn hàng #1001"
+                    - paragraph [ref=f11e1526]: 2 phút trước
+                  - paragraph [ref=f11e1527]: 180.000đ
+                - generic [ref=f11e1529]:
+                  - generic [ref=f11e1530]:
+                    - paragraph [ref=f11e1531]: "Đơn hàng #1002"
+                    - paragraph [ref=f11e1532]: 2 phút trước
+                  - paragraph [ref=f11e1533]: 360.000đ
+                - generic [ref=f11e1535]:
+                  - generic [ref=f11e1536]:
+                    - paragraph [ref=f11e1537]: "Đơn hàng #1003"
+                    - paragraph [ref=f11e1538]: 2 phút trước
+                  - paragraph [ref=f11e1539]: 540.000đ
+              - generic [ref=f11e1540]:
+                - heading "Chức năng nhanh" [level=4] [ref=f11e1541]
+                - generic [ref=f11e1542]:
+                  - paragraph [ref=f11e1546]: Bán mới
+                  - paragraph [ref=f11e1550]: Tồn kho
+                  - paragraph [ref=f11e1554]: Báo cáo
+            - generic [ref=f11e1555]:
+              - paragraph [ref=f11e1558]: Trang chủ
+              - paragraph [ref=f11e1561]: Doanh số
+              - paragraph [ref=f11e1564]: Sản phẩm
+              - paragraph [ref=f11e1567]: Thêm
+          - paragraph [ref=f11e1581]: Quét để tải về
+      - generic [ref=f11e1583]:
+        - generic [ref=f11e1584]:
+          - heading "Được tin dùng bởi các doanh nghiệp giống như bạn" [level=2] [ref=f11e1585]
+          - paragraph [ref=f11e1586]: Đừng chỉ tin vào lời nói của chúng tôi. Hãy xem khách hàng nói gì về việc hệ thống POS của chúng tôi đã thay đổi doanh nghiệp của họ như thế nào.
+        - generic [ref=f11e1587]:
+          - generic [ref=f11e1593]:
+            - generic [ref=f11e1596]:
+              - generic [ref=f11e1597]:
+                - generic [ref=f11e1598]: R
+                - heading "Rajesh Kumar" [level=3] [ref=f11e1606]
+                - paragraph [ref=f11e1607]: Chủ sở hữu, Metro Retail
+                - generic [ref=f11e1619]:
+                  - generic [ref=f11e1620]:
+                    - generic [ref=f11e1621]: "Doanh nghiệp:"
+                    - generic [ref=f11e1622]: Siêu thị
+                  - generic [ref=f11e1623]:
+                    - generic [ref=f11e1624]: "Quy mô đội ngũ:"
+                    - generic [ref=f11e1625]: 50+ nhân viên
+                  - generic [ref=f11e1626]:
+                    - generic [ref=f11e1627]: "Đã sử dụng:"
+                    - generic [ref=f11e1628]: 2 năm
+              - generic [ref=f11e1629]:
+                - paragraph [ref=f11e1631]: "\"Việc triển khai hệ thống POS này đã thay đổi hoàn toàn hoạt động kinh doanh của chúng tôi. Riêng tính năng quản lý tồn kho đã giúp chúng tôi tiết kiệm vô số thời gian và giảm 35% sai sót.\""
+                - button "Đọc toàn bộ câu chuyện" [ref=f11e1633]
+            - generic [ref=f11e1636]:
+              - generic [ref=f11e1637]:
+                - generic [ref=f11e1638]: P
+                - heading "Priya Sharma" [level=3] [ref=f11e1646]
+                - paragraph [ref=f11e1647]: Quản lý, Chuỗi Cà phê
+                - generic [ref=f11e1659]:
+                  - generic [ref=f11e1660]:
+                    - generic [ref=f11e1661]: "Doanh nghiệp:"
+                    - generic [ref=f11e1662]: Nhà hàng
+                  - generic [ref=f11e1663]:
+                    - generic [ref=f11e1664]: "Quy mô đội ngũ:"
+                    - generic [ref=f11e1665]: 25-50 nhân viên
+                  - generic [ref=f11e1666]:
+                    - generic [ref=f11e1667]: "Đã sử dụng:"
+                    - generic [ref=f11e1668]: 1.5 năm
+              - generic [ref=f11e1669]:
+                - paragraph [ref=f11e1671]: "\"Các tính năng quản lý khách hàng đã giúp chúng tôi xây dựng mối quan hệ bền chặt hơn với những khách hàng thân thiết.\""
+                - button "Đọc toàn bộ câu chuyện" [ref=f11e1673]
+            - generic [ref=f11e1676]:
+              - generic [ref=f11e1677]:
+                - generic [ref=f11e1678]: V
+                - heading "Vikram Singh" [level=3] [ref=f11e1686]
+                - paragraph [ref=f11e1687]: Giám đốc, Trung tâm Kinh doanh
+                - generic [ref=f11e1699]:
+                  - generic [ref=f11e1700]:
+                    - generic [ref=f11e1701]: "Doanh nghiệp:"
+                    - generic [ref=f11e1702]: Điện tử
+                  - generic [ref=f11e1703]:
+                    - generic [ref=f11e1704]: "Quy mô đội ngũ:"
+                    - generic [ref=f11e1705]: 10-25 nhân viên
+                  - generic [ref=f11e1706]:
+                    - generic [ref=f11e1707]: "Đã sử dụng:"
+                    - generic [ref=f11e1708]: 1 năm
+              - generic [ref=f11e1709]:
+                - paragraph [ref=f11e1711]: "\"Bảng điều khiển phân tích cung cấp cho chúng tôi những thông tin chi tiết theo thời gian thực vô cùng quan trọng cho việc ra quyết định.\""
+                - button "Đọc toàn bộ câu chuyện" [ref=f11e1713]
+            - generic [ref=f11e1716]:
+              - generic [ref=f11e1717]:
+                - generic [ref=f11e1718]: A
+                - heading "Ananya Patel" [level=3] [ref=f11e1726]
+                - paragraph [ref=f11e1727]: CEO, Quick Mart
+                - generic [ref=f11e1739]:
+                  - generic [ref=f11e1740]:
+                    - generic [ref=f11e1741]: "Doanh nghiệp:"
+                    - generic [ref=f11e1742]: Cửa hàng tiện lợi
+                  - generic [ref=f11e1743]:
+                    - generic [ref=f11e1744]: "Quy mô đội ngũ:"
+                    - generic [ref=f11e1745]: 100+ nhân viên
+                  - generic [ref=f11e1746]:
+                    - generic [ref=f11e1747]: "Đã sử dụng:"
+                    - generic [ref=f11e1748]: 3 năm
+              - generic [ref=f11e1749]:
+                - paragraph [ref=f11e1751]: "\"Khả năng quản lý đa cửa hàng đã tạo nên bước ngoặt cho doanh nghiệp đang mở rộng của chúng tôi.\""
+                - button "Đọc toàn bộ câu chuyện" [ref=f11e1753]
+          - generic [ref=f11e1754]:
+            - button "Go to testimonial 1" [ref=f11e1755]
+            - button "Go to testimonial 2" [ref=f11e1756]
+            - button "Go to testimonial 3" [ref=f11e1757]
+            - button "Go to testimonial 4" [ref=f11e1758]
+          - button "Previous testimonial" [ref=f11e1759]
+          - button "Next testimonial" [ref=f11e1762]
+        - generic [ref=f11e1765]:
+          - generic [ref=f11e1766]:
+            - paragraph [ref=f11e1767]: 500+
+            - paragraph [ref=f11e1768]: Khách hàng tin dùng
+          - generic [ref=f11e1769]:
+            - paragraph [ref=f11e1770]: 98%
+            - paragraph [ref=f11e1771]: Sự hài lòng khách hàng
+          - generic [ref=f11e1772]:
+            - paragraph [ref=f11e1773]: 5.000 Tỷ+
+            - paragraph [ref=f11e1774]: Doanh thu xử lý
+          - generic [ref=f11e1775]:
+            - paragraph [ref=f11e1776]: 24/7
+            - paragraph [ref=f11e1777]: Hỗ trợ khách hàng
+      - generic [ref=f11e1779]:
+        - generic [ref=f11e1780]:
+          - heading "Gói giá đơn giản, minh bạch" [level=2] [ref=f11e1781]
+          - paragraph [ref=f11e1782]: Chọn gói phù hợp nhất với quy mô doanh nghiệp của bạn. Tất cả các gói đều bao gồm dùng thử miễn phí 14 ngày.
+        - generic [ref=f11e1783]:
+          - generic [ref=f11e1784]:
+            - generic [ref=f11e1785]:
+              - heading "Cơ bản" [level=3] [ref=f11e1786]
+              - generic [ref=f11e1787]:
+                - generic [ref=f11e1788]: Miễn phí
+                - generic [ref=f11e1789]: /tháng
+            - list [ref=f11e1790]:
+              - listitem [ref=f11e1791]:
+                - generic [ref=f11e1795]: 1 cửa hàng
+              - listitem [ref=f11e1796]:
+                - generic [ref=f11e1800]: Tối đa 100 sản phẩm
+              - listitem [ref=f11e1801]:
+                - generic [ref=f11e1805]: Báo cáo cơ bản
+              - listitem [ref=f11e1806]:
+                - generic [ref=f11e1810]: Hỗ trợ qua email
+            - button "Bắt đầu ngay" [ref=f11e1811]
+          - generic [ref=f11e1812]:
+            - generic [ref=f11e1813]: Phổ biến nhất
+            - generic [ref=f11e1814]:
+              - heading "Chuyên nghiệp" [level=3] [ref=f11e1815]
+              - generic [ref=f11e1816]:
+                - generic [ref=f11e1817]: 499.000đ
+                - generic [ref=f11e1818]: /tháng
+            - list [ref=f11e1819]:
+              - listitem [ref=f11e1820]:
+                - generic [ref=f11e1824]: Tối đa 5 cửa hàng
+              - listitem [ref=f11e1825]:
+                - generic [ref=f11e1829]: Sản phẩm không giới hạn
+              - listitem [ref=f11e1830]:
+                - generic [ref=f11e1834]: Phân tích nâng cao
+              - listitem [ref=f11e1835]:
+                - generic [ref=f11e1839]: Hỗ trợ ưu tiên
+              - listitem [ref=f11e1840]:
+                - generic [ref=f11e1844]: Quản lý nhân viên
+            - button "Bắt đầu ngay" [ref=f11e1845]
+          - generic [ref=f11e1846]:
+            - generic [ref=f11e1847]:
+              - heading "Doanh nghiệp" [level=3] [ref=f11e1848]
+              - generic [ref=f11e1849]: Tùy chỉnh
+            - list [ref=f11e1851]:
+              - listitem [ref=f11e1852]:
+                - generic [ref=f11e1856]: Không giới hạn cửa hàng
+              - listitem [ref=f11e1857]:
+                - generic [ref=f11e1861]: Tính năng tùy chỉnh
+              - listitem [ref=f11e1862]:
+                - generic [ref=f11e1866]: Quản lý chuyên biệt
+              - listitem [ref=f11e1867]:
+                - generic [ref=f11e1871]: Cam kết SLA
+              - listitem [ref=f11e1872]:
+                - generic [ref=f11e1876]: Tích hợp API
+            - button "Liên hệ bán hàng" [ref=f11e1877]
+        - generic [ref=f11e1878]:
+          - paragraph [ref=f11e1879]: Bao gồm dùng thử miễn phí 14 ngày. Không cần thẻ tín dụng.
+          - generic [ref=f11e1880]: Cam kết hoàn tiền 30 ngày cho tất cả các gói trả phí.
+      - generic [ref=f11e1886]:
+        - generic [ref=f11e1887]:
+          - heading "So sánh tính năng" [level=2] [ref=f11e1888]
+          - paragraph [ref=f11e1889]: Xem gói dịch vụ nào phù hợp nhất với nhu cầu kinh doanh của bạn
+        - generic [ref=f11e1891]:
+          - generic [ref=f11e1892]:
+            - generic [ref=f11e1893]: Tính năng
+            - generic [ref=f11e1894]: Cơ bản
+            - generic [ref=f11e1895]: Chuyên nghiệp
+            - generic [ref=f11e1896]: Doanh nghiệp
+          - generic [ref=f11e1897]:
+            - generic [ref=f11e1898]:
+              - heading [level=3] [ref=f11e1899]:
+                - button "Tính năng POS cốt lõi" [expanded] [ref=f11e1900]
+              - region "Tính năng POS cốt lõi" [ref=f11e1901]:
+                - generic [ref=f11e1903]:
+                  - generic [ref=f11e1904]: Quét mã vạch
+                  - generic [ref=f11e1918]: In biên lai
+                  - generic [ref=f11e1932]: Quản lý sản phẩm
+                  - generic [ref=f11e1946]: Cơ sở dữ liệu khách hàng
+                  - generic [ref=f11e1960]: Chế độ Ngoại tuyến
+            - heading [level=3] [ref=f11e1975]:
+              - button "Tính năng nâng cao" [ref=f11e1976]
+            - heading [level=3] [ref=f11e1978]:
+              - button "Tính năng doanh nghiệp" [ref=f11e1979]
+        - button "Xem tất cả tính năng" [ref=f11e1981]
+      - generic [ref=f11e1985]:
+        - heading "Need a custom plan?" [level=3] [ref=f11e1986]
+        - paragraph [ref=f11e1987]: We offer custom plans for enterprise clients with specific needs. Contact our sales team to get a personalized quote.
+        - button "Contact Sales" [ref=f11e1988]
+      - generic [ref=f11e1990]:
+        - generic [ref=f11e1991]:
+          - heading "Các câu hỏi thường gặp" [level=2] [ref=f11e1992]
+          - paragraph [ref=f11e1993]: Mọi thứ bạn cần biết về hệ thống POS của chúng tôi. Không tìm thấy câu trả lời? Hãy trò chuyện với đội ngũ hỗ trợ thân thiện của chúng tôi.
+        - generic [ref=f11e1994]:
+          - generic [ref=f11e1995]:
+            - generic [ref=f11e1997]:
+              - heading [level=3] [ref=f11e1999]:
+                - button "Tôi có thể sử dụng hệ thống POS khi không có mạng không?" [ref=f11e2000]
+              - heading [level=3] [ref=f11e2002]:
+                - button "Hệ thống có tuân thủ quy định về thuế không?" [ref=f11e2003]
+              - heading [level=3] [ref=f11e2005]:
+                - button "Có những hình thức hỗ trợ nào?" [ref=f11e2006]
+              - heading [level=3] [ref=f11e2008]:
+                - button "Tôi có thể quản lý nhiều chi nhánh không?" [ref=f11e2009]
+              - heading [level=3] [ref=f11e2011]:
+                - button "Dữ liệu kinh doanh bảo mật ra sao?" [ref=f11e2012]
+              - heading [level=3] [ref=f11e2014]:
+                - button "Tôi có thể tùy chỉnh biên lai không?" [ref=f11e2015]
+              - heading [level=3] [ref=f11e2017]:
+                - button "Có ứng dụng di động không?" [ref=f11e2018]
+              - heading [level=3] [ref=f11e2020]:
+                - button "Đào tạo nhân viên mới có dễ không?" [ref=f11e2021]
+            - generic [ref=f11e2022]:
+              - paragraph [ref=f11e2023]: Bạn vẫn còn thắc mắc?
+              - button "Liên hệ đội ngũ hỗ trợ" [ref=f11e2024]
+          - generic [ref=f11e2026]:
+            - heading "Lựa chọn hỗ trợ" [level=3] [ref=f11e2027]
+            - generic [ref=f11e2028]:
+              - generic [ref=f11e2034]:
+                - heading "Hỗ trợ điện thoại" [level=4] [ref=f11e2035]
+                - paragraph [ref=f11e2036]: Trao đổi với chuyên gia
+                - paragraph [ref=f11e2037]: +84 123 456 789
+                - button "Gọi ngay" [ref=f11e2038]
+              - generic [ref=f11e2045]:
+                - heading "Hỗ trợ Email" [level=4] [ref=f11e2046]
+                - paragraph [ref=f11e2047]: Nhận câu trả lời qua email
+                - paragraph [ref=f11e2048]: support@pospro.com
+                - button "Gửi Email" [ref=f11e2049]
+              - generic [ref=f11e2055]:
+                - heading "Chat trực tiếp" [level=4] [ref=f11e2056]
+                - paragraph [ref=f11e2057]: Trò chuyện với đội ngũ
+                - paragraph [ref=f11e2058]: Sẵn sàng 24/7
+                - button "Bắt đầu Chat" [ref=f11e2059]
+              - generic [ref=f11e2066]:
+                - heading "Trung tâm hỗ trợ" [level=4] [ref=f11e2067]
+                - paragraph [ref=f11e2068]: Xem các tài nguyên hỗ trợ
+                - paragraph [ref=f11e2069]: Hướng dẫn & Video
+                - button "Truy cập Trung tâm" [ref=f11e2070]
+            - generic [ref=f11e2071]:
+              - heading "Giờ làm việc" [level=4] [ref=f11e2072]
+              - generic [ref=f11e2073]:
+                - generic [ref=f11e2074]:
+                  - generic [ref=f11e2075]: "Thứ Hai - Thứ Sáu:"
+                  - generic [ref=f11e2076]: 9:00 AM - 8:00 PM
+                - generic [ref=f11e2077]:
+                  - generic [ref=f11e2078]: "Thứ Bảy:"
+                  - generic [ref=f11e2079]: 10:00 AM - 6:00 PM
+                - generic [ref=f11e2080]:
+                  - generic [ref=f11e2081]: "Chủ Nhật:"
+                  - generic [ref=f11e2082]: Đóng cửa
+      - generic [ref=f11e2085]:
+        - generic [ref=f11e2086]:
+          - generic [ref=f11e2087]:
+            - heading "Sẵn sàng để tối ưu hóa cửa hàng của bạn?" [level=2] [ref=f11e2088]
+            - paragraph [ref=f11e2089]: Gia nhập cùng hàng ngàn nhà bán lẻ tin tưởng hệ thống POS của chúng tôi để phát triển kinh doanh
+          - generic [ref=f11e2091]:
+            - generic [ref=f11e2092]:
+              - generic [ref=f11e2093]:
+                - generic [ref=f11e2094]: Họ và Tên
+                - textbox "Họ và Tên" [ref=f11e2095]:
+                  - /placeholder: Tên của bạn
+              - generic [ref=f11e2096]:
+                - generic [ref=f11e2097]: Địa chỉ Email
+                - textbox "Địa chỉ Email" [ref=f11e2098]:
+                  - /placeholder: vi-du@email.com
+            - generic [ref=f11e2099]:
+              - generic [ref=f11e2100]:
+                - generic [ref=f11e2101]: Số điện thoại
+                - textbox "Số điện thoại" [ref=f11e2102]:
+                  - /placeholder: +84 123 456 789
+              - generic [ref=f11e2103]:
+                - generic [ref=f11e2104]: Tên Doanh nghiệp
+                - textbox "Tên Doanh nghiệp" [ref=f11e2105]:
+                  - /placeholder: Tên cửa hàng/công ty của bạn
+            - generic [ref=f11e2106]:
+              - generic [ref=f11e2107]: Tôi quan tâm về
+              - combobox "Tôi quan tâm về" [ref=f11e2108]:
+                - option "Chọn một tùy chọn" [selected]
+                - option "Lên lịch xem demo"
+                - option "Thông tin bảng giá"
+                - option "Bắt đầu dùng thử miễn phí"
+                - option "Câu hỏi chung"
+            - generic [ref=f11e2109]:
+              - generic [ref=f11e2110]: Nội dung
+              - textbox "Nội dung" [ref=f11e2111]:
+                - /placeholder: Cho chúng tôi biết về nhu cầu kinh doanh của bạn
+            - button "Gửi tin nhắn" [ref=f11e2112]
+        - generic [ref=f11e2113]:
+          - generic [ref=f11e2114]:
+            - heading "Thông tin liên hệ" [level=3] [ref=f11e2115]
+            - generic [ref=f11e2116]:
+              - generic [ref=f11e2121]:
+                - paragraph [ref=f11e2122]: Điện thoại
+                - paragraph [ref=f11e2123]: +84 123 456 789
+                - paragraph [ref=f11e2124]: +84 123 456 780
+              - generic [ref=f11e2130]:
+                - paragraph [ref=f11e2131]: Email
+                - paragraph [ref=f11e2132]: sales@pospro.com
+                - paragraph [ref=f11e2133]: support@pospro.com
+              - generic [ref=f11e2139]:
+                - paragraph [ref=f11e2140]: Địa chỉ văn phòng
+                - paragraph [ref=f11e2141]: Capital Park, Gachibowli
+                - paragraph [ref=f11e2142]: Hyderabad, Telangana 500032
+              - generic [ref=f11e2148]:
+                - paragraph [ref=f11e2149]: Giờ làm việc
+                - paragraph [ref=f11e2150]: "Thứ Hai - Thứ Sáu: 9:00 AM - 8:00 PM"
+                - paragraph [ref=f11e2151]: "Thứ Bảy: 10:00 AM - 6:00 PM"
+          - generic [ref=f11e2152]:
+            - generic [ref=f11e2153]: Demo cá nhân hóa miễn phí
+            - generic [ref=f11e2158]: 14 ngày dùng thử miễn phí đầy đủ tính năng
+            - generic [ref=f11e2163]: Chuyên gia hỗ trợ làm quen tận tâm
+            - generic [ref=f11e2168]: Hỗ trợ khách hàng 24/7
+    - contentinfo [ref=f11e2173]:
+      - generic [ref=f11e2174]:
+        - generic [ref=f11e2175]:
+          - generic [ref=f11e2176]:
+            - generic [ref=f11e2177]:
+              - generic [ref=f11e2178]: P
+              - generic [ref=f11e2180]: POS Pro
+            - paragraph [ref=f11e2181]: Cung cấp cho các nhà bán lẻ giải pháp điểm bán hàng thông minh giúp tinh giản hoạt động, thúc đẩy doanh số và nâng cao trải nghiệm khách hàng.
+          - generic [ref=f11e2182]:
+            - heading "Liên kết nhanh" [level=4] [ref=f11e2183]
+            - list [ref=f11e2184]:
+              - listitem [ref=f11e2185]:
+                - link "Trang chủ" [ref=f11e2186] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f11e2187]:
+                - link "Tính năng" [ref=f11e2188] [cursor=pointer]:
+                  - /url: "#features"
+              - listitem [ref=f11e2189]:
+                - link "Bảng giá" [ref=f11e2190] [cursor=pointer]:
+                  - /url: "#pricing"
+              - listitem [ref=f11e2191]:
+                - link "Đánh giá" [ref=f11e2192] [cursor=pointer]:
+                  - /url: "#testimonials"
+              - listitem [ref=f11e2193]:
+                - link "Liên hệ" [ref=f11e2194] [cursor=pointer]:
+                  - /url: "#contact"
+          - generic [ref=f11e2195]:
+            - heading "Tài nguyên" [level=4] [ref=f11e2196]
+            - list [ref=f11e2197]:
+              - listitem [ref=f11e2198]:
+                - link "Blog" [ref=f11e2199] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f11e2200]:
+                - link "Trung tâm hỗ trợ" [ref=f11e2201] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f11e2202]:
+                - link "Tài liệu" [ref=f11e2203] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f11e2204]:
+                - link "Tham chiếu API" [ref=f11e2205] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f11e2206]:
+                - link "Đối tác" [ref=f11e2207] [cursor=pointer]:
+                  - /url: "#"
+          - generic [ref=f11e2208]:
+            - heading "Liên hệ" [level=4] [ref=f11e2209]
+            - list [ref=f11e2210]:
+              - listitem [ref=f11e2211]:
+                - generic [ref=f11e2215]: support@pospro.com
+              - listitem [ref=f11e2216]:
+                - paragraph [ref=f11e2217]: Capital Park, Gachibowli
+                - paragraph [ref=f11e2218]: Hyderabad, Telangana 500032
+              - listitem [ref=f11e2219]:
+                - paragraph [ref=f11e2220]: +91 98765 43210
+        - generic [ref=f11e2221]:
+          - generic [ref=f11e2222]:
+            - heading "Cập nhật thông tin" [level=4] [ref=f11e2223]
+            - paragraph [ref=f11e2224]: Nhận thông tin chuyên ngành và cập nhật sản phẩm qua hòm thư của bạn.
+            - generic [ref=f11e2225]:
+              - textbox "Địa chỉ email của bạn" [ref=f11e2226]
+              - button [ref=f11e2227]
+          - generic [ref=f11e2228]:
+            - heading "Theo dõi chúng tôi" [level=4] [ref=f11e2229]
+            - generic [ref=f11e2230]:
+              - link [ref=f11e2231] [cursor=pointer]:
+                - /url: "#"
+              - link [ref=f11e2234] [cursor=pointer]:
+                - /url: "#"
+              - link [ref=f11e2237] [cursor=pointer]:
+                - /url: "#"
+              - link [ref=f11e2241] [cursor=pointer]:
+                - /url: "#"
+              - link [ref=f11e2246] [cursor=pointer]:
+                - /url: "#"
+      - generic [ref=f11e2252]:
+        - paragraph [ref=f11e2254]: © 2026 POSPro. Bảo lưu mọi quyền.
+        - generic [ref=f11e2255]:
+          - link "Điều khoản dịch vụ" [ref=f11e2256] [cursor=pointer]:
+            - /url: "#"
+          - link "Chính sách bảo mật" [ref=f11e2257] [cursor=pointer]:
+            - /url: "#"
+          - link "Chính sách Cookie" [ref=f11e2258] [cursor=pointer]:
+            - /url: "#"
+  - region "Notifications (F8)":
+    - list

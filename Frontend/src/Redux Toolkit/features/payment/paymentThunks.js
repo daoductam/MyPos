@@ -1,5 +1,11 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import api from "../../../utils/api";
+import api, { getAccessToken } from "../../../utils/api";
+
+const getPaymentErrorMessage = (error, fallback) => {
+  const responseData = error.response?.data;
+  if (typeof responseData === "string") return responseData;
+  return responseData?.message || error.message || fallback;
+};
 
 export const createPaymentLinkThunk = createAsyncThunk(
   "payment/createPaymentLink",
@@ -9,17 +15,21 @@ export const createPaymentLinkThunk = createAsyncThunk(
         `/api/v1/payments/create?planId=${planId}&paymentMethod=${paymentMethod}`,{},
         {
           headers: {
-            Authorization: `Bearer ${localStorage.getItem("jwt")}`,
+            Authorization: `Bearer ${getAccessToken()}`,
           },
         }
       );
 
-      window.open(response.data.payment_link_url, "_blank");
+      if (response.data?.payment_link_url) {
+        window.open(response.data.payment_link_url, "_blank");
+      }
       console.log("Payment link created:", response.data);
       return response.data;
     } catch (error) {
       console.log("Error creating payment link:", error);
-      return rejectWithValue(error.response?.data || error.message);
+      return rejectWithValue(
+        getPaymentErrorMessage(error, "Không thể tạo liên kết thanh toán")
+      );
     }
   }
 );
@@ -33,7 +43,9 @@ export const proceedPaymentThunk = createAsyncThunk(
       );
       return response.data;
     } catch (error) {
-      return rejectWithValue(error.response?.data || error.message);
+      return rejectWithValue(
+        getPaymentErrorMessage(error, "Không thể xác nhận thanh toán")
+      );
     }
   }
 );

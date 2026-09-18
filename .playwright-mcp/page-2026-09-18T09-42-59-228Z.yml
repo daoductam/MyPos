@@ -1,0 +1,79 @@
+- generic [ref=f17e2]:
+  - generic [ref=f17e3]:
+    - complementary [ref=f17e15]:
+      - generic [ref=f17e16]:
+        - generic [ref=f17e17]: Quản lý chi nhánh
+        - navigation [ref=f17e24]:
+          - list [ref=f17e25]:
+            - listitem [ref=f17e26]:
+              - link [ref=f17e27] [cursor=pointer]:
+                - /url: /branch/dashboard
+            - listitem [ref=f17e34]:
+              - link [ref=f17e35] [cursor=pointer]:
+                - /url: /branch/orders
+            - listitem [ref=f17e40]:
+              - link [ref=f17e41] [cursor=pointer]:
+                - /url: /branch/refunds
+            - listitem [ref=f17e48]:
+              - link [ref=f17e49] [cursor=pointer]:
+                - /url: /branch/transactions
+            - listitem [ref=f17e53]:
+              - link [ref=f17e54] [cursor=pointer]:
+                - /url: /branch/inventory
+            - listitem [ref=f17e60]:
+              - link [ref=f17e61] [cursor=pointer]:
+                - /url: /branch/employees
+            - listitem [ref=f17e68]:
+              - link [ref=f17e69] [cursor=pointer]:
+                - /url: /branch/customers
+            - listitem [ref=f17e75]:
+              - link [ref=f17e76] [cursor=pointer]:
+                - /url: /branch/reports
+            - listitem [ref=f17e81]:
+              - link [ref=f17e82] [cursor=pointer]:
+                - /url: /branch/settings
+        - button "Đăng xuất" [ref=f17e88]
+    - generic [ref=f17e89]:
+      - banner [ref=f17e90]:
+        - generic [ref=f17e91]:
+          - generic [ref=f17e92]:
+            - heading "Branch Dashboard" [level=1] [ref=f17e93]
+            - paragraph [ref=f17e94]: Friday, September 18, 2026
+          - generic [ref=f17e95]:
+            - button "3" [ref=f17e96]
+            - generic [ref=f17e103]:
+              - paragraph [ref=f17e104]: E2E Branch Manager
+              - paragraph [ref=f17e105]: e2e.manager.20260918.1427@example.com
+      - main [ref=f17e106]:
+        - generic [ref=f17e107]:
+          - generic [ref=f17e108]:
+            - generic [ref=f17e109]:
+              - heading "Quản lý đơn hàng" [level=1] [ref=f17e110]
+              - paragraph [ref=f17e111]: Xem và quản lý tất cả các đơn hàng của chi nhánh.
+            - button "Làm mới" [ref=f17e112]
+          - generic [ref=f17e114]:
+            - combobox [ref=f17e116]:
+              - generic: Tất cả phương thức
+            - combobox [ref=f17e118]:
+              - generic: Tất cả thu ngân
+            - combobox [ref=f17e120]:
+              - generic: Tất cả trạng thái
+          - table [ref=f17e124]:
+            - rowgroup [ref=f17e125]:
+              - row [ref=f17e126]:
+                - columnheader "ID" [ref=f17e127]
+                - columnheader "Khách hàng" [ref=f17e132]
+                - columnheader "Thu ngân" [ref=f17e133]
+                - columnheader "Ngày lập" [ref=f17e134]
+                - columnheader "Số tiền" [ref=f17e139]
+                - columnheader "Phương thức" [ref=f17e144]
+                - columnheader "Trạng thái" [ref=f17e145]
+                - columnheader "Thao tác" [ref=f17e146]
+            - rowgroup [ref=f17e147]:
+              - row [ref=f17e148]:
+                - cell [ref=f17e149]:
+                  - generic [ref=f17e150]:
+                    - heading "Không tìm thấy đơn hàng" [level=3] [ref=f17e151]
+                    - paragraph [ref=f17e152]: Không có đơn hàng nào khớp với bộ lọc hiện tại.
+  - region "Notifications (F8)":
+    - list

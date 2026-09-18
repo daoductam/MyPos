@@ -1,0 +1,39 @@
+- generic [active] [ref=f9e1]:
+  - generic [ref=f9e2]:
+    - generic [ref=f9e271]:
+      - complementary [ref=f9e283]:
+        - generic [ref=f9e284]:
+          - generic [ref=f9e285]: POS Pro
+          - navigation [ref=f9e292]:
+            - link "Bảng điều khiển" [ref=f9e293] [cursor=pointer]:
+              - /url: /super-admin/dashboard
+            - link "Cửa hàng" [ref=f9e300] [cursor=pointer]:
+              - /url: /super-admin/stores
+            - link "Gói đăng ký" [ref=f9e307] [cursor=pointer]:
+              - /url: /super-admin/subscriptions
+            - link "Yêu cầu chờ xử lý" [ref=f9e312] [cursor=pointer]:
+              - /url: /super-admin/requests
+            - link "Cài đặt" [ref=f9e317] [cursor=pointer]:
+              - /url: /super-admin/settings
+          - button "Đăng xuất" [ref=f9e323]
+      - generic [ref=f9e328]:
+        - banner [ref=f9e329]:
+          - generic [ref=f9e330]:
+            - textbox "Tìm kiếm cửa hàng, yêu cầu, hoặc cài đặt..." [ref=f9e335]
+            - generic [ref=f9e336]:
+              - button "Change language" [ref=f9e338]:
+                - generic [ref=f9e342]: 🇻🇳 Tiếng Việt
+              - button [ref=f9e343]
+              - button "Quản trị viên Siêu quản trị" [ref=f9e345]:
+                - generic [ref=f9e350]:
+                  - generic [ref=f9e351]: Quản trị viên
+                  - generic [ref=f9e352]: Siêu quản trị
+        - main [ref=f9e353]
+    - region "Notifications (F8)":
+      - list [ref=f9e358]:
+        - listitem [ref=f9e359]:
+          - generic [ref=f9e360]:
+            - generic [ref=f9e361]: Thành công
+            - generic [ref=f9e362]: Đăng nhập thành công!
+          - button [ref=f9e363]
+  - status [ref=f9e368]: Notification Thành côngĐăng nhập thành công!

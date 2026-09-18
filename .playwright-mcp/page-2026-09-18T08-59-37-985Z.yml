@@ -1,0 +1,38 @@
+- generic [ref=f4e2]:
+  - generic [ref=f4e3]:
+    - button "Change language" [ref=f4e6]:
+      - generic [ref=f4e10]: 🇻🇳 Tiếng Việt
+    - generic [ref=f4e22]:
+      - generic [ref=f4e23]:
+        - link [ref=f4e24] [cursor=pointer]:
+          - /url: /
+          - heading "Chào mừng trở lại" [level=1] [ref=f4e30]
+        - paragraph [ref=f4e31]: Đăng nhập vào tài khoản của bạn để tiếp tục
+      - generic [ref=f4e32]:
+        - generic [ref=f4e33]:
+          - generic [ref=f4e34]:
+            - generic [ref=f4e35]: Email Address
+            - textbox "Email Address" [ref=f4e36]:
+              - /placeholder: Nhập email của bạn
+          - generic [ref=f4e37]:
+            - generic [ref=f4e38]: Mật khẩu
+            - generic [ref=f4e39]:
+              - textbox "Mật khẩu" [ref=f4e40]:
+                - /placeholder: Nhập mật khẩu của bạn
+              - button [ref=f4e41]
+          - generic [ref=f4e45]:
+            - generic [ref=f4e46]:
+              - checkbox "Ghi nhớ đăng nhập" [ref=f4e47]
+              - generic [ref=f4e48]: Ghi nhớ đăng nhập
+            - button "Quên mật khẩu?" [ref=f4e49]
+          - button "Đăng nhập" [ref=f4e50]
+        - generic [ref=f4e51]: Hoặc tiếp tục với
+        - generic [ref=f4e56]:
+          - button "Google" [ref=f4e57]
+          - button "Facebook" [ref=f4e58]
+      - paragraph [ref=f4e60]:
+        - text: Chưa có tài khoản?
+        - link "Đăng ký tại đây" [ref=f4e61] [cursor=pointer]:
+          - /url: /auth/onboarding
+  - region "Notifications (F8)":
+    - list

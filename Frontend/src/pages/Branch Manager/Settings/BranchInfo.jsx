@@ -14,6 +14,7 @@ import { Button } from "../../../components/ui/button";
 import { Separator } from "../../../components/ui/separator";
 import { Checkbox } from "../../../components/ui/checkbox";
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/utils/api";
 
 const BranchInfo = () => {
   const { t } = useTranslation();
@@ -57,7 +58,7 @@ const BranchInfo = () => {
         updateBranch({
           id: branch.id,
           dto: branchInfo,
-          jwt: localStorage.getItem("jwt"),
+          jwt: getAccessToken(),
         })
       );
     }

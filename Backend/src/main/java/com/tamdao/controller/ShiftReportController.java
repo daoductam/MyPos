@@ -48,7 +48,7 @@ public class ShiftReportController {
     @PreAuthorize("hasAuthority('ROLE_BRANCH_CASHIER')")
     public ResponseEntity<ShiftReportDTO> getCurrentShiftProgress() {
         ShiftReport shift = shiftReportService.getCurrentShiftProgress(null);
-        return ResponseEntity.ok(ShiftReportMapper.toDTO(shift));
+        return ResponseEntity.ok(shift == null ? null : ShiftReportMapper.toDTO(shift));
     }
 
     @GetMapping("/cashier/{cashierId}/by-date")

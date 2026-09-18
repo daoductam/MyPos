@@ -1,0 +1,92 @@
+- generic [ref=f9e2]:
+  - generic [ref=f9e5]:
+    - complementary [ref=f9e17]:
+      - generic [ref=f9e18]:
+        - generic [ref=f9e19]: E2E MiniMart
+        - navigation [ref=f9e26]:
+          - link "Bảng điều khiển" [ref=f9e27] [cursor=pointer]:
+            - /url: /store/dashboard
+          - link "Doanh số" [ref=f9e34] [cursor=pointer]:
+            - /url: /store/sales
+          - link "Sản phẩm" [ref=f9e39] [cursor=pointer]:
+            - /url: /store/products
+          - link "Kho hàng" [ref=f9e45] [cursor=pointer]:
+            - /url: /store/inventory
+          - link "Danh mục" [ref=f9e51] [cursor=pointer]:
+            - /url: /store/categories
+          - link "Chi nhánh" [ref=f9e56] [cursor=pointer]:
+            - /url: /store/branches
+          - link "Nhân viên" [ref=f9e62] [cursor=pointer]:
+            - /url: /store/employees
+          - link "Báo cáo" [ref=f9e69] [cursor=pointer]:
+            - /url: /store/reports
+          - link "Cảnh báo" [ref=f9e72] [cursor=pointer]:
+            - /url: /store/alerts
+        - generic [ref=f9e77]:
+          - link "Cài đặt" [ref=f9e78] [cursor=pointer]:
+            - /url: /store/settings
+          - link "Nâng cấp gói" [ref=f9e83] [cursor=pointer]:
+            - /url: /store/upgrade
+          - button "Đăng xuất" [ref=f9e88]
+    - generic [ref=f9e93]:
+      - banner [ref=f9e94]:
+        - generic [ref=f9e95]:
+          - textbox "Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng..." [ref=f9e100]
+          - generic [ref=f9e101]:
+            - button [ref=f9e102]
+            - button "vi Ngôn ngữ" [ref=f9e104]:
+              - generic [ref=f9e105]: vi
+              - generic [ref=f9e107]: Ngôn ngữ
+            - button "E2E POS Owner STORE ADMIN" [ref=f9e108]:
+              - generic [ref=f9e113]:
+                - generic [ref=f9e114]: E2E POS Owner
+                - generic [ref=f9e115]: STORE ADMIN
+      - main [ref=f9e116]:
+        - generic [ref=f9e117]:
+          - generic [ref=f9e118]:
+            - generic [ref=f9e119]:
+              - heading "Kho hàng" [level=1] [ref=f9e120]
+              - paragraph [ref=f9e121]: Quản lý số lượng tồn kho sản phẩm theo từng chi nhánh của cửa hàng.
+            - generic [ref=f9e122]:
+              - generic [ref=f9e123]:
+                - generic [ref=f9e128]: "Chi nhánh:"
+                - combobox [ref=f9e129]:
+                  - generic: E2E Cầu Giấy
+              - button "Thêm sản phẩm mới" [ref=f9e160]
+          - generic [ref=f9e132]:
+            - searchbox "Tìm kiếm sản phẩm..." [ref=f9e137]
+            - combobox [ref=f9e139]:
+              - generic: Tất cả danh mục
+            - generic [ref=f9e140]:
+              - heading "Tồn kho:" [level=3] [ref=f9e141]
+              - paragraph [ref=f9e142]: "55"
+          - table [ref=f9e146]:
+            - rowgroup [ref=f9e147]:
+              - row [ref=f9e148]:
+                - columnheader "SKU" [ref=f9e149]
+                - columnheader "Sản phẩm" [ref=f9e150]
+                - columnheader "Tồn kho" [ref=f9e151]
+                - columnheader "Danh mục" [ref=f9e152]
+                - columnheader "Thao tác" [ref=f9e153]
+            - rowgroup [ref=f9e154]:
+              - row [ref=f9e193]:
+                - cell "SUA-VNM-001" [ref=f9e162]
+                - cell "Sữa chua Vinamilk..." [ref=f9e163]
+                - cell "54" [ref=f9e194]
+                - cell "Sữa và đồ uống" [ref=f9e165]
+                - cell [ref=f9e166]:
+                  - button [ref=f9e167]
+              - row [ref=f9e195]:
+                - cell "SUA-VNM-001" [ref=f9e196]
+                - cell "Sữa chua Vinamilk..." [ref=f9e197]
+                - cell "1" [ref=f9e198]
+                - cell "Sữa và đồ uống" [ref=f9e199]
+                - cell [ref=f9e200]:
+                  - button [ref=f9e201]
+  - region "Notifications (F8)":
+    - list [ref=f9e203]:
+      - listitem [ref=f9e204]:
+        - generic [ref=f9e205]:
+          - generic [ref=f9e206]: Thành công
+          - generic [ref=f9e207]: Đã thêm tồn kho
+        - button [ref=f9e208]

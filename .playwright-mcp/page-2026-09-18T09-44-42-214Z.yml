@@ -1,0 +1,124 @@
+- generic [ref=f19e2]:
+  - generic [ref=f19e3]:
+    - complementary [ref=f19e15]:
+      - generic [ref=f19e16]:
+        - generic [ref=f19e17]: Quản lý chi nhánh
+        - generic [ref=f19e156]:
+          - heading "E2E Cầu Giấy" [level=3] [ref=f19e157]
+          - paragraph [ref=f19e158]: 456 Cầu Giấy, Hà Nội
+        - navigation [ref=f19e24]:
+          - list [ref=f19e25]:
+            - listitem [ref=f19e26]:
+              - link [ref=f19e27] [cursor=pointer]:
+                - /url: /branch/dashboard
+            - listitem [ref=f19e34]:
+              - link [ref=f19e35] [cursor=pointer]:
+                - /url: /branch/orders
+            - listitem [ref=f19e40]:
+              - link [ref=f19e41] [cursor=pointer]:
+                - /url: /branch/refunds
+            - listitem [ref=f19e48]:
+              - link [ref=f19e49] [cursor=pointer]:
+                - /url: /branch/transactions
+            - listitem [ref=f19e53]:
+              - link [ref=f19e54] [cursor=pointer]:
+                - /url: /branch/inventory
+            - listitem [ref=f19e60]:
+              - link [ref=f19e61] [cursor=pointer]:
+                - /url: /branch/employees
+            - listitem [ref=f19e68]:
+              - link [ref=f19e69] [cursor=pointer]:
+                - /url: /branch/customers
+            - listitem [ref=f19e75]:
+              - link [ref=f19e76] [cursor=pointer]:
+                - /url: /branch/reports
+            - listitem [ref=f19e81]:
+              - link [ref=f19e82] [cursor=pointer]:
+                - /url: /branch/settings
+        - button "Đăng xuất" [ref=f19e88]
+    - generic [ref=f19e89]:
+      - banner [ref=f19e90]:
+        - generic [ref=f19e91]:
+          - generic [ref=f19e92]:
+            - heading "E2E Cầu Giấy" [level=1] [ref=f19e159]
+            - paragraph [ref=f19e94]: Friday, September 18, 2026
+          - generic [ref=f19e95]:
+            - button "3" [ref=f19e96]
+            - generic [ref=f19e103]:
+              - paragraph [ref=f19e104]: E2E Branch Manager
+              - paragraph [ref=f19e105]: e2e.manager.20260918.1427@example.com
+      - main [ref=f19e106]:
+        - generic [ref=f19e107]:
+          - generic [ref=f19e108]:
+            - generic [ref=f19e109]:
+              - heading "Giao dịch" [level=1] [ref=f19e110]
+              - paragraph [ref=f19e111]: Xem tất cả doanh số và hoàn tiền của chi nhánh.
+            - button "Xuất giao dịch" [ref=f19e112]
+          - generic [ref=f19e113]:
+            - generic [ref=f19e117]:
+              - paragraph [ref=f19e118]: Tổng thu nhập
+              - heading "43.200 ₫" [level=3] [ref=f19e160]
+            - generic [ref=f19e127]:
+              - paragraph [ref=f19e128]: Tổng chi phí
+              - heading "0 ₫" [level=3] [ref=f19e129]
+            - generic [ref=f19e137]:
+              - paragraph [ref=f19e138]: Số tiền ròng
+              - heading "43.200 ₫" [level=3] [ref=f19e161]
+          - table [ref=f19e146]:
+            - rowgroup [ref=f19e147]:
+              - row [ref=f19e148]:
+                - columnheader "Ngày & Giờ" [ref=f19e149]
+                - columnheader "Thu ngân" [ref=f19e150]
+                - columnheader "Khách hàng" [ref=f19e151]
+                - columnheader "Số tiền" [ref=f19e152]
+                - columnheader "Phương thức thanh toán" [ref=f19e153]
+                - columnheader "Trạng thái" [ref=f19e154]
+                - columnheader "Thao tác" [ref=f19e155]
+            - rowgroup [ref=f19e162]:
+              - row [ref=f19e163]:
+                - cell "9/18/2026, 4:19:50 PM" [ref=f19e164]
+                - cell "#22" [ref=f19e165]
+                - cell [ref=f19e167]
+                - cell "+8.800 ₫" [ref=f19e168]
+                - cell "CASH" [ref=f19e169]
+                - cell "REFUNDED" [ref=f19e170]
+                - cell [ref=f19e172]:
+                  - button "Xem chi tiết" [ref=f19e173]
+              - row [ref=f19e174]:
+                - cell "9/18/2026, 4:16:28 PM" [ref=f19e175]
+                - cell "#22" [ref=f19e176]
+                - cell [ref=f19e178]
+                - cell "+8.800 ₫" [ref=f19e179]
+                - cell "CASH" [ref=f19e180]
+                - cell "REFUNDED" [ref=f19e181]
+                - cell [ref=f19e183]:
+                  - button "Xem chi tiết" [ref=f19e184]
+              - row [ref=f19e185]:
+                - cell "9/18/2026, 3:41:41 PM" [ref=f19e186]
+                - cell "#22" [ref=f19e187]
+                - cell [ref=f19e189]
+                - cell "+8.800 ₫" [ref=f19e190]
+                - cell "CASH" [ref=f19e191]
+                - cell "REFUNDED" [ref=f19e192]
+                - cell [ref=f19e194]:
+                  - button "Xem chi tiết" [ref=f19e195]
+              - row [ref=f19e196]:
+                - cell "9/18/2026, 3:01:51 PM" [ref=f19e197]
+                - cell "#22" [ref=f19e198]
+                - cell [ref=f19e200]
+                - cell "+8.800 ₫" [ref=f19e201]
+                - cell "CASH" [ref=f19e202]
+                - cell "REFUNDED" [ref=f19e203]
+                - cell [ref=f19e205]:
+                  - button "Xem chi tiết" [ref=f19e206]
+              - row [ref=f19e207]:
+                - cell "9/18/2026, 2:54:24 PM" [ref=f19e208]
+                - cell "#22" [ref=f19e209]
+                - cell [ref=f19e211]
+                - cell "+8.000 ₫" [ref=f19e212]
+                - cell "CASH" [ref=f19e213]
+                - cell "REFUNDED" [ref=f19e214]
+                - cell [ref=f19e216]:
+                  - button "Xem chi tiết" [ref=f19e217]
+  - region "Notifications (F8)":
+    - list

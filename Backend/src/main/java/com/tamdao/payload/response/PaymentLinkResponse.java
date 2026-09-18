@@ -11,6 +11,8 @@ public class PaymentLinkResponse {
 	
 	private String payment_link_url;
 	private String payment_link_id;
+	private boolean mock;
+	private Long payment_order_id;
 	
 
 }

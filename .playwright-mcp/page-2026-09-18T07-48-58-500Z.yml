@@ -1,0 +1,164 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - generic:
+        - generic:
+          - generic:
+            - heading [level=1]: POS Pro
+          - navigation:
+            - link:
+              - /url: /cashier
+              - generic: Máy bán hàng POS
+            - link:
+              - /url: /cashier/orders
+              - generic: Lịch sử đơn hàng
+            - link:
+              - /url: /cashier/returns
+              - generic: Trả hàng/Hoàn tiền
+            - link:
+              - /url: /cashier/customers
+              - generic: Khách hàng
+            - link:
+              - /url: /cashier/shift-summary
+              - generic: Tổng kết ca làm việc
+          - generic:
+            - heading [level=3]: Thông tin chi nhánh
+            - paragraph:
+              - strong: "Họ tên:"
+              - text: E2E Cầu Giấy
+            - paragraph:
+              - strong: "Địa chỉ:"
+              - text: 456 Cầu Giấy, Hà Nội
+          - generic:
+            - generic: Ngôn ngữ
+            - generic:
+              - button: Tiếng Việt
+              - button: English
+            - button: Kết thúc ca & Đăng xuất
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Máy bán hàng POS
+                - paragraph: Tạo đơn hàng mới
+              - generic:
+                - generic: "F1: Tìm kiếm | F2: Giảm giá | F3: Khách hàng | Ctrl+Enter: Thanh toán"
+                - button:
+                  - generic: "3"
+                - generic:
+                  - button: VI
+                  - button: EN
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - textbox:
+                    - /placeholder: Tìm kiếm sản phẩm hoặc quét mã vạch (F1)
+                - generic:
+                  - generic: 1 sản phẩm được tìm thấy
+                  - generic:
+                    - button: Quét
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: Sữa và đồ uống
+                      - generic:
+                        - heading [level=3]: Sữa chua Vinamilk
+                        - paragraph: SUA-VNM-001
+                        - paragraph: VNĐ 8000
+            - generic:
+              - generic:
+                - generic:
+                  - heading [level=2]: Giỏ hàng (sản phẩm)
+                  - generic:
+                    - button: Đã giữ (0)
+                    - button: Xóa
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - heading [level=3]: Sữa chua Vinamilk
+                          - paragraph: SUA-VNM-001
+                        - generic:
+                          - generic:
+                            - button
+                            - generic: "1"
+                            - button
+                          - generic:
+                            - paragraph: VNĐ 8000
+                            - paragraph: VNĐ 8000.00
+                          - button
+              - generic:
+                - generic:
+                  - generic:
+                    - generic: "Tạm tính:"
+                    - generic: VNĐ 8.000
+                  - generic:
+                    - generic: "Thuế (10% VAT):"
+                    - generic: VNĐ 800
+                  - generic:
+                    - generic: "Giảm giá:"
+                    - generic: "- VNĐ 0"
+                  - generic:
+                    - generic: "Tổng cộng:"
+                    - generic: VNĐ 8.800
+            - generic:
+              - generic:
+                - heading [level=2]: Khách hàng
+                - button: Chọn khách hàng
+              - generic:
+                - heading [level=2]: Chiết khấu
+                - generic:
+                  - spinbutton
+                  - generic:
+                    - button: "%"
+                    - button: VNĐ
+              - generic:
+                - heading [level=2]: Ghi chú đơn hàng
+                - textbox:
+                  - /placeholder: Thêm ghi chú cho đơn hàng...
+              - generic:
+                - generic:
+                  - generic:
+                    - generic: VNĐ 8.800
+                    - paragraph: Tổng số tiền
+                  - generic:
+                    - button: Thanh toán
+                    - button: Giữ đơn hàng
+    - list:
+      - listitem [ref=f10e452]:
+        - generic [ref=f10e453]:
+          - generic [ref=f10e454]: Tạo đơn hàng thất bại
+          - generic [ref=f10e455]: An unexpected error occurred. Please try again later.
+        - button [ref=f10e456]
+      - listitem [ref=f10e460]:
+        - generic [ref=f10e461]:
+          - generic [ref=f10e462]: Tạo đơn hàng thất bại
+          - generic [ref=f10e463]: An unexpected error occurred. Please try again later.
+        - button [ref=f10e464]
+  - dialog [ref=f10e429]:
+    - generic [ref=f10e430]:
+      - heading "Thanh toán" [level=2] [ref=f10e431]
+      - paragraph [ref=f10e432]: Complete the payment for the current order by selecting a payment method.
+    - generic [ref=f10e433]:
+      - generic [ref=f10e434]:
+        - generic [ref=f10e435]: VNĐ 8.800
+        - paragraph [ref=f10e436]: Số tiền cần thanh toán
+      - generic [ref=f10e437]:
+        - generic [ref=f10e438]:
+          - paragraph [ref=f10e439]: "Chọn phương thức:"
+          - button "💵 Tiền mặt" [ref=f10e440]
+          - button "💳 Thẻ" [ref=f10e441]
+          - button "📱 Chuyển khoản / QR" [ref=f10e442]
+        - generic [ref=f10e444]:
+          - generic [ref=f10e445]: 💵 / 💳
+          - paragraph [ref=f10e446]: Vui lòng thu tiền khách và ấn hoàn tất
+    - generic [ref=f10e447]:
+      - button "Hủy" [ref=f10e448]
+      - button "Hoàn tất thanh toán" [active] [ref=f10e449]
+    - button "Close" [ref=f10e450]
+  - status: Notification Tạo đơn hàng thất bạiAn unexpected error occurred. Please try again later.

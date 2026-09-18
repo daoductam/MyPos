@@ -1,5 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import api from '@/utils/api';
+import api, { getAccessToken } from '@/utils/api';
 
 /**
  * Auth helpers
@@ -8,7 +8,7 @@ import api from '@/utils/api';
  */
 const getAuthToken = () => {
   try {
-    const token = localStorage.getItem('jwt');
+    const token = getAccessToken();
     return token || null;
   } catch (e) {
     // localStorage may throw on some environments (SSR / strict privacy modes)
@@ -136,8 +136,17 @@ export const getCurrentShiftProgress = createAsyncThunk(
 
       const res = await api.get('/api/v1/shift-reports/current', { headers });
       console.log('✅ Current shift progress fetched:', res.data);
-      return res.data;
+      // Normalize an empty wrapped response to null so the login flow can
+      // start a new shift instead of treating the wrapper as a shift object.
+      const payload = res?.data;
+      if (payload && payload.success && payload.code) {
+        return payload.data ?? null;
+      }
+      return payload ?? null;
     } catch (err) {
+      if (err.response?.status === 404) {
+        return null;
+      }
       const message = extractError(err);
       console.error('❌ Failed to fetch current shift progress:', { message });
       return rejectWithValue(message);

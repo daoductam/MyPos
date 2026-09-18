@@ -1,0 +1,84 @@
+- generic [ref=f11e2]:
+  - generic [ref=f11e3]:
+    - generic [ref=f11e16]:
+      - heading "POS Pro" [level=1] [ref=f11e23]
+      - navigation [ref=f11e24]:
+        - link "Máy bán hàng POS" [ref=f11e25] [cursor=pointer]:
+          - /url: /cashier
+        - link "Lịch sử đơn hàng" [ref=f11e32] [cursor=pointer]:
+          - /url: /cashier/orders
+        - link "Trả hàng/Hoàn tiền" [ref=f11e38] [cursor=pointer]:
+          - /url: /cashier/returns
+        - link "Khách hàng" [ref=f11e44] [cursor=pointer]:
+          - /url: /cashier/customers
+        - link "Tổng kết ca làm việc" [ref=f11e52] [cursor=pointer]:
+          - /url: /cashier/shift-summary
+      - generic [ref=f11e58]:
+        - heading "Thông tin chi nhánh" [level=3] [ref=f11e59]
+        - paragraph [ref=f11e60]:
+          - strong [ref=f11e61]: "Họ tên:"
+          - text: E2E Cầu Giấy
+        - paragraph [ref=f11e62]:
+          - strong [ref=f11e63]: "Địa chỉ:"
+          - text: 456 Cầu Giấy, Hà Nội
+      - generic [ref=f11e64]:
+        - generic [ref=f11e65]: Ngôn ngữ
+        - generic [ref=f11e71]:
+          - button "Tiếng Việt" [ref=f11e72]
+          - button "English" [ref=f11e73]
+        - button "Kết thúc ca & Đăng xuất" [ref=f11e74]
+    - main [ref=f11e75]:
+      - generic [ref=f11e341]:
+        - heading "Trả hàng / Hoàn tiền" [level=1] [ref=f11e343]
+        - generic [ref=f11e344]:
+          - generic [ref=f11e366]:
+            - button "← Quay lại tìm kiếm đơn hàng" [ref=f11e368]
+            - generic [ref=f11e370]:
+              - generic [ref=f11e371]:
+                - generic [ref=f11e372]:
+                  - heading "Đơn hàng 7" [level=2] [ref=f11e373]
+                  - paragraph [ref=f11e374]: 14:54 18 thg 9, 2026
+                - generic [ref=f11e375]: 💵 Tiền mặt
+              - generic [ref=f11e376]:
+                - heading "Họ tên" [level=3] [ref=f11e377]
+                - paragraph [ref=f11e378]: Khách lẻ
+                - paragraph
+              - generic [ref=f11e379]:
+                - heading "Tóm tắt đơn hàng" [level=3] [ref=f11e380]
+                - generic [ref=f11e381]:
+                  - generic [ref=f11e382]:
+                    - generic [ref=f11e383]: "dashboard.cashier.cart.totalItems:"
+                    - generic [ref=f11e384]: "1"
+                  - generic [ref=f11e385]:
+                    - generic [ref=f11e386]: "dashboard.cashier.cart.total:"
+                    - generic [ref=f11e387]: VNĐ 8000.00
+            - generic [ref=f11e388]:
+              - heading "Danh sách sản phẩm" [level=3] [ref=f11e389]
+              - table [ref=f11e391]:
+                - rowgroup [ref=f11e392]:
+                  - row [ref=f11e393]:
+                    - columnheader "Sản phẩm" [ref=f11e394]
+                    - columnheader "SL" [ref=f11e395]
+                    - columnheader "Giá" [ref=f11e396]
+                    - columnheader "Thành tiền" [ref=f11e397]
+                - rowgroup [ref=f11e398]:
+                  - row [ref=f11e399]:
+                    - cell "Sữa chua Vinamilk" [ref=f11e400]
+                    - cell "1" [ref=f11e401]
+                    - cell "VNĐ 8000.00" [ref=f11e402]
+                    - cell "VNĐ 8000.00" [ref=f11e403]
+          - generic [ref=f11e407]:
+            - generic [ref=f11e408]:
+              - generic [ref=f11e409]: Lý do trả hàng
+              - combobox [ref=f11e410]:
+                - generic: Chọn lý do...
+            - generic [ref=f11e411]:
+              - generic [ref=f11e412]: Phương thức hoàn tiền
+              - combobox [ref=f11e413]:
+                - generic: Chọn phương thức...
+            - generic [ref=f11e415]:
+              - generic [ref=f11e416]: "Tổng tiền hoàn lại:"
+              - generic [ref=f11e417]: VNĐ 8000
+            - button "Xử lý hoàn tiền" [ref=f11e418]
+  - region "Notifications (F8)":
+    - list

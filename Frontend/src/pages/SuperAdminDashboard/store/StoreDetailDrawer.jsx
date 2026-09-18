@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import { useDispatch } from "react-redux";
 import {
   Sheet,
   SheetContent,
@@ -14,6 +15,7 @@ import { Separator } from "@/components/ui/separator";
 import { User, Mail, Phone, MapPin, Calendar, CheckCircle, XCircle } from "lucide-react";
 import { formatDateTime } from "@/utils/formateDate";
 import { useTranslation } from "react-i18next";
+import { moderateStore } from "@/Redux Toolkit/features/store/storeThunks";
 
 const DetailItem = ({ icon, label, value }) => (
   <div className="flex items-start gap-3">
@@ -27,7 +29,19 @@ const DetailItem = ({ icon, label, value }) => (
 
 export default function StoreDetailDrawer({ store, isOpen, onClose }) {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const [updating, setUpdating] = useState(false);
   if (!store) return null;
+
+  const handleModerate = async (action) => {
+    setUpdating(true);
+    try {
+      await dispatch(moderateStore({ storeId: store.id, action })).unwrap();
+      onClose();
+    } finally {
+      setUpdating(false);
+    }
+  };
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
@@ -62,24 +76,24 @@ export default function StoreDetailDrawer({ store, isOpen, onClose }) {
         <SheetFooter className="p-6 bg-black/20 border-t border-white/10">
           {store.status === 'PENDING' && (
             <div className="flex w-full gap-4">
-              <Button variant="outline" className="flex-1 border-red-500/50 text-red-500 hover:bg-red-500/10 hover:text-red-400">
+              <Button variant="outline" disabled={updating} onClick={() => handleModerate('BLOCKED')} className="flex-1 border-red-500/50 text-red-500 hover:bg-red-500/10 hover:text-red-400">
                 <XCircle className="w-4 h-4 mr-2" />
                 {t('superAdminModule.stores.drawer.reject')}
               </Button>
-              <Button className="flex-1 bg-green-600 hover:bg-green-700">
+              <Button disabled={updating} onClick={() => handleModerate('ACTIVE')} className="flex-1 bg-green-600 hover:bg-green-700">
                 <CheckCircle className="w-4 h-4 mr-2" />
                 {t('superAdminModule.stores.drawer.approve')}
               </Button>
             </div>
           )}
           {store.status === 'ACTIVE' && (
-            <Button variant="destructive" className="w-full">
+            <Button disabled={updating} onClick={() => handleModerate('BLOCKED')} variant="destructive" className="w-full">
               <XCircle className="w-4 h-4 mr-2" />
               {t('superAdminModule.stores.drawer.block')}
             </Button>
           )}
           {store.status === 'BLOCKED' && (
-            <Button className="w-full bg-green-600 hover:bg-green-700">
+            <Button disabled={updating} onClick={() => handleModerate('ACTIVE')} className="w-full bg-green-600 hover:bg-green-700">
               <CheckCircle className="w-4 h-4 mr-2" />
               {t('superAdminModule.stores.drawer.unblock')}
             </Button>

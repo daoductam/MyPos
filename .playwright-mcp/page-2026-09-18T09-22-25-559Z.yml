@@ -1,0 +1,95 @@
+- generic [active] [ref=f13e1]:
+  - generic [ref=f13e2]:
+    - generic [ref=f13e62]:
+      - complementary [ref=f13e74]:
+        - generic [ref=f13e75]:
+          - generic [ref=f13e76]: E2E MiniMart
+          - navigation [ref=f13e83]:
+            - link "Bảng điều khiển" [ref=f13e84] [cursor=pointer]:
+              - /url: /store/dashboard
+            - link "Doanh số" [ref=f13e91] [cursor=pointer]:
+              - /url: /store/sales
+            - link "Sản phẩm" [ref=f13e96] [cursor=pointer]:
+              - /url: /store/products
+            - link "Kho hàng" [ref=f13e102] [cursor=pointer]:
+              - /url: /store/inventory
+            - link "Danh mục" [ref=f13e108] [cursor=pointer]:
+              - /url: /store/categories
+            - link "Chi nhánh" [ref=f13e113] [cursor=pointer]:
+              - /url: /store/branches
+            - link "Nhân viên" [ref=f13e119] [cursor=pointer]:
+              - /url: /store/employees
+            - link "Báo cáo" [ref=f13e126] [cursor=pointer]:
+              - /url: /store/reports
+            - link "Cảnh báo" [ref=f13e129] [cursor=pointer]:
+              - /url: /store/alerts
+          - generic [ref=f13e134]:
+            - link "Cài đặt" [ref=f13e135] [cursor=pointer]:
+              - /url: /store/settings
+            - link "Nâng cấp gói" [ref=f13e140] [cursor=pointer]:
+              - /url: /store/upgrade
+            - button "Đăng xuất" [ref=f13e145]
+      - generic [ref=f13e150]:
+        - banner [ref=f13e151]:
+          - generic [ref=f13e152]:
+            - textbox "Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng..." [ref=f13e157]
+            - generic [ref=f13e158]:
+              - button [ref=f13e159]
+              - button "vi Ngôn ngữ" [ref=f13e161]:
+                - generic [ref=f13e162]: vi
+                - generic [ref=f13e164]: Ngôn ngữ
+              - button "E2E POS Owner STORE ADMIN" [ref=f13e165]:
+                - generic [ref=f13e170]:
+                  - generic [ref=f13e171]: E2E POS Owner
+                  - generic [ref=f13e172]: STORE ADMIN
+        - main [ref=f13e173]:
+          - generic [ref=f13e174]:
+            - generic [ref=f13e175]:
+              - heading "Bảng điều khiển cửa hàng" [level=2] [ref=f13e176]
+              - paragraph [ref=f13e177]: Tổng quan về hiệu suất cửa hàng của bạn.
+            - generic [ref=f13e178]:
+              - generic [ref=f13e179]:
+                - generic [ref=f13e180]: Tổng Thu Nhập
+                - generic [ref=f13e184]:
+                  - generic [ref=f13e185]: 43.200 ₫
+                  - paragraph [ref=f13e186]: Tổng doanh thu tích lũy từ các chi nhánh
+              - generic [ref=f13e187]:
+                - generic [ref=f13e188]: Tổng Doanh Số
+                - generic [ref=f13e194]:
+                  - generic [ref=f13e195]: "5"
+                  - paragraph [ref=f13e196]: Tổng số đơn đặt hàng đã thanh toán
+              - generic [ref=f13e197]:
+                - generic [ref=f13e198]: Khách Hàng Mới
+                - generic [ref=f13e205]:
+                  - generic [ref=f13e206]: "0"
+                  - paragraph [ref=f13e207]: Khách hàng đăng ký thành viên
+              - generic [ref=f13e208]:
+                - generic [ref=f13e209]: Chi Nhánh Hoạt Động
+                - generic [ref=f13e214]:
+                  - generic [ref=f13e215]: "1"
+                  - paragraph [ref=f13e216]: Số chi nhánh đang hoạt động
+            - generic [ref=f13e217]:
+              - generic [ref=f13e219]:
+                - generic [ref=f13e220]: Xu hướng doanh số
+                - application [ref=f13e228]:
+                  - generic [ref=f13e236]:
+                    - generic [ref=f13e237]: Tháng 9
+                    - generic [ref=f13e240]:
+                      - generic [ref=f13e241]: 0 ₫
+                      - generic [ref=f13e243]: 15,000₫
+                      - generic [ref=f13e245]: 30,000₫
+                      - generic [ref=f13e247]: 45,000₫
+                      - generic [ref=f13e249]: 60,000₫
+              - generic [ref=f13e252]:
+                - generic [ref=f13e253]: Doanh số gần đây
+                - generic [ref=f13e264]:
+                  - paragraph [ref=f13e265]: Chưa có giao dịch gần đây
+                  - paragraph [ref=f13e266]: Các đơn hàng mới thanh toán tại chi nhánh sẽ xuất hiện ở đây.
+    - region "Notifications (F8)":
+      - list [ref=f13e268]:
+        - listitem [ref=f13e269]:
+          - generic [ref=f13e270]:
+            - generic [ref=f13e271]: Thành công
+            - generic [ref=f13e272]: Đăng nhập thành công!
+          - button [ref=f13e273]
+  - generic [aria-hidden] [ref=f13e278]: 0 ₫

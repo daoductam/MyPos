@@ -1,0 +1,78 @@
+- generic [ref=f14e2]:
+  - generic [ref=f14e3]:
+    - complementary [ref=f14e15]:
+      - generic [ref=f14e16]:
+        - generic [ref=f14e17]: POS Pro
+        - navigation [ref=f14e24]:
+          - link "Bảng điều khiển" [ref=f14e25] [cursor=pointer]:
+            - /url: /store/dashboard
+          - link "Doanh số" [ref=f14e32] [cursor=pointer]:
+            - /url: /store/sales
+          - link "Sản phẩm" [ref=f14e37] [cursor=pointer]:
+            - /url: /store/products
+          - link "Kho hàng" [ref=f14e43] [cursor=pointer]:
+            - /url: /store/inventory
+          - link "Danh mục" [ref=f14e49] [cursor=pointer]:
+            - /url: /store/categories
+          - link "Chi nhánh" [ref=f14e54] [cursor=pointer]:
+            - /url: /store/branches
+          - link "Nhân viên" [ref=f14e60] [cursor=pointer]:
+            - /url: /store/employees
+          - link "Báo cáo" [ref=f14e67] [cursor=pointer]:
+            - /url: /store/reports
+          - link "Cảnh báo" [ref=f14e70] [cursor=pointer]:
+            - /url: /store/alerts
+        - generic [ref=f14e75]:
+          - link "Cài đặt" [ref=f14e76] [cursor=pointer]:
+            - /url: /store/settings
+          - link "Nâng cấp gói" [ref=f14e81] [cursor=pointer]:
+            - /url: /store/upgrade
+          - button "Đăng xuất" [ref=f14e86]
+    - generic [ref=f14e91]:
+      - banner [ref=f14e92]:
+        - generic [ref=f14e93]:
+          - textbox "Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng..." [ref=f14e98]
+          - generic [ref=f14e99]:
+            - button [ref=f14e100]
+            - button "vi Ngôn ngữ" [ref=f14e102]:
+              - generic [ref=f14e103]: vi
+              - generic [ref=f14e105]: Ngôn ngữ
+            - button "E2E POS Owner STORE ADMIN" [ref=f14e106]:
+              - generic [ref=f14e111]:
+                - generic [ref=f14e112]: E2E POS Owner
+                - generic [ref=f14e113]: STORE ADMIN
+      - main [ref=f14e114]:
+        - generic [ref=f14e115]:
+          - generic [ref=f14e116]:
+            - generic [ref=f14e117]:
+              - heading "Kho hàng" [level=1] [ref=f14e118]
+              - paragraph [ref=f14e119]: Quản lý số lượng tồn kho sản phẩm theo từng chi nhánh của cửa hàng.
+            - generic [ref=f14e120]:
+              - generic [ref=f14e121]:
+                - generic [ref=f14e126]: "Chi nhánh:"
+                - combobox [ref=f14e127]:
+                  - generic: Chọn chi nhánh...
+              - button "Thêm sản phẩm mới" [disabled]
+          - generic [ref=f14e130]:
+            - searchbox "Tìm kiếm sản phẩm..." [ref=f14e135]
+            - combobox [ref=f14e137]:
+              - generic: Tất cả danh mục
+            - generic [ref=f14e138]:
+              - heading "Tồn kho:" [level=3] [ref=f14e139]
+              - paragraph [ref=f14e140]: "0"
+          - table [ref=f14e144]:
+            - rowgroup [ref=f14e145]:
+              - row [ref=f14e146]:
+                - columnheader "SKU" [ref=f14e147]
+                - columnheader "Sản phẩm" [ref=f14e148]
+                - columnheader "Tồn kho" [ref=f14e149]
+                - columnheader "Danh mục" [ref=f14e150]
+                - columnheader "Thao tác" [ref=f14e151]
+            - rowgroup [ref=f14e152]:
+              - row [ref=f14e153]:
+                - cell [ref=f14e154]:
+                  - generic [ref=f14e155]:
+                    - heading "Không tìm thấy đơn hàng" [level=3] [ref=f14e156]
+                    - paragraph [ref=f14e157]: Không có đơn hàng nào khớp với bộ lọc hiện tại.
+  - region "Notifications (F8)":
+    - list

@@ -1,0 +1,50 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5] [cursor=pointer]: POS Pro
+      - button "Change language" [ref=e13]:
+        - generic [ref=e17]: 🇻🇳 Tiếng Việt
+    - generic [ref=e29]:
+      - generic [ref=e32]:
+        - heading "Thiết lập cửa hàng số của bạn trong vài phút" [level=1] [ref=e36]:
+          - text: Thiết lập cửa hàng số của bạn
+          - generic [ref=e37]: trong vài phút
+        - paragraph [ref=e38]: Hướng dẫn từng bước giúp bạn dễ dàng thiết lập doanh nghiệp và bắt đầu bán hàng ngay.
+        - generic [ref=e39]:
+          - generic [ref=e40]: Tạo tài khoản quản trị
+          - generic [ref=e44]: Thiết lập thông tin cửa hàng
+          - generic [ref=e48]: Sẵn sàng bán hàng ngay lập tức
+      - generic [ref=e53]:
+        - generic [ref=e55]:
+          - heading "Bước 2 / 2" [level=2] [ref=e101]
+          - generic [ref=e57]: Thông tin cửa hàng
+        - generic [ref=e60]:
+          - generic [ref=e61]:
+            - generic [ref=e62]: Thông tin cửa hàng
+            - paragraph [ref=e63]: Hãy cho chúng tôi biết về doanh nghiệp của bạn
+          - generic [ref=e102]:
+            - generic [ref=e104]:
+              - generic [ref=e105]: Tên cửa hàng
+              - textbox "Tên cửa hàng" [ref=e107]:
+                - /placeholder: Nhập tên cửa hàng của bạn
+                - text: E2E MiniMart
+            - generic [ref=e109]:
+              - generic [ref=e110]: Loại hình kinh doanh
+              - generic [ref=e111]:
+                - combobox "Loại hình kinh doanh" [ref=e112]:
+                  - generic: Cửa hàng bán lẻ
+                - combobox [aria-hidden] [ref=e113]
+            - generic [ref=e115]:
+              - generic [ref=e116]: Địa chỉ cửa hàng
+              - textbox "Địa chỉ cửa hàng" [ref=e118]:
+                - /placeholder: Nhập địa chỉ cửa hàng (không bắt buộc)
+                - text: 123 Cầu Giấy, Hà Nội
+            - generic [ref=e120]:
+              - button "Quay lại" [ref=e121]
+              - button "Hoàn tất thiết lập" [active] [ref=e122]
+        - paragraph [ref=e99]:
+          - text: Đã có tài khoản?
+          - link "Đăng nhập tại đây" [ref=e100] [cursor=pointer]:
+            - /url: /login
+  - region "Notifications (F8)":
+    - list

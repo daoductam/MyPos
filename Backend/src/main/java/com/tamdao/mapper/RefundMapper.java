@@ -16,6 +16,7 @@ public class RefundMapper {
         dto.setBranchId(refund.getBranch().getId());
         dto.setShiftReportId(refund.getShiftReport() != null ? refund.getShiftReport().getId() : null);
         dto.setCreatedAt(refund.getCreatedAt());
+        dto.setRefundMethod(refund.getPaymentType() != null ? refund.getPaymentType().name() : null);
         return dto;
     }
 }

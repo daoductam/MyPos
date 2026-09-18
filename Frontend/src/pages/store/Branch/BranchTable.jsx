@@ -6,6 +6,7 @@ import { Edit, Trash2, MapPin, Phone, Users, Loader2 } from "lucide-react";
 import { toast } from "@/components/ui/use-toast";
 import { deleteBranch, getAllBranchesByStore } from "@/Redux Toolkit/features/branch/branchThunks";
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/utils/api";
 
 const BranchTable = ({ branches, loading, onEdit }) => {
   const { t } = useTranslation();
@@ -15,7 +16,7 @@ const BranchTable = ({ branches, loading, onEdit }) => {
 
   const handleDeleteBranch = async (id) => {
     try {
-      const jwt = localStorage.getItem("jwt");
+      const jwt = getAccessToken();
       if (!id || !jwt) {
         toast({
           title: t('toast.error'),

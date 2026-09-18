@@ -75,7 +75,10 @@ const Login = () => {
         } else if (userRole === 'ROLE_BRANCH_CASHIER') {
           try {
             // First, try to get the current shift progress
-            await dispatch(getCurrentShiftProgress()).unwrap();
+            const currentShift = await dispatch(getCurrentShiftProgress()).unwrap();
+            if (!currentShift) {
+              await dispatch(startShift({ branchId: user.branchId, cashierId: user.id })).unwrap();
+            }
           } catch (shiftError) {
             // If getting current shift fails (e.g., 404 Not Found), it means no shift is active.
             // So, we start a new one.

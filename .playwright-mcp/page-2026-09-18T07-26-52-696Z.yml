@@ -1,0 +1,88 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - complementary:
+        - generic:
+          - generic: E2E MiniMart
+          - navigation:
+            - link:
+              - /url: /store/dashboard
+              - generic: Bảng điều khiển
+            - link:
+              - /url: /store/sales
+              - generic: Doanh số
+            - link:
+              - /url: /store/products
+              - generic: Sản phẩm
+            - link:
+              - /url: /store/inventory
+              - generic: Kho hàng
+            - link:
+              - /url: /store/categories
+              - generic: Danh mục
+            - link:
+              - /url: /store/branches
+              - generic: Chi nhánh
+            - link:
+              - /url: /store/employees
+              - generic: Nhân viên
+            - link:
+              - /url: /store/reports
+              - generic: Báo cáo
+            - link:
+              - /url: /store/alerts
+              - generic: Cảnh báo
+          - generic:
+            - link:
+              - /url: /store/settings
+              - generic: Cài đặt
+            - link:
+              - /url: /store/upgrade
+              - generic: Nâng cấp gói
+            - button:
+              - generic: Đăng xuất
+      - generic:
+        - banner:
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng...
+            - generic:
+              - button
+              - button:
+                - generic: vi
+                - generic: Ngôn ngữ
+              - button:
+                - generic:
+                  - generic: E2E POS Owner
+                  - generic: STORE ADMIN
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Quản lý danh mục
+                - paragraph: Sắp xếp sản phẩm của bạn vào các danh mục.
+              - button: Thêm danh mục
+            - generic:
+              - generic:
+                - generic:
+                  - heading [level=3]: Không tìm thấy danh mục nào
+                  - paragraph: Thêm danh mục đầu tiên để bắt đầu.
+    - list
+  - dialog [ref=f3e129]:
+    - generic [ref=f3e130]:
+      - heading "Thêm danh mục mới" [level=2] [ref=f3e131]
+      - paragraph [ref=f3e132]: Nhập thông tin cho danh mục mới.
+    - generic [ref=f3e133]:
+      - generic [ref=f3e134]:
+        - generic [ref=f3e135]: Tên danh mục
+        - textbox "Tên danh mục" [active] [ref=f3e136]:
+          - /placeholder: Nhập tên danh mục
+      - generic [ref=f3e137]:
+        - generic [ref=f3e138]: Mô tả
+        - textbox "Mô tả" [ref=f3e139]:
+          - /placeholder: Nhập mô tả danh mục
+      - generic [ref=f3e140]:
+        - button "Hủy" [ref=f3e141]
+        - button "Thêm danh mục" [ref=f3e142]
+    - button "Close" [ref=f3e143]

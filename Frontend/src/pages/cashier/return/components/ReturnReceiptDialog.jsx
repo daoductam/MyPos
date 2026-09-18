@@ -65,10 +65,10 @@ const ReturnReceiptDialog = ({
               .map((item) => (
                 <TableRow key={item.id}>
                   <TableCell className="py-2">{item.product?.name.slice(0, 20)+"..."}</TableCell>
-                  <TableCell className="text-center py-2">{item.returnQuantity}</TableCell>
+                  <TableCell className="text-center py-2">{item.quantity}</TableCell>
                   <TableCell className="text-right py-2">VNĐ {item.product?.sellingPrice?.toFixed(2)}</TableCell>
                   <TableCell className="text-right py-2">
-                    VNĐ {(item.product.sellingPrice * item.returnQuantity)?.toFixed(2)}
+                    VNĐ {(item.product.sellingPrice * item.quantity)?.toFixed(2)}
                   </TableCell>
                 </TableRow>
               ))}
@@ -97,7 +97,14 @@ const ReturnReceiptDialog = ({
         </div>
       </div>
       <DialogFooter>
-        <Button variant="outline" className="gap-2" >
+        <Button
+          variant="outline"
+          className="gap-2"
+          onClick={() => {
+            window.print();
+            setShowReceiptDialog(false);
+          }}
+        >
           <PrinterIcon className="h-4 w-4" />
           {t('dashboard.cashier.return.receipt.printComplete')}
         </Button>

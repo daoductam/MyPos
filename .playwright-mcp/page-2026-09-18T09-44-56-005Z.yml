@@ -1,0 +1,116 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - complementary:
+        - generic:
+          - generic: Quản lý chi nhánh
+          - generic:
+            - heading [level=3]: E2E Cầu Giấy
+            - paragraph: 456 Cầu Giấy, Hà Nội
+          - navigation:
+            - list:
+              - listitem:
+                - link:
+                  - /url: /branch/dashboard
+                  - text: Bảng điều khiển
+              - listitem:
+                - link:
+                  - /url: /branch/orders
+                  - text: Đơn hàng
+              - listitem:
+                - link:
+                  - /url: /branch/refunds
+                  - text: Hoàn tiền
+              - listitem:
+                - link:
+                  - /url: /branch/transactions
+                  - text: Giao dịch
+              - listitem:
+                - link:
+                  - /url: /branch/inventory
+                  - text: Kho hàng
+              - listitem:
+                - link:
+                  - /url: /branch/employees
+                  - text: Nhân viên
+              - listitem:
+                - link:
+                  - /url: /branch/customers
+                  - text: Khách hàng
+              - listitem:
+                - link:
+                  - /url: /branch/reports
+                  - text: Báo cáo
+              - listitem:
+                - link:
+                  - /url: /branch/settings
+                  - text: Cài đặt
+          - generic:
+            - button: Đăng xuất
+      - generic:
+        - banner:
+          - generic:
+            - generic:
+              - heading [level=1]: E2E Cầu Giấy
+              - paragraph: Friday, September 18, 2026
+            - generic:
+              - button:
+                - generic: "3"
+              - generic:
+                - generic:
+                  - paragraph: E2E Branch Manager
+                  - paragraph: e2e.manager.20260918.1427@example.com
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Quản lý kho hàng
+                - paragraph: Xem và quản lý tất cả các đơn hàng của chi nhánh.
+              - generic:
+                - button: Thêm sản phẩm mới
+                - button: Tải xuống
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - searchbox
+                  - generic:
+                    - combobox:
+                      - generic: Tất cả danh mục
+                  - generic:
+                    - heading [level=3]: "Tồn kho:"
+                    - paragraph: "50"
+            - generic:
+              - generic:
+                - generic:
+                  - table:
+                    - rowgroup:
+                      - row:
+                        - columnheader: SKU
+                        - columnheader: Sản phẩm
+                        - columnheader: Tồn kho
+                        - columnheader: Danh mục
+                        - columnheader: Thao tác
+                    - rowgroup:
+                      - row:
+                        - cell: SUA-VNM-001
+                        - cell: Sữa chua Vinamilk...
+                        - cell: "50"
+                        - cell: Sữa và đồ uống
+                        - cell:
+                          - button
+    - list
+  - dialog [ref=f20e157]:
+    - heading "Thêm sản phẩm mới" [level=2] [ref=f20e159]
+    - generic [ref=f20e160]:
+      - generic [ref=f20e161]:
+        - text: Sản phẩm
+        - combobox [active] [ref=f20e162]:
+          - generic: Tìm kiếm sản phẩm...
+      - generic [ref=f20e163]:
+        - text: Tồn kho
+        - spinbutton "Tồn kho" [ref=f20e164]: "1"
+    - generic [ref=f20e165]:
+      - button "Hủy" [ref=f20e166]
+      - button "Thêm sản phẩm mới" [ref=f20e167]
+    - button "Close" [ref=f20e168]

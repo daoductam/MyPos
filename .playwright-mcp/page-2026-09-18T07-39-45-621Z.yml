@@ -1,0 +1,145 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - complementary:
+        - generic:
+          - generic: POS Pro
+          - navigation:
+            - link:
+              - /url: /super-admin/dashboard
+              - generic: Bảng điều khiển
+            - link:
+              - /url: /super-admin/stores
+              - generic: Cửa hàng
+            - link:
+              - /url: /super-admin/subscriptions
+              - generic: Gói đăng ký
+            - link:
+              - /url: /super-admin/requests
+              - generic: Yêu cầu chờ xử lý
+            - link:
+              - /url: /super-admin/settings
+              - generic: Cài đặt
+          - generic:
+            - button:
+              - generic: Đăng xuất
+      - generic:
+        - banner:
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: Tìm kiếm cửa hàng, yêu cầu, hoặc cài đặt...
+            - generic:
+              - generic:
+                - button:
+                  - generic: 🇻🇳 Tiếng Việt
+              - button
+              - button:
+                - generic:
+                  - generic: Quản trị viên
+                  - generic: Siêu quản trị
+        - main:
+          - generic:
+            - generic:
+              - heading [level=2]: Cửa hàng
+              - paragraph: Xem và quản lý tất cả các cửa hàng đã đăng ký
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - textbox:
+                      - /placeholder: Tìm kiếm theo tên cửa hàng hoặc ID...
+                  - combobox:
+                    - generic: Tất cả trạng thái
+              - generic:
+                - generic:
+                  - table:
+                    - rowgroup:
+                      - row:
+                        - columnheader: ID Cửa hàng
+                        - columnheader: Tên cửa hàng
+                        - columnheader: Chủ sở hữu
+                        - columnheader: Ngày đăng ký
+                        - columnheader: Trạng thái
+                        - columnheader: Hành động
+                    - rowgroup:
+                      - row:
+                        - cell: "1"
+                        - cell: Tâm Coffee
+                        - cell: DAO DUC TAM
+                        - cell: 4/5/2026
+                        - cell:
+                          - generic: Đang hoạt động
+                        - cell:
+                          - button: Xem chi tiết
+                      - row:
+                        - cell: "2"
+                        - cell: D Mart HN
+                        - cell: Store Admin
+                        - cell: 6/28/2026
+                        - cell:
+                          - generic: Đang hoạt động
+                        - cell:
+                          - button: Xem chi tiết
+                      - row:
+                        - cell: "52"
+                        - cell: Tâm 5
+                        - cell: Tâm 1
+                        - cell: 9/17/2026
+                        - cell:
+                          - generic: Chờ duyệt
+                        - cell:
+                          - button: Xem chi tiết
+                      - row:
+                        - cell: "102"
+                        - cell: tam 7
+                        - cell: tam7
+                        - cell: 9/17/2026
+                        - cell:
+                          - generic: Chờ duyệt
+                        - cell:
+                          - button: Xem chi tiết
+                      - row:
+                        - cell: "152"
+                        - cell: E2E MiniMart
+                        - cell: E2E POS Owner
+                        - cell: 9/18/2026
+                        - cell:
+                          - generic: Chờ duyệt
+                        - cell:
+                          - button: Xem chi tiết
+    - list
+  - generic [aria-hidden]: "0"
+  - dialog [ref=f9e570]:
+    - generic [ref=f9e571]:
+      - heading "E2E MiniMart" [level=2] [ref=f9e572]
+      - paragraph [ref=f9e573]:
+        - text: "ID:"
+        - generic [ref=f9e574]: "152"
+        - generic [ref=f9e575]: Chờ duyệt
+    - generic [ref=f9e576]:
+      - generic [ref=f9e577]:
+        - heading "Chi tiết chủ sở hữu" [level=4] [ref=f9e578]
+        - generic [ref=f9e579]:
+          - generic [ref=f9e585]:
+            - paragraph [ref=f9e586]: Tên chủ sở hữu
+            - paragraph [ref=f9e587]: E2E POS Owner
+          - generic [ref=f9e593]:
+            - paragraph [ref=f9e594]: Email
+            - paragraph [ref=f9e595]: e2e.owner.20260918.1427@example.com
+          - generic [ref=f9e600]:
+            - paragraph [ref=f9e601]: Số điện thoại
+            - paragraph [ref=f9e602]: —
+      - generic [ref=f9e603]:
+        - heading "Thông tin cửa hàng" [level=4] [ref=f9e604]
+        - generic [ref=f9e605]:
+          - generic [ref=f9e611]:
+            - paragraph [ref=f9e612]: Địa chỉ
+            - paragraph [ref=f9e613]: —
+          - generic [ref=f9e618]:
+            - paragraph [ref=f9e619]: Ngày đăng ký
+            - paragraph [ref=f9e620]: 14:25 18 thg 9, 2026
+    - generic [ref=f9e622]:
+      - button "Từ chối" [ref=f9e623]
+      - button "Phê duyệt" [active] [ref=f9e624]
+    - button "Close" [ref=f9e625]

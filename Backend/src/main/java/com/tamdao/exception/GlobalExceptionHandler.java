@@ -10,6 +10,7 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
@@ -56,6 +57,15 @@ public class GlobalExceptionHandler {
                 ErrorCode.INVALID_REQUEST.getCode(),
                 "Dữ liệu đầu vào không hợp lệ",
                 fieldErrors
+        );
+        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiResponse<Void>> handleHttpMessageNotReadableException(HttpMessageNotReadableException ex) {
+        ApiResponse<Void> response = ApiResponse.error(
+                ErrorCode.INVALID_REQUEST.getCode(),
+                "Dữ liệu đầu vào không hợp lệ"
         );
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }

@@ -1,0 +1,63 @@
+- generic [ref=f16e2]:
+  - generic [ref=f16e3]:
+    - complementary [ref=f16e15]:
+      - generic [ref=f16e16]:
+        - generic [ref=f16e17]: E2E MiniMart
+        - navigation [ref=f16e24]:
+          - link "Bảng điều khiển" [ref=f16e25] [cursor=pointer]:
+            - /url: /store/dashboard
+          - link "Doanh số" [ref=f16e32] [cursor=pointer]:
+            - /url: /store/sales
+          - link "Sản phẩm" [ref=f16e37] [cursor=pointer]:
+            - /url: /store/products
+          - link "Kho hàng" [ref=f16e43] [cursor=pointer]:
+            - /url: /store/inventory
+          - link "Danh mục" [ref=f16e49] [cursor=pointer]:
+            - /url: /store/categories
+          - link "Chi nhánh" [ref=f16e54] [cursor=pointer]:
+            - /url: /store/branches
+          - link "Nhân viên" [ref=f16e60] [cursor=pointer]:
+            - /url: /store/employees
+          - link "Báo cáo" [ref=f16e67] [cursor=pointer]:
+            - /url: /store/reports
+          - link "Cảnh báo" [ref=f16e70] [cursor=pointer]:
+            - /url: /store/alerts
+        - generic [ref=f16e75]:
+          - link "Cài đặt" [ref=f16e76] [cursor=pointer]:
+            - /url: /store/settings
+          - link "Nâng cấp gói" [ref=f16e81] [cursor=pointer]:
+            - /url: /store/upgrade
+          - button "Đăng xuất" [ref=f16e86]
+    - generic [ref=f16e91]:
+      - banner [ref=f16e92]:
+        - generic [ref=f16e93]:
+          - textbox "Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng..." [ref=f16e98]
+          - generic [ref=f16e99]:
+            - button [ref=f16e100]
+            - button "vi Ngôn ngữ" [ref=f16e102]:
+              - generic [ref=f16e103]: vi
+              - generic [ref=f16e105]: Ngôn ngữ
+            - button "E2E POS Owner STORE ADMIN" [ref=f16e106]:
+              - generic [ref=f16e111]:
+                - generic [ref=f16e112]: E2E POS Owner
+                - generic [ref=f16e113]: STORE ADMIN
+      - main [ref=f16e114]:
+        - generic [ref=f16e147]:
+          - generic [ref=f16e148]:
+            - heading "Nâng cấp gói dịch vụ" [level=2] [ref=f16e149]
+            - paragraph [ref=f16e150]: Chọn gói dịch vụ phù hợp với nhu cầu kinh doanh của bạn và mở khóa thêm nhiều tính năng.
+          - generic [ref=f16e152]:
+            - generic [ref=f16e153]: Gói hiện tại
+            - generic [ref=f16e154]:
+              - generic [ref=f16e155]: Cơ bản
+              - generic [ref=f16e156]:
+                - text: 100.000 ₫
+                - generic [ref=f16e157]: /tháng
+              - generic [ref=f16e158]: cơ bản
+            - list [ref=f16e160]:
+              - listitem [ref=f16e161]:
+                - generic [ref=f16e165]: thống kê
+            - generic [ref=f16e166]:
+              - button "Đang hoạt động" [disabled]
+  - region "Notifications (F8)":
+    - list

@@ -1,0 +1,63 @@
+- generic [ref=f18e2]:
+  - generic [ref=f18e3]:
+    - complementary [ref=f18e15]:
+      - generic [ref=f18e16]:
+        - generic [ref=f18e17]: Quản lý chi nhánh
+        - navigation [ref=f18e24]:
+          - list [ref=f18e25]:
+            - listitem [ref=f18e26]:
+              - link [ref=f18e27] [cursor=pointer]:
+                - /url: /branch/dashboard
+            - listitem [ref=f18e34]:
+              - link [ref=f18e35] [cursor=pointer]:
+                - /url: /branch/orders
+            - listitem [ref=f18e40]:
+              - link [ref=f18e41] [cursor=pointer]:
+                - /url: /branch/refunds
+            - listitem [ref=f18e48]:
+              - link [ref=f18e49] [cursor=pointer]:
+                - /url: /branch/transactions
+            - listitem [ref=f18e53]:
+              - link [ref=f18e54] [cursor=pointer]:
+                - /url: /branch/inventory
+            - listitem [ref=f18e60]:
+              - link [ref=f18e61] [cursor=pointer]:
+                - /url: /branch/employees
+            - listitem [ref=f18e68]:
+              - link [ref=f18e69] [cursor=pointer]:
+                - /url: /branch/customers
+            - listitem [ref=f18e75]:
+              - link [ref=f18e76] [cursor=pointer]:
+                - /url: /branch/reports
+            - listitem [ref=f18e81]:
+              - link [ref=f18e82] [cursor=pointer]:
+                - /url: /branch/settings
+        - button "Đăng xuất" [ref=f18e88]
+    - generic [ref=f18e89]:
+      - banner [ref=f18e90]:
+        - generic [ref=f18e91]:
+          - generic [ref=f18e92]:
+            - heading "Branch Dashboard" [level=1] [ref=f18e93]
+            - paragraph [ref=f18e94]: Friday, September 18, 2026
+          - generic [ref=f18e95]:
+            - button "3" [ref=f18e96]
+            - generic [ref=f18e103]:
+              - paragraph [ref=f18e104]: E2E Branch Manager
+              - paragraph [ref=f18e105]: e2e.manager.20260918.1427@example.com
+      - main [ref=f18e106]:
+        - generic [ref=f18e107]:
+          - generic [ref=f18e109]:
+            - heading "Quản lý hoàn tiền" [level=1] [ref=f18e110]
+            - paragraph [ref=f18e111]: Xem tất cả các yêu cầu hoàn tiền của chi nhánh.
+          - table [ref=f18e115]:
+            - rowgroup [ref=f18e116]:
+              - row [ref=f18e117]:
+                - columnheader "ID" [ref=f18e118]
+                - columnheader "Mã đơn hàng" [ref=f18e119]
+                - columnheader "Số tiền" [ref=f18e120]
+                - columnheader "Lý do" [ref=f18e121]
+            - rowgroup [ref=f18e122]:
+              - row [ref=f18e123]:
+                - cell "Đang tải dữ liệu..." [ref=f18e124]
+  - region "Notifications (F8)":
+    - list

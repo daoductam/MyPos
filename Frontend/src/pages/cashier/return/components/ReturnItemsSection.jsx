@@ -44,10 +44,17 @@ const ReturnItemsSection = ({ selectedOrder, setShowReceiptDialog }) => {
   const [returnReason, setReturnReason] = useState("");
   const [otherReason, setOtherReason] = useState("");
   const [refundMethod, setRefundMethod] = useState("");
+  const [processing, setProcessing] = useState(false);
 
   const processRefund = async () => {
-    // setShowRefundDialog(false);
-    setShowReceiptDialog(true);
+    if (!returnReason || !refundMethod) {
+      toast({
+        title: t('common.error'),
+        description: "Vui lòng chọn lý do và phương thức hoàn tiền.",
+        variant: "destructive",
+      });
+      return;
+    }
 
     // Prepare refundDTO for API
     const refundDTO = {
@@ -60,7 +67,9 @@ const ReturnItemsSection = ({ selectedOrder, setShowReceiptDialog }) => {
         refundMethod === "original" ? selectedOrder.paymentType : refundMethod,
     };
     try {
+      setProcessing(true);
       await dispatch(createRefund(refundDTO)).unwrap();
+      setShowReceiptDialog(true);
       toast({
         title: t('dashboard.cashier.return.toast.processed'),
         description: t('dashboard.cashier.return.toast.processedDesc', { amount: selectedOrder.totalAmount, method: refundDTO.refundMethod }),
@@ -71,6 +80,8 @@ const ReturnItemsSection = ({ selectedOrder, setShowReceiptDialog }) => {
         description: error || t('dashboard.cashier.return.toast.failedDesc'),
         variant: "destructive",
       });
+    } finally {
+      setProcessing(false);
     }
   };
 
@@ -137,7 +148,7 @@ const ReturnItemsSection = ({ selectedOrder, setShowReceiptDialog }) => {
                 <span>VNĐ {selectedOrder.totalAmount}</span>
               </div>
             </div>
-            <Button className="w-full" onClick={processRefund}>
+            <Button className="w-full" disabled={processing} onClick={processRefund}>
               {t('dashboard.cashier.return.processButton')}
             </Button>
           </div>

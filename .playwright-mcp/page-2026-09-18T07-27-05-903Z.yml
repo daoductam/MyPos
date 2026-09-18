@@ -1,0 +1,73 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e2]:
+    - generic [ref=f3e5]:
+      - complementary [ref=f3e17]:
+        - generic [ref=f3e18]:
+          - generic [ref=f3e19]: E2E MiniMart
+          - navigation [ref=f3e26]:
+            - link "Bảng điều khiển" [ref=f3e27] [cursor=pointer]:
+              - /url: /store/dashboard
+            - link "Doanh số" [ref=f3e34] [cursor=pointer]:
+              - /url: /store/sales
+            - link "Sản phẩm" [ref=f3e39] [cursor=pointer]:
+              - /url: /store/products
+            - link "Kho hàng" [ref=f3e45] [cursor=pointer]:
+              - /url: /store/inventory
+            - link "Danh mục" [ref=f3e51] [cursor=pointer]:
+              - /url: /store/categories
+            - link "Chi nhánh" [ref=f3e56] [cursor=pointer]:
+              - /url: /store/branches
+            - link "Nhân viên" [ref=f3e62] [cursor=pointer]:
+              - /url: /store/employees
+            - link "Báo cáo" [ref=f3e69] [cursor=pointer]:
+              - /url: /store/reports
+            - link "Cảnh báo" [ref=f3e72] [cursor=pointer]:
+              - /url: /store/alerts
+          - generic [ref=f3e77]:
+            - link "Cài đặt" [ref=f3e78] [cursor=pointer]:
+              - /url: /store/settings
+            - link "Nâng cấp gói" [ref=f3e83] [cursor=pointer]:
+              - /url: /store/upgrade
+            - button "Đăng xuất" [ref=f3e88]
+      - generic [ref=f3e93]:
+        - banner [ref=f3e94]:
+          - generic [ref=f3e95]:
+            - textbox "Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng..." [ref=f3e100]
+            - generic [ref=f3e101]:
+              - button [ref=f3e102]
+              - button "vi Ngôn ngữ" [ref=f3e104]:
+                - generic [ref=f3e105]: vi
+                - generic [ref=f3e107]: Ngôn ngữ
+              - button "E2E POS Owner STORE ADMIN" [ref=f3e108]:
+                - generic [ref=f3e113]:
+                  - generic [ref=f3e114]: E2E POS Owner
+                  - generic [ref=f3e115]: STORE ADMIN
+        - main [ref=f3e116]:
+          - generic [ref=f3e117]:
+            - generic [ref=f3e118]:
+              - generic [ref=f3e119]:
+                - heading "Quản lý danh mục" [level=1] [ref=f3e120]
+                - paragraph [ref=f3e121]: Sắp xếp sản phẩm của bạn vào các danh mục.
+              - button "Thêm danh mục" [ref=f3e122]
+            - table [ref=f3e146]:
+              - rowgroup [ref=f3e147]:
+                - row [ref=f3e148]:
+                  - columnheader "Tên danh mục" [ref=f3e149]
+                  - columnheader "Mô tả" [ref=f3e150]
+                  - columnheader "Thao tác" [ref=f3e151]
+              - rowgroup [ref=f3e152]:
+                - row [ref=f3e153]:
+                  - cell "Sữa và đồ uống" [ref=f3e154]
+                  - cell "Các sản phẩm sữa và đồ uống" [ref=f3e160]
+                  - cell [ref=f3e161]:
+                    - generic [ref=f3e162]:
+                      - button [ref=f3e163]
+                      - button [ref=f3e164]
+    - region "Notifications (F8)":
+      - list [ref=f3e166]:
+        - listitem [ref=f3e167]:
+          - generic [ref=f3e168]:
+            - generic [ref=f3e169]: Thành công
+            - generic [ref=f3e170]: Thêm danh mục thành công
+          - button [ref=f3e171]
+  - status [ref=f3e176]: Notification Thành côngThêm danh mục thành công

@@ -1,0 +1,149 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - generic:
+        - generic:
+          - generic:
+            - heading [level=1]: POS Pro
+          - navigation:
+            - link:
+              - /url: /cashier
+              - generic: Máy bán hàng POS
+            - link:
+              - /url: /cashier/orders
+              - generic: Lịch sử đơn hàng
+            - link:
+              - /url: /cashier/returns
+              - generic: Trả hàng/Hoàn tiền
+            - link:
+              - /url: /cashier/customers
+              - generic: Khách hàng
+            - link:
+              - /url: /cashier/shift-summary
+              - generic: Tổng kết ca làm việc
+          - generic:
+            - heading [level=3]: Thông tin chi nhánh
+            - paragraph:
+              - strong: "Họ tên:"
+              - text: E2E Cầu Giấy
+            - paragraph:
+              - strong: "Địa chỉ:"
+              - text: 456 Cầu Giấy, Hà Nội
+          - generic:
+            - generic: Ngôn ngữ
+            - generic:
+              - button: Tiếng Việt
+              - button: English
+            - button: Kết thúc ca & Đăng xuất
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=1]: Tổng kết ca làm việc
+              - generic:
+                - button: In hóa đơn
+                - button: Kết thúc ca & Đăng xuất
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - heading [level=2]: Thông tin ca
+                  - generic:
+                    - generic:
+                      - generic: "Thu ngân:"
+                      - generic: E2E Cashier
+                    - generic:
+                      - generic: "Bắt đầu ca:"
+                      - generic: 15:35 18 thg 9, 2026
+                    - generic:
+                      - generic: "Kết thúc ca:"
+                      - generic: đang diễn ra
+                    - generic:
+                      - generic: "Thời lượng:"
+                      - generic: "--"
+              - generic:
+                - generic:
+                  - heading [level=2]: Tóm tắt doanh số
+                  - generic:
+                    - generic:
+                      - generic: "Tổng đơn hàng:"
+                      - generic: "1"
+                    - generic:
+                      - generic: "Tổng doanh số:"
+                      - generic: VNĐ 8.800
+                    - generic:
+                      - generic: "Tổng hoàn tiền:"
+                      - generic: "-VNĐ 8.800"
+                    - generic:
+                      - generic: "Doanh số ròng:"
+                      - generic: VNĐ 0
+            - generic:
+              - generic:
+                - generic:
+                  - heading [level=2]: Tóm tắt thanh toán
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic: 💵 Tiền mặt
+                          - generic: VNĐ 8.800
+                        - generic:
+                          - generic: 1 giao dịch
+                          - generic: 100.0%
+              - generic:
+                - generic:
+                  - heading [level=2]: Sản phẩm bán chạy nhất
+                  - generic:
+                    - generic:
+                      - generic: "1"
+                      - generic:
+                        - generic:
+                          - generic: Sữa chua Vinamilk
+                          - generic: VNĐ 8.000
+                        - generic: đã bán sản phẩm
+            - generic:
+              - generic:
+                - generic:
+                  - heading [level=2]: Đơn hàng gần đây
+                  - generic:
+                    - table:
+                      - rowgroup:
+                        - row:
+                          - columnheader: Mã đơn hàng
+                          - columnheader: Ngày lập
+                          - columnheader: Thanh toán
+                          - columnheader: Tổng tiền
+                      - rowgroup:
+                        - row:
+                          - cell: "9"
+                          - cell: 15:41
+                          - cell:
+                            - generic: 💵 Tiền mặt
+                          - cell: VNĐ 8.800
+              - generic:
+                - generic:
+                  - heading [level=2]: Hoàn tiền
+                  - generic:
+                    - table:
+                      - rowgroup:
+                        - row:
+                          - columnheader: Mã hoàn tiền
+                          - columnheader: Mã đơn hàng
+                          - columnheader: Lý do
+                          - columnheader: Số tiền
+                      - rowgroup:
+                        - row:
+                          - cell: RFD-3
+                          - cell: ORD-9
+                          - cell: Khách hàng đổi ý
+                          - cell: VNĐ 8.800
+    - list
+  - dialog [ref=f3e186]:
+    - heading "Kết thúc ca & Đăng xuất" [level=2] [ref=f3e188]
+    - generic [ref=f3e189]:
+      - paragraph [ref=f3e190]: Bạn có chắc chắn muốn kết thúc ca làm việc và đăng xuất không?
+      - paragraph [ref=f3e191]: Hệ thống sẽ tạo báo cáo tổng kết ca làm việc của bạn.
+    - generic [ref=f3e192]:
+      - button "Hủy" [active] [ref=f3e193]
+      - button "Kết thúc ca & Đăng xuất" [ref=f3e194]
+    - button "Close" [ref=f3e195]

@@ -1,0 +1,93 @@
+- generic [ref=f12e2]:
+  - generic [ref=f12e62]:
+    - generic [ref=f12e75]:
+      - heading "POS Pro" [level=1] [ref=f12e82]
+      - navigation [ref=f12e83]:
+        - link "Máy bán hàng POS" [ref=f12e84] [cursor=pointer]:
+          - /url: /cashier
+        - link "Lịch sử đơn hàng" [ref=f12e91] [cursor=pointer]:
+          - /url: /cashier/orders
+        - link "Trả hàng/Hoàn tiền" [ref=f12e97] [cursor=pointer]:
+          - /url: /cashier/returns
+        - link "Khách hàng" [ref=f12e103] [cursor=pointer]:
+          - /url: /cashier/customers
+        - link "Tổng kết ca làm việc" [ref=f12e111] [cursor=pointer]:
+          - /url: /cashier/shift-summary
+      - generic [ref=f12e117]:
+        - heading "Thông tin chi nhánh" [level=3] [ref=f12e118]
+        - paragraph [ref=f12e119]:
+          - strong [ref=f12e120]: "Họ tên:"
+          - text: E2E Cầu Giấy
+        - paragraph [ref=f12e121]:
+          - strong [ref=f12e122]: "Địa chỉ:"
+          - text: 456 Cầu Giấy, Hà Nội
+      - generic [ref=f12e123]:
+        - generic [ref=f12e124]: Ngôn ngữ
+        - generic [ref=f12e130]:
+          - button "Tiếng Việt" [ref=f12e131]
+          - button "English" [ref=f12e132]
+        - button "Kết thúc ca & Đăng xuất" [ref=f12e133]
+    - main [ref=f12e134]:
+      - generic [ref=f12e135]:
+        - generic [ref=f12e137]:
+          - generic [ref=f12e138]:
+            - heading "Máy bán hàng POS" [level=1] [ref=f12e139]
+            - paragraph [ref=f12e140]: Tạo đơn hàng mới
+          - generic [ref=f12e141]:
+            - generic [ref=f12e142]: "F1: Tìm kiếm | F2: Giảm giá | F3: Khách hàng | Ctrl+Enter: Thanh toán"
+            - button "3" [ref=f12e143]
+            - generic [ref=f12e145]:
+              - button "VI" [ref=f12e146]
+              - button "EN" [ref=f12e147]
+        - generic [ref=f12e148]:
+          - generic [ref=f12e149]:
+            - generic [ref=f12e150]:
+              - textbox "Tìm kiếm sản phẩm hoặc quét mã vạch (F1)" [active] [ref=f12e155]
+              - generic [ref=f12e156]:
+                - generic [ref=f12e157]: 1 sản phẩm được tìm thấy
+                - button "Quét" [ref=f12e159]
+            - generic [ref=f12e163] [cursor=pointer]:
+              - generic [ref=f12e164]:
+                - img "Sữa chua Vinamilk" [ref=f12e165]
+                - generic [ref=f12e166]: Sữa và đồ uống
+              - generic [ref=f12e167]:
+                - heading "Sữa chua Vinamilk" [level=3] [ref=f12e168]
+                - paragraph [ref=f12e169]: SUA-VNM-001
+                - paragraph [ref=f12e170]: VNĐ 8000
+          - generic [ref=f12e171]:
+            - generic [ref=f12e173]:
+              - heading "Giỏ hàng (sản phẩm)" [level=2] [ref=f12e174]
+              - generic [ref=f12e179]:
+                - button "Đã giữ (0)" [ref=f12e180]
+                - button "Xóa" [ref=f12e181]
+            - generic [ref=f12e183]:
+              - paragraph [ref=f12e188]: Giỏ hàng trống
+              - paragraph [ref=f12e189]: Thêm sản phẩm để bắt đầu đơn hàng
+          - generic [ref=f12e190]:
+            - generic [ref=f12e191]:
+              - heading "Khách hàng" [level=2] [ref=f12e192]
+              - button "Chọn khách hàng" [ref=f12e196]
+            - generic [ref=f12e197]:
+              - heading "Chiết khấu" [level=2] [ref=f12e198]
+              - generic [ref=f12e202]:
+                - spinbutton "Số tiền chiết khấu" [ref=f12e203]
+                - generic [ref=f12e204]:
+                  - button "%" [ref=f12e205]
+                  - button "VNĐ" [ref=f12e206]
+            - generic [ref=f12e207]:
+              - heading "Ghi chú đơn hàng" [level=2] [ref=f12e208]
+              - textbox "Thêm ghi chú cho đơn hàng..." [ref=f12e212]
+            - generic [ref=f12e214]:
+              - generic [ref=f12e215]:
+                - generic [ref=f12e216]: VNĐ 0
+                - paragraph [ref=f12e217]: Tổng số tiền
+              - generic [ref=f12e218]:
+                - button "Thanh toán" [disabled]
+                - button "Giữ đơn hàng" [disabled]
+  - region "Notifications (F8)":
+    - list [ref=f12e220]:
+      - listitem [ref=f12e221]:
+        - generic [ref=f12e222]:
+          - generic [ref=f12e223]: Thành công
+          - generic [ref=f12e224]: Đăng nhập thành công!
+        - button [ref=f12e225]

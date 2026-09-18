@@ -1,0 +1,51 @@
+- generic [ref=f12e1]:
+  - generic [ref=f12e2]:
+    - generic [ref=f12e62]:
+      - complementary [ref=f12e74]:
+        - generic [ref=f12e75]:
+          - generic [ref=f12e76]: E2E MiniMart
+          - navigation [ref=f12e83]:
+            - link "Bảng điều khiển" [ref=f12e84] [cursor=pointer]:
+              - /url: /store/dashboard
+            - link "Doanh số" [ref=f12e91] [cursor=pointer]:
+              - /url: /store/sales
+            - link "Sản phẩm" [ref=f12e96] [cursor=pointer]:
+              - /url: /store/products
+            - link "Kho hàng" [ref=f12e102] [cursor=pointer]:
+              - /url: /store/inventory
+            - link "Danh mục" [ref=f12e108] [cursor=pointer]:
+              - /url: /store/categories
+            - link "Chi nhánh" [ref=f12e113] [cursor=pointer]:
+              - /url: /store/branches
+            - link "Nhân viên" [ref=f12e119] [cursor=pointer]:
+              - /url: /store/employees
+            - link "Báo cáo" [ref=f12e126] [cursor=pointer]:
+              - /url: /store/reports
+            - link "Cảnh báo" [ref=f12e129] [cursor=pointer]:
+              - /url: /store/alerts
+          - generic [ref=f12e134]:
+            - link "Cài đặt" [ref=f12e135] [cursor=pointer]:
+              - /url: /store/settings
+            - link "Nâng cấp gói" [active] [ref=f12e140] [cursor=pointer]:
+              - /url: /store/upgrade
+            - button "Đăng xuất" [ref=f12e145]
+      - generic [ref=f12e150]:
+        - banner [ref=f12e151]:
+          - generic [ref=f12e152]:
+            - textbox "Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng..." [ref=f12e157]
+            - generic [ref=f12e158]:
+              - button [ref=f12e159]
+              - button "vi Ngôn ngữ" [ref=f12e161]:
+                - generic [ref=f12e162]: vi
+                - generic [ref=f12e164]: Ngôn ngữ
+              - button "E2E POS Owner STORE ADMIN" [ref=f12e165]:
+                - generic [ref=f12e170]:
+                  - generic [ref=f12e171]: E2E POS Owner
+                  - generic [ref=f12e172]: STORE ADMIN
+        - main [ref=f12e173]:
+          - generic [ref=f12e340]:
+            - heading "Nâng cấp gói dịch vụ" [level=2] [ref=f12e341]
+            - paragraph [ref=f12e342]: Chọn gói dịch vụ phù hợp với nhu cầu kinh doanh của bạn và mở khóa thêm nhiều tính năng.
+    - region "Notifications (F8)":
+      - list
+  - generic [aria-hidden] [ref=f12e292]: 0 ₫

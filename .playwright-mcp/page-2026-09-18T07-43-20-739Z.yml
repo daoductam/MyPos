@@ -1,0 +1,90 @@
+- generic [active]:
+  - generic:
+    - generic [aria-hidden]:
+      - complementary:
+        - generic:
+          - generic: POS Pro
+          - navigation:
+            - link:
+              - /url: /super-admin/dashboard
+              - generic: Bảng điều khiển
+            - link:
+              - /url: /super-admin/stores
+              - generic: Cửa hàng
+            - link:
+              - /url: /super-admin/subscriptions
+              - generic: Gói đăng ký
+            - link:
+              - /url: /super-admin/requests
+              - generic: Yêu cầu chờ xử lý
+            - link:
+              - /url: /super-admin/settings
+              - generic: Cài đặt
+          - generic:
+            - button:
+              - generic: Đăng xuất
+      - generic:
+        - banner:
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: Tìm kiếm cửa hàng, yêu cầu, hoặc cài đặt...
+            - generic:
+              - generic:
+                - button:
+                  - generic: 🇻🇳 Tiếng Việt
+              - button
+              - button:
+                - generic:
+                  - generic: Quản trị viên
+                  - generic: Siêu quản trị
+        - main:
+          - generic:
+            - generic:
+              - heading [level=2]: Cửa hàng
+              - paragraph: Xem và quản lý tất cả các cửa hàng đã đăng ký
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - textbox:
+                      - /placeholder: Tìm kiếm theo tên cửa hàng hoặc ID...
+                  - combobox:
+                    - generic: Tất cả trạng thái
+              - generic:
+                - paragraph: Failed to moderate store
+    - list
+  - generic [aria-hidden]: "0"
+  - dialog [ref=f9e631]:
+    - generic [ref=f9e632]:
+      - heading "E2E MiniMart" [level=2] [ref=f9e633]
+      - paragraph [ref=f9e634]:
+        - text: "ID:"
+        - generic [ref=f9e635]: "152"
+        - generic [ref=f9e636]: Chờ duyệt
+    - generic [ref=f9e637]:
+      - generic [ref=f9e638]:
+        - heading "Chi tiết chủ sở hữu" [level=4] [ref=f9e639]
+        - generic [ref=f9e640]:
+          - generic [ref=f9e646]:
+            - paragraph [ref=f9e647]: Tên chủ sở hữu
+            - paragraph [ref=f9e648]: E2E POS Owner
+          - generic [ref=f9e654]:
+            - paragraph [ref=f9e655]: Email
+            - paragraph [ref=f9e656]: e2e.owner.20260918.1427@example.com
+          - generic [ref=f9e661]:
+            - paragraph [ref=f9e662]: Số điện thoại
+            - paragraph [ref=f9e663]: —
+      - generic [ref=f9e664]:
+        - heading "Thông tin cửa hàng" [level=4] [ref=f9e665]
+        - generic [ref=f9e666]:
+          - generic [ref=f9e672]:
+            - paragraph [ref=f9e673]: Địa chỉ
+            - paragraph [ref=f9e674]: —
+          - generic [ref=f9e679]:
+            - paragraph [ref=f9e680]: Ngày đăng ký
+            - paragraph [ref=f9e681]: 14:25 18 thg 9, 2026
+    - generic [ref=f9e683]:
+      - button "Từ chối" [ref=f9e684]
+      - button "Phê duyệt" [ref=f9e685]
+    - button "Close" [ref=f9e686]

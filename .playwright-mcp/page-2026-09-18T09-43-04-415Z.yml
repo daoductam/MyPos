@@ -1,0 +1,137 @@
+- generic [ref=f17e2]:
+  - generic [ref=f17e3]:
+    - complementary [ref=f17e15]:
+      - generic [ref=f17e16]:
+        - generic [ref=f17e17]: Quản lý chi nhánh
+        - generic [ref=f17e153]:
+          - heading "E2E Cầu Giấy" [level=3] [ref=f17e154]
+          - paragraph [ref=f17e155]: 456 Cầu Giấy, Hà Nội
+        - navigation [ref=f17e24]:
+          - list [ref=f17e25]:
+            - listitem [ref=f17e26]:
+              - link [ref=f17e27] [cursor=pointer]:
+                - /url: /branch/dashboard
+            - listitem [ref=f17e34]:
+              - link [ref=f17e35] [cursor=pointer]:
+                - /url: /branch/orders
+            - listitem [ref=f17e40]:
+              - link [ref=f17e41] [cursor=pointer]:
+                - /url: /branch/refunds
+            - listitem [ref=f17e48]:
+              - link [ref=f17e49] [cursor=pointer]:
+                - /url: /branch/transactions
+            - listitem [ref=f17e53]:
+              - link [ref=f17e54] [cursor=pointer]:
+                - /url: /branch/inventory
+            - listitem [ref=f17e60]:
+              - link [ref=f17e61] [cursor=pointer]:
+                - /url: /branch/employees
+            - listitem [ref=f17e68]:
+              - link [ref=f17e69] [cursor=pointer]:
+                - /url: /branch/customers
+            - listitem [ref=f17e75]:
+              - link [ref=f17e76] [cursor=pointer]:
+                - /url: /branch/reports
+            - listitem [ref=f17e81]:
+              - link [ref=f17e82] [cursor=pointer]:
+                - /url: /branch/settings
+        - button "Đăng xuất" [ref=f17e88]
+    - generic [ref=f17e89]:
+      - banner [ref=f17e90]:
+        - generic [ref=f17e91]:
+          - generic [ref=f17e92]:
+            - heading "E2E Cầu Giấy" [level=1] [ref=f17e156]
+            - paragraph [ref=f17e94]: Friday, September 18, 2026
+          - generic [ref=f17e95]:
+            - button "3" [ref=f17e96]
+            - generic [ref=f17e103]:
+              - paragraph [ref=f17e104]: E2E Branch Manager
+              - paragraph [ref=f17e105]: e2e.manager.20260918.1427@example.com
+      - main [ref=f17e106]:
+        - generic [ref=f17e107]:
+          - generic [ref=f17e108]:
+            - generic [ref=f17e109]:
+              - heading "Quản lý đơn hàng" [level=1] [ref=f17e110]
+              - paragraph [ref=f17e111]: Xem và quản lý tất cả các đơn hàng của chi nhánh.
+            - button "Làm mới" [ref=f17e112]
+          - generic [ref=f17e114]:
+            - combobox [ref=f17e116]:
+              - generic: Tất cả phương thức
+            - combobox [ref=f17e118]:
+              - generic: Tất cả thu ngân
+            - combobox [ref=f17e120]:
+              - generic: Tất cả trạng thái
+          - table [ref=f17e124]:
+            - rowgroup [ref=f17e125]:
+              - row [ref=f17e126]:
+                - columnheader "ID" [ref=f17e127]
+                - columnheader "Khách hàng" [ref=f17e132]
+                - columnheader "Thu ngân" [ref=f17e133]
+                - columnheader "Ngày lập" [ref=f17e134]
+                - columnheader "Số tiền" [ref=f17e139]
+                - columnheader "Phương thức" [ref=f17e144]
+                - columnheader "Trạng thái" [ref=f17e145]
+                - columnheader "Thao tác" [ref=f17e146]
+            - rowgroup [ref=f17e147]:
+              - row [ref=f17e157]:
+                - cell "11" [ref=f17e158]
+                - cell "-" [ref=f17e159]
+                - cell "22" [ref=f17e160]
+                - cell "9/18/2026" [ref=f17e161]
+                - cell "VNĐ 8.800" [ref=f17e162]
+                - cell "CASH" [ref=f17e163]
+                - cell "Đã hoàn tiền" [ref=f17e168]
+                - cell [ref=f17e170]:
+                  - generic [ref=f17e171]:
+                    - button "Xem chi tiết" [ref=f17e172]
+                    - button "In hóa đơn" [ref=f17e173]
+              - row [ref=f17e174]:
+                - cell "10" [ref=f17e175]
+                - cell "-" [ref=f17e176]
+                - cell "22" [ref=f17e177]
+                - cell "9/18/2026" [ref=f17e178]
+                - cell "VNĐ 8.800" [ref=f17e179]
+                - cell "CASH" [ref=f17e180]
+                - cell "Đã hoàn tiền" [ref=f17e185]
+                - cell [ref=f17e187]:
+                  - generic [ref=f17e188]:
+                    - button "Xem chi tiết" [ref=f17e189]
+                    - button "In hóa đơn" [ref=f17e190]
+              - row [ref=f17e191]:
+                - cell "9" [ref=f17e192]
+                - cell "-" [ref=f17e193]
+                - cell "22" [ref=f17e194]
+                - cell "9/18/2026" [ref=f17e195]
+                - cell "VNĐ 8.800" [ref=f17e196]
+                - cell "CASH" [ref=f17e197]
+                - cell "Đã hoàn tiền" [ref=f17e202]
+                - cell [ref=f17e204]:
+                  - generic [ref=f17e205]:
+                    - button "Xem chi tiết" [ref=f17e206]
+                    - button "In hóa đơn" [ref=f17e207]
+              - row [ref=f17e208]:
+                - cell "8" [ref=f17e209]
+                - cell "-" [ref=f17e210]
+                - cell "22" [ref=f17e211]
+                - cell "9/18/2026" [ref=f17e212]
+                - cell "VNĐ 8.800" [ref=f17e213]
+                - cell "CASH" [ref=f17e214]
+                - cell "Đã hoàn tiền" [ref=f17e219]
+                - cell [ref=f17e221]:
+                  - generic [ref=f17e222]:
+                    - button "Xem chi tiết" [ref=f17e223]
+                    - button "In hóa đơn" [ref=f17e224]
+              - row [ref=f17e225]:
+                - cell "7" [ref=f17e226]
+                - cell "-" [ref=f17e227]
+                - cell "22" [ref=f17e228]
+                - cell "9/18/2026" [ref=f17e229]
+                - cell "VNĐ 8.000" [ref=f17e230]
+                - cell "CASH" [ref=f17e231]
+                - cell "Đã hoàn tiền" [ref=f17e236]
+                - cell [ref=f17e238]:
+                  - generic [ref=f17e239]:
+                    - button "Xem chi tiết" [ref=f17e240]
+                    - button "In hóa đơn" [ref=f17e241]
+  - region "Notifications (F8)":
+    - list

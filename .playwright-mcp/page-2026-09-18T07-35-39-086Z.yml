@@ -1,0 +1,55 @@
+- generic [ref=f9e2]:
+  - generic [ref=f9e3]:
+    - complementary [ref=f9e15]:
+      - generic [ref=f9e16]:
+        - generic [ref=f9e17]: POS Pro
+        - navigation [ref=f9e24]:
+          - link "Bảng điều khiển" [ref=f9e25] [cursor=pointer]:
+            - /url: /store/dashboard
+          - link "Doanh số" [ref=f9e32] [cursor=pointer]:
+            - /url: /store/sales
+          - link "Sản phẩm" [ref=f9e37] [cursor=pointer]:
+            - /url: /store/products
+          - link "Kho hàng" [ref=f9e43] [cursor=pointer]:
+            - /url: /store/inventory
+          - link "Danh mục" [ref=f9e49] [cursor=pointer]:
+            - /url: /store/categories
+          - link "Chi nhánh" [ref=f9e54] [cursor=pointer]:
+            - /url: /store/branches
+          - link "Nhân viên" [ref=f9e60] [cursor=pointer]:
+            - /url: /store/employees
+          - link "Báo cáo" [ref=f9e67] [cursor=pointer]:
+            - /url: /store/reports
+          - link "Cảnh báo" [ref=f9e70] [cursor=pointer]:
+            - /url: /store/alerts
+        - generic [ref=f9e75]:
+          - link "Cài đặt" [ref=f9e76] [cursor=pointer]:
+            - /url: /store/settings
+          - link "Nâng cấp gói" [ref=f9e81] [cursor=pointer]:
+            - /url: /store/upgrade
+          - button "Đăng xuất" [ref=f9e86]
+    - generic [ref=f9e91]:
+      - banner [ref=f9e92]:
+        - generic [ref=f9e93]:
+          - textbox "Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng..." [ref=f9e98]
+          - generic [ref=f9e99]:
+            - button [ref=f9e100]
+            - button "vi Ngôn ngữ" [ref=f9e102]:
+              - generic [ref=f9e103]: vi
+              - generic [ref=f9e105]: Ngôn ngữ
+            - button "E2E POS Owner STORE ADMIN" [ref=f9e106]:
+              - generic [ref=f9e111]:
+                - generic [ref=f9e112]: E2E POS Owner
+                - generic [ref=f9e113]: STORE ADMIN
+      - main [ref=f9e114]:
+        - generic [ref=f9e115]:
+          - generic [ref=f9e116]:
+            - generic [ref=f9e117]:
+              - heading "Quản lý nhân viên" [level=1] [ref=f9e118]
+              - paragraph [ref=f9e119]: Quản lý đội ngũ nhân viên và vai trò trong cửa hàng của bạn.
+            - button "Thêm nhân viên" [ref=f9e120]
+          - generic [ref=f9e122]:
+            - heading "Không tìm thấy nhân viên" [level=3] [ref=f9e123]
+            - paragraph [ref=f9e124]: Thêm nhân viên đầu tiên để bắt đầu.
+  - region "Notifications (F8)":
+    - list

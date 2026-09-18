@@ -6,6 +6,7 @@ import { useDispatch } from 'react-redux';
 import { deleteCategory } from '@/Redux Toolkit/features/category/categoryThunks';
 import { toast } from '@/components/ui/use-toast';
 import { useTranslation } from 'react-i18next';
+import { getAccessToken } from '@/utils/api';
 
 const CategoryTable = ({ categories, loading, onEdit }) => {
   const dispatch = useDispatch();
@@ -13,7 +14,7 @@ const CategoryTable = ({ categories, loading, onEdit }) => {
 
   const handleDeleteCategory = async (id) => {
     try {
-      const token = localStorage.getItem("jwt");
+      const token = getAccessToken();
       await dispatch(deleteCategory({ id, token })).unwrap();
       toast({ title: t('toast.success'), description: t('toast.categoryDeleted') || "Category deleted successfully" });
     } catch (err) {

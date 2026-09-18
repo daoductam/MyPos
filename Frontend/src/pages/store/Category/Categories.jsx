@@ -9,6 +9,7 @@ import { toast } from "@/components/ui/use-toast";
 import CategoryTable from "./CategoryTable";
 import CategoryForm from "./CategoryForm";
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/utils/api";
 
 export default function Categories() {
   const { t } = useTranslation();
@@ -23,7 +24,7 @@ export default function Categories() {
 
   // Fetch categories on mount or when store changes
   useEffect(() => {
-    const token = localStorage.getItem("jwt");
+    const token = getAccessToken();
     if (store?.id && token) {
       dispatch(getCategoriesByStore({ storeId: store.id, token }));
     }

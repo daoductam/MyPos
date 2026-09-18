@@ -19,6 +19,7 @@ import {
 } from "@/Redux Toolkit/features/employee/employeeThunks";
 import { storeAdminRole } from "@/utils/userRole";
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/utils/api";
 
 export default function StoreEmployees() {
   const { t } = useTranslation();
@@ -31,18 +32,18 @@ export default function StoreEmployees() {
       dispatch(
         findStoreEmployees({
           storeId: store?.id,
-          token: localStorage.getItem("jwt"),
+          token: getAccessToken(),
         })
       );
     }
-  }, [dispatch, store?.id, localStorage.getItem("jwt")]);
+  }, [dispatch, store?.id]);
 
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [currentEmployee, setCurrentEmployee] = useState(null);
 
   const handleAddEmployee = (newEmployeeData) => {
-    if (store?.id && localStorage.getItem("jwt")) {
+    if (store?.id && getAccessToken()) {
       dispatch(
         createStoreEmployee({
           employee: {
@@ -51,7 +52,7 @@ export default function StoreEmployees() {
             username: newEmployeeData.email.split("@")[0],
           },
           storeId: store?.id,
-          token: localStorage.getItem("jwt"),
+          token: getAccessToken(),
         })
       );
       setIsAddDialogOpen(false);
@@ -59,7 +60,7 @@ export default function StoreEmployees() {
   };
 
   const handleEditEmployee = (updatedEmployeeData) => {
-    if (currentEmployee?.id && localStorage.getItem("jwt")) {
+    if (currentEmployee?.id && getAccessToken()) {
       const payload = {
         ...updatedEmployeeData,
         branch: updatedEmployeeData.branchId ? { id: Number(updatedEmployeeData.branchId) } : null,
@@ -68,7 +69,7 @@ export default function StoreEmployees() {
         updateEmployee({
           employeeId: currentEmployee.id,
           employeeDetails: payload,
-          token: localStorage.getItem("jwt"),
+          token: getAccessToken(),
         })
       );
       setIsEditDialogOpen(false);
@@ -76,8 +77,8 @@ export default function StoreEmployees() {
   };
 
   const handleDeleteEmployee = (id) => {
-    if (localStorage.getItem("jwt")) {
-      dispatch(deleteEmployee({ employeeId: id, token: localStorage.getItem("jwt") }));
+    if (getAccessToken()) {
+      dispatch(deleteEmployee({ employeeId: id, token: getAccessToken() }));
     }
   };
 

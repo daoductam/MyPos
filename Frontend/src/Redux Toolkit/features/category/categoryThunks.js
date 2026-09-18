@@ -1,11 +1,11 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import api from '@/utils/api';
+import api, { getAccessToken } from '@/utils/api';
 
 // 🔹 Create category
 export const createCategory = createAsyncThunk('category/create', async ({ dto, token }, { rejectWithValue }) => {
   try {
     const res = await api.post('/api/v1/categories', dto, {
-      headers: { Authorization: `Bearer ${token}` },
+      headers: { Authorization: `Bearer ${token || getAccessToken()}` },
     });
     return res.data;
   } catch (err) {
@@ -17,7 +17,7 @@ export const createCategory = createAsyncThunk('category/create', async ({ dto, 
 export const getCategoriesByStore = createAsyncThunk('category/getByStore', async ({ storeId, token }, { rejectWithValue }) => {
   try {
     const res = await api.get(`/api/v1/categories/store/${storeId}`, {
-      headers: { Authorization: `Bearer ${token}` },
+      headers: { Authorization: `Bearer ${token || getAccessToken()}` },
     });
     return res.data;
   } catch (err) {
@@ -29,7 +29,7 @@ export const getCategoriesByStore = createAsyncThunk('category/getByStore', asyn
 export const updateCategory = createAsyncThunk('category/update', async ({ id, dto, token }, { rejectWithValue }) => {
   try {
     const res = await api.put(`/api/v1/categories/${id}`, dto, {
-      headers: { Authorization: `Bearer ${token}` },
+      headers: { Authorization: `Bearer ${token || getAccessToken()}` },
     });
     return res.data;
   } catch (err) {
@@ -41,7 +41,7 @@ export const updateCategory = createAsyncThunk('category/update', async ({ id, d
 export const deleteCategory = createAsyncThunk('category/delete', async ({ id, token }, { rejectWithValue }) => {
   try {
     await api.delete(`/api/v1/categories/${id}`, {
-      headers: { Authorization: `Bearer ${token}` },
+      headers: { Authorization: `Bearer ${token || getAccessToken()}` },
     });
     return id;
   } catch (err) {

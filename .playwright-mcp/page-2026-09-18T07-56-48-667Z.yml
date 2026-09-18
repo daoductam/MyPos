@@ -1,0 +1,102 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - generic:
+        - generic:
+          - generic:
+            - heading [level=1]: POS Pro
+          - navigation:
+            - link:
+              - /url: /cashier
+              - generic: Máy bán hàng POS
+            - link:
+              - /url: /cashier/orders
+              - generic: Lịch sử đơn hàng
+            - link:
+              - /url: /cashier/returns
+              - generic: Trả hàng/Hoàn tiền
+            - link:
+              - /url: /cashier/customers
+              - generic: Khách hàng
+            - link:
+              - /url: /cashier/shift-summary
+              - generic: Tổng kết ca làm việc
+          - generic:
+            - heading [level=3]: Thông tin chi nhánh
+            - paragraph:
+              - strong: "Họ tên:"
+              - text: E2E Cầu Giấy
+            - paragraph:
+              - strong: "Địa chỉ:"
+              - text: 456 Cầu Giấy, Hà Nội
+          - generic:
+            - generic: Ngôn ngữ
+            - generic:
+              - button: Tiếng Việt
+              - button: English
+            - button: Kết thúc ca & Đăng xuất
+      - main:
+        - generic:
+          - generic:
+            - heading [level=1]: Trả hàng / Hoàn tiền
+          - generic:
+            - generic:
+              - generic:
+                - button: ← Quay lại tìm kiếm đơn hàng
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - heading [level=2]: Đơn hàng 7
+                      - paragraph: 14:54 18 thg 9, 2026
+                    - generic: 💵 Tiền mặt
+                  - generic:
+                    - heading [level=3]: Họ tên
+                    - paragraph: Khách lẻ
+                  - generic:
+                    - heading [level=3]: Tóm tắt đơn hàng
+                    - generic:
+                      - generic:
+                        - generic: "dashboard.cashier.cart.totalItems:"
+                        - generic: "1"
+                      - generic:
+                        - generic: "dashboard.cashier.cart.total:"
+                        - generic: VNĐ 8000.00
+              - generic:
+                - heading [level=3]: Danh sách sản phẩm
+                - generic:
+                  - table:
+                    - rowgroup:
+                      - row:
+                        - columnheader: Sản phẩm
+                        - columnheader: SL
+                        - columnheader: Giá
+                        - columnheader: Thành tiền
+                    - rowgroup:
+                      - row:
+                        - cell: Sữa chua Vinamilk
+                        - cell: "1"
+                        - cell: VNĐ 8000.00
+                        - cell: VNĐ 8000.00
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: Lý do trả hàng
+                      - combobox:
+                        - generic: Sản phẩm bị hỏng
+                    - generic:
+                      - generic: Phương thức hoàn tiền
+                      - combobox [expanded]:
+                        - generic: Chọn phương thức...
+                    - generic:
+                      - generic:
+                        - generic: "Tổng tiền hoàn lại:"
+                        - generic: VNĐ 8000
+                    - button: Xử lý hoàn tiền
+    - list
+  - listbox [ref=f11e438]:
+    - option "Phương thức thanh toán gốc (CASH)" [active] [ref=f11e439]
+    - option "💵 Tiền mặt" [ref=f11e442]
+    - option "💳 Thẻ" [ref=f11e445]

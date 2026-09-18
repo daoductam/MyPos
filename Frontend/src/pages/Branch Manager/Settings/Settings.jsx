@@ -28,6 +28,7 @@ import { useEffect, useState } from "react";
 import { getBranchById } from "@/Redux Toolkit/features/branch/branchThunks";
 import BranchInfo from "./BranchInfo";
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/utils/api";
 
 const Settings = () => {
   const { t } = useTranslation();
@@ -35,11 +36,11 @@ const Settings = () => {
   const { userProfile } = useSelector((state) => state.user);
 
   useEffect(() => {
-    if (userProfile?.branchId && localStorage.getItem("jwt")) {
+    if (userProfile?.branchId && getAccessToken()) {
       dispatch(
         getBranchById({
           id: userProfile.branchId,
-          jwt: localStorage.getItem("jwt"),
+          jwt: getAccessToken(),
         })
       );
     }

@@ -1,0 +1,110 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - complementary:
+        - generic:
+          - generic: E2E MiniMart
+          - navigation:
+            - link:
+              - /url: /store/dashboard
+              - generic: Bảng điều khiển
+            - link:
+              - /url: /store/sales
+              - generic: Doanh số
+            - link:
+              - /url: /store/products
+              - generic: Sản phẩm
+            - link:
+              - /url: /store/inventory
+              - generic: Kho hàng
+            - link:
+              - /url: /store/categories
+              - generic: Danh mục
+            - link:
+              - /url: /store/branches
+              - generic: Chi nhánh
+            - link:
+              - /url: /store/employees
+              - generic: Nhân viên
+            - link:
+              - /url: /store/reports
+              - generic: Báo cáo
+            - link:
+              - /url: /store/alerts
+              - generic: Cảnh báo
+          - generic:
+            - link:
+              - /url: /store/settings
+              - generic: Cài đặt
+            - link:
+              - /url: /store/upgrade
+              - generic: Nâng cấp gói
+            - button:
+              - generic: Đăng xuất
+      - generic:
+        - banner:
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng...
+            - generic:
+              - button
+              - button:
+                - generic: vi
+                - generic: Ngôn ngữ
+              - button:
+                - generic:
+                  - generic: E2E POS Owner
+                  - generic: STORE ADMIN
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Quản lý nhân viên
+                - paragraph: Quản lý đội ngũ nhân viên và vai trò trong cửa hàng của bạn.
+              - button: Thêm nhân viên
+            - generic:
+              - generic:
+                - heading [level=3]: Không tìm thấy nhân viên
+                - paragraph: Thêm nhân viên đầu tiên để bắt đầu.
+    - list
+  - dialog [aria-hidden]:
+    - generic:
+      - heading [level=2]: Thêm nhân viên mới
+      - paragraph: Nhập thông tin chi tiết cho nhân viên mới.
+    - generic:
+      - generic:
+        - generic: Họ và tên
+        - textbox:
+          - /placeholder: Nhập tên nhân viên
+        - generic: Tên nhân viên là bắt buộc
+      - generic:
+        - generic: Email
+        - textbox:
+          - /placeholder: Nhập địa chỉ email
+          - text: e2e.owner.20260918.1427@example.com
+      - generic:
+        - generic: Mật khẩu
+        - textbox:
+          - /placeholder: Nhập mật khẩu
+          - text: E2eOwner@123
+      - generic:
+        - generic: Điện thoại
+        - textbox:
+          - /placeholder: Nhập số điện thoại
+      - generic:
+        - generic:
+          - generic: Vai trò
+          - combobox [expanded]:
+            - generic: Chọn vai trò
+          - combobox [aria-hidden]
+          - generic: Vai trò là bắt buộc
+      - generic:
+        - button: Lưu thay đổi
+    - button:
+      - generic: Close
+  - listbox [ref=f9e152]:
+    - option "Tổng quản lý chuỗi (Store Manager)" [active] [ref=f9e153]
+    - option "Quản lý chi nhánh (Branch Manager)" [ref=f9e156]
+    - option "Quản trị chi nhánh (Branch Admin)" [ref=f9e159]
+    - option "Thu ngân (Cashier)" [ref=f9e162]

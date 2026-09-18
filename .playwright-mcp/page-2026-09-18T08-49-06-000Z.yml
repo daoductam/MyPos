@@ -1,0 +1,78 @@
+- generic [ref=e2]:
+  - generic [ref=e62]:
+    - generic [ref=e75]:
+      - heading "POS Pro" [level=1] [ref=e82]
+      - navigation [ref=e83]:
+        - link "Máy bán hàng POS" [ref=e84] [cursor=pointer]:
+          - /url: /cashier
+        - link "Lịch sử đơn hàng" [ref=e91] [cursor=pointer]:
+          - /url: /cashier/orders
+        - link "Trả hàng/Hoàn tiền" [ref=e97] [cursor=pointer]:
+          - /url: /cashier/returns
+        - link "Khách hàng" [ref=e103] [cursor=pointer]:
+          - /url: /cashier/customers
+        - link "Tổng kết ca làm việc" [ref=e111] [cursor=pointer]:
+          - /url: /cashier/shift-summary
+      - generic [ref=e117]:
+        - generic [ref=e118]: Ngôn ngữ
+        - generic [ref=e124]:
+          - button "Tiếng Việt" [ref=e125]
+          - button "English" [ref=e126]
+        - button "Kết thúc ca & Đăng xuất" [ref=e127]
+    - main [ref=e128]:
+      - generic [ref=e129]:
+        - generic [ref=e131]:
+          - generic [ref=e132]:
+            - heading "Máy bán hàng POS" [level=1] [ref=e133]
+            - paragraph [ref=e134]: Tạo đơn hàng mới
+          - generic [ref=e135]:
+            - generic [ref=e136]: "F1: Tìm kiếm | F2: Giảm giá | F3: Khách hàng | Ctrl+Enter: Thanh toán"
+            - button "3" [ref=e137]
+            - generic [ref=e139]:
+              - button "VI" [ref=e140]
+              - button "EN" [ref=e141]
+        - generic [ref=e142]:
+          - generic [ref=e143]:
+            - generic [ref=e144]:
+              - textbox "Tìm kiếm sản phẩm hoặc quét mã vạch (F1)" [active] [ref=e149]
+              - generic [ref=e150]:
+                - generic [ref=e151]: 0 sản phẩm được tìm thấy
+                - button "Quét" [ref=e153]
+            - paragraph [ref=e160]: Không có sản phẩm nào
+          - generic [ref=e161]:
+            - generic [ref=e163]:
+              - heading "Giỏ hàng (sản phẩm)" [level=2] [ref=e164]
+              - generic [ref=e169]:
+                - button "Đã giữ (0)" [ref=e170]
+                - button "Xóa" [ref=e171]
+            - generic [ref=e173]:
+              - paragraph [ref=e178]: Giỏ hàng trống
+              - paragraph [ref=e179]: Thêm sản phẩm để bắt đầu đơn hàng
+          - generic [ref=e180]:
+            - generic [ref=e181]:
+              - heading "Khách hàng" [level=2] [ref=e182]
+              - button "Chọn khách hàng" [ref=e186]
+            - generic [ref=e187]:
+              - heading "Chiết khấu" [level=2] [ref=e188]
+              - generic [ref=e192]:
+                - spinbutton "Số tiền chiết khấu" [ref=e193]
+                - generic [ref=e194]:
+                  - button "%" [ref=e195]
+                  - button "VNĐ" [ref=e196]
+            - generic [ref=e197]:
+              - heading "Ghi chú đơn hàng" [level=2] [ref=e198]
+              - textbox "Thêm ghi chú cho đơn hàng..." [ref=e202]
+            - generic [ref=e204]:
+              - generic [ref=e205]:
+                - generic [ref=e206]: VNĐ 0
+                - paragraph [ref=e207]: Tổng số tiền
+              - generic [ref=e208]:
+                - button "Thanh toán" [disabled]
+                - button "Giữ đơn hàng" [disabled]
+  - region "Notifications (F8)":
+    - list [ref=e210]:
+      - listitem [ref=e211]:
+        - generic [ref=e212]:
+          - generic [ref=e213]: Thành công
+          - generic [ref=e214]: Đăng nhập thành công!
+        - button [ref=e215]

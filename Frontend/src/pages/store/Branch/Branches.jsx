@@ -20,6 +20,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import BranchTable from "./BranchTable";
 import BranchForm from "./BranchForm";
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/utils/api";
 
 export default function Branches() {
   const { t } = useTranslation();
@@ -38,7 +39,7 @@ export default function Branches() {
       dispatch(
         getAllBranchesByStore({
           storeId: store.id,
-          jwt: localStorage.getItem("jwt"),
+          jwt: getAccessToken(),
         })
       );
     }

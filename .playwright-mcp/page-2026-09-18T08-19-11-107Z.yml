@@ -1,0 +1,128 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - complementary:
+        - generic:
+          - generic: E2E MiniMart
+          - navigation:
+            - link:
+              - /url: /store/dashboard
+              - generic: Bảng điều khiển
+            - link:
+              - /url: /store/sales
+              - generic: Doanh số
+            - link:
+              - /url: /store/products
+              - generic: Sản phẩm
+            - link:
+              - /url: /store/inventory
+              - generic: Kho hàng
+            - link:
+              - /url: /store/categories
+              - generic: Danh mục
+            - link:
+              - /url: /store/branches
+              - generic: Chi nhánh
+            - link:
+              - /url: /store/employees
+              - generic: Nhân viên
+            - link:
+              - /url: /store/reports
+              - generic: Báo cáo
+            - link:
+              - /url: /store/alerts
+              - generic: Cảnh báo
+          - generic:
+            - link:
+              - /url: /store/settings
+              - generic: Cài đặt
+            - link:
+              - /url: /store/upgrade
+              - generic: Nâng cấp gói
+            - button:
+              - generic: Đăng xuất
+      - generic:
+        - banner:
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng...
+            - generic:
+              - button
+              - button:
+                - generic: vi
+                - generic: Ngôn ngữ
+              - button:
+                - generic:
+                  - generic: E2E POS Owner
+                  - generic: STORE ADMIN
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Quản lý nhân viên
+                - paragraph: Quản lý đội ngũ nhân viên và vai trò trong cửa hàng của bạn.
+              - button: Thêm nhân viên
+            - generic:
+              - generic:
+                - generic:
+                  - table:
+                    - rowgroup:
+                      - row:
+                        - columnheader: Họ tên
+                        - columnheader: Liên hệ
+                        - columnheader: Vai trò
+                        - columnheader: Chi nhánh
+                        - columnheader: Hành động
+                    - rowgroup:
+                      - row:
+                        - cell: E2E Cashier
+                        - cell:
+                          - generic: e2e.cashier.20260918.1427@example.com
+                          - generic: "0900000002"
+                        - cell: Thu ngân (Cashier)
+                        - cell:
+                          - generic: E2E Cầu Giấy
+                        - cell:
+                          - generic:
+                            - button
+                            - button
+    - list
+  - dialog [ref=f18e159]:
+    - generic [ref=f18e160]:
+      - heading "Thêm nhân viên mới" [level=2] [ref=f18e161]
+      - paragraph [ref=f18e162]: Nhập thông tin chi tiết cho nhân viên mới.
+    - generic [ref=f18e163]:
+      - generic [ref=f18e164]:
+        - generic [ref=f18e165]: Họ và tên
+        - textbox "Họ và tên" [ref=f18e166]:
+          - /placeholder: Nhập tên nhân viên
+          - text: E2E Branch Manager
+      - generic [ref=f18e167]:
+        - generic [ref=f18e168]: Email
+        - textbox "Email" [ref=f18e169]:
+          - /placeholder: Nhập địa chỉ email
+          - text: e2e.manager.20260918.1427@example.com
+      - generic [ref=f18e170]:
+        - generic [ref=f18e171]: Mật khẩu
+        - textbox "Mật khẩu" [ref=f18e172]:
+          - /placeholder: Nhập mật khẩu
+          - text: Manager@123
+      - generic [ref=f18e173]:
+        - generic [ref=f18e174]: Điện thoại
+        - textbox "Điện thoại" [ref=f18e175]:
+          - /placeholder: Nhập số điện thoại
+          - text: "0900000003"
+      - generic [ref=f18e176]:
+        - generic [ref=f18e177]:
+          - generic [ref=f18e178]: Vai trò
+          - combobox [active] [ref=f18e179]:
+            - generic: Quản lý chi nhánh (Branch Manager)
+          - combobox [aria-hidden] [ref=f18e180]
+        - generic [ref=f18e198]:
+          - generic [ref=f18e199]: Chi nhánh
+          - combobox [ref=f18e200]:
+            - generic: Chọn chi nhánh
+          - combobox [aria-hidden] [ref=f18e201]
+      - button "Lưu thay đổi" [ref=f18e182]
+    - button "Close" [ref=f18e183]

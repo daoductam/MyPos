@@ -1,0 +1,31 @@
+- generic [ref=f3e2]:
+  - generic [ref=f3e3]:
+    - generic [ref=f3e16]:
+      - heading "POS Pro" [level=1] [ref=f3e23]
+      - navigation [ref=f3e24]:
+        - link "Máy bán hàng POS" [ref=f3e25] [cursor=pointer]:
+          - /url: /cashier
+        - link "Lịch sử đơn hàng" [ref=f3e32] [cursor=pointer]:
+          - /url: /cashier/orders
+        - link "Trả hàng/Hoàn tiền" [ref=f3e38] [cursor=pointer]:
+          - /url: /cashier/returns
+        - link "Khách hàng" [ref=f3e44] [cursor=pointer]:
+          - /url: /cashier/customers
+        - link "Tổng kết ca làm việc" [ref=f3e52] [cursor=pointer]:
+          - /url: /cashier/shift-summary
+      - generic [ref=f3e58]:
+        - generic [ref=f3e59]: Ngôn ngữ
+        - generic [ref=f3e65]:
+          - button "Tiếng Việt" [ref=f3e66]
+          - button "English" [ref=f3e67]
+        - button "Kết thúc ca & Đăng xuất" [ref=f3e68]
+    - main [ref=f3e69]:
+      - generic [ref=f3e70]:
+        - generic [ref=f3e72]:
+          - heading "Tổng kết ca làm việc" [level=1] [ref=f3e73]
+          - generic [ref=f3e74]:
+            - button "In hóa đơn" [ref=f3e75]
+            - button "Kết thúc ca & Đăng xuất" [ref=f3e76]
+        - generic [ref=f3e77]: Đang tải tổng kết ca...
+  - region "Notifications (F8)":
+    - list

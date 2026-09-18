@@ -32,7 +32,7 @@ export default function StoreListPage() {
 
   const filteredStores = useMemo(() => {
     return stores.filter(store =>
-      (store.name?.toLowerCase() || '').includes(searchTerm.toLowerCase()) ||
+      (store.brand?.toLowerCase() || store.name?.toLowerCase() || '').includes(searchTerm.toLowerCase()) ||
       (store.id?.toString() || '').includes(searchTerm)
     );
   }, [stores, searchTerm]);

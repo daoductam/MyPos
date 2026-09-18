@@ -1,0 +1,61 @@
+- generic [ref=f19e2]:
+  - generic [ref=f19e3]:
+    - complementary [ref=f19e15]:
+      - generic [ref=f19e16]:
+        - generic [ref=f19e17]: POS Pro
+        - navigation [ref=f19e24]:
+          - link "Bảng điều khiển" [ref=f19e25] [cursor=pointer]:
+            - /url: /store/dashboard
+          - link "Doanh số" [ref=f19e32] [cursor=pointer]:
+            - /url: /store/sales
+          - link "Sản phẩm" [ref=f19e37] [cursor=pointer]:
+            - /url: /store/products
+          - link "Kho hàng" [ref=f19e43] [cursor=pointer]:
+            - /url: /store/inventory
+          - link "Danh mục" [ref=f19e49] [cursor=pointer]:
+            - /url: /store/categories
+          - link "Chi nhánh" [ref=f19e54] [cursor=pointer]:
+            - /url: /store/branches
+          - link "Nhân viên" [ref=f19e60] [cursor=pointer]:
+            - /url: /store/employees
+          - link "Báo cáo" [ref=f19e67] [cursor=pointer]:
+            - /url: /store/reports
+          - link "Cảnh báo" [ref=f19e70] [cursor=pointer]:
+            - /url: /store/alerts
+        - generic [ref=f19e75]:
+          - link "Cài đặt" [ref=f19e76] [cursor=pointer]:
+            - /url: /store/settings
+          - button "Đăng xuất" [ref=f19e81]
+    - generic [ref=f19e86]:
+      - banner [ref=f19e87]:
+        - generic [ref=f19e88]:
+          - textbox "Tìm kiếm sản phẩm, đơn hàng, hoặc khách hàng..." [ref=f19e93]
+          - generic [ref=f19e94]:
+            - button [ref=f19e95]
+            - button "vi Ngôn ngữ" [ref=f19e97]:
+              - generic [ref=f19e98]: vi
+              - generic [ref=f19e100]: Ngôn ngữ
+            - button "E2E Store Manager STORE MANAGER" [ref=f19e101]:
+              - generic [ref=f19e106]:
+                - generic [ref=f19e107]: E2E Store Manager
+                - generic [ref=f19e108]: STORE MANAGER
+      - main [ref=f19e109]:
+        - generic [ref=f19e110]:
+          - generic [ref=f19e112]:
+            - heading "Quản lý chi nhánh" [level=1] [ref=f19e113]
+            - paragraph [ref=f19e114]: Giám sát tất cả các địa điểm cửa hàng của bạn.
+          - table [ref=f19e118]:
+            - rowgroup [ref=f19e119]:
+              - row [ref=f19e120]:
+                - columnheader "Tên chi nhánh" [ref=f19e121]
+                - columnheader "Địa chỉ" [ref=f19e122]
+                - columnheader "Quản lý" [ref=f19e123]
+                - columnheader "Điện thoại" [ref=f19e124]
+            - rowgroup [ref=f19e125]:
+              - row [ref=f19e126]:
+                - cell [ref=f19e127]:
+                  - generic [ref=f19e128]:
+                    - heading "Không tìm thấy chi nhánh" [level=3] [ref=f19e129]
+                    - paragraph [ref=f19e130]: Thêm chi nhánh đầu tiên để bắt đầu.
+  - region "Notifications (F8)":
+    - list

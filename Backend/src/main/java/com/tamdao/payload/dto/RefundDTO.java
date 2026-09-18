@@ -22,6 +22,7 @@ public class RefundDTO extends BaseDTO {
     private String cashierName;
     private Long shiftReportId;
     private Long branchId;
+    private String refundMethod;
 
     /**
      * JPQL constructor used by RefundRepository.findRefundSpikes()
