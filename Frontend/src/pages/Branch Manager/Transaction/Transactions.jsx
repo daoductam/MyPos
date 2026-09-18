@@ -18,12 +18,14 @@ import TransactionTable from "./TransactionTable";
 import { useSelector, useDispatch } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { getOrdersByBranch } from "../../../Redux Toolkit/features/order/orderThunks";
+import { getRefundsByBranch } from "../../../Redux Toolkit/features/refund/refundThunks";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 
 export default function Transactions() {
   const { t } = useTranslation();
   const { orders } = useSelector((state) => state.order);
+  const refunds = useSelector((state) => state.refund.refundsByBranch || []);
   const { branch } = useSelector((state) => state.branch);
   const dispatch = useDispatch();
   const [selectedTransaction, setSelectedTransaction] = useState(null);
@@ -33,19 +35,48 @@ export default function Transactions() {
   useEffect(() => {
     if (branch) {
       dispatch(getOrdersByBranch({ branchId: branch?.id }));
+      dispatch(getRefundsByBranch({ branchId: branch?.id }));
     }
   }, [branch, dispatch]);
 
   // Calculate totals
-  const totalIncome = orders
-    .filter((t) => t.totalAmount > 0)
+  const activeOrders = orders.filter((order) => order.status !== "REFUNDED" && order.status !== "CANCELLED");
+  const totalIncome = activeOrders
     .reduce((sum, t) => sum + t.totalAmount, 0);
 
-  const totalExpenses = orders
-    .filter((t) => t.totalAmount < 0)
-    .reduce((sum, t) => sum + Math.abs(t.totalAmount), 0);
+  const totalExpenses = refunds.reduce((sum, refund) => sum + Number(refund.amount || 0), 0);
 
   const netAmount = totalIncome - totalExpenses || 0;
+
+  // Render a single ledger: completed sales are income, refunds are expenses.
+  // Refunded orders are intentionally omitted as income to avoid double counting.
+  const orderById = new Map(orders.map((order) => [Number(order.id), order]));
+  const saleTransactions = activeOrders.map((order) => ({
+    ...order,
+    type: "Sale",
+    cashierName: order.cashier?.fullName || order.cashierName || (order.cashierId ? `#${order.cashierId}` : "—"),
+    totalAmount: Number(order.totalAmount || 0),
+    status: order.status || "COMPLETED",
+  }));
+  const refundTransactions = refunds.map((refund) => {
+    const originalOrder = orderById.get(Number(refund.orderId));
+    return {
+      ...(originalOrder || {}),
+      id: `refund-${refund.id}`,
+      originalOrderId: refund.orderId,
+      createdAt: refund.createdAt || originalOrder?.createdAt,
+      type: "Refund",
+      cashierName: refund.cashierName || originalOrder?.cashier?.fullName || originalOrder?.cashierName || "—",
+      customer: originalOrder?.customer,
+      paymentType: refund.refundMethod || originalOrder?.paymentType || "CASH",
+      totalAmount: -Math.abs(Number(refund.amount || 0)),
+      status: "REFUNDED",
+      refundReason: refund.reason,
+    };
+  });
+  const transactionRows = [...saleTransactions, ...refundTransactions]
+    .filter((transaction) => transaction.createdAt)
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
   const handleViewTransaction = (transaction) => {
     setSelectedTransaction(transaction);
@@ -144,7 +175,7 @@ export default function Transactions() {
       <Card className="bg-black/20 backdrop-blur-lg border border-white/10 rounded-2xl">
         <CardContent className="p-6">
           <TransactionTable
-            filteredTransactions={orders}
+            filteredTransactions={transactionRows}
             handleViewTransaction={handleViewTransaction}
           />
         </CardContent>
@@ -155,7 +186,7 @@ export default function Transactions() {
         <DialogContent className="sm:max-w-2xl bg-gray-900/80 border-white/20 text-white backdrop-blur-lg p-10">
           <DialogHeader className="text-center">
             <DialogTitle className="text-2xl font-bold">
-              {t('dashboard.branchManager.transactions.dialog.title')} - #ORD-{selectedTransaction?.id}
+              {t('dashboard.branchManager.transactions.dialog.title')} - #ORD-{selectedTransaction?.originalOrderId || selectedTransaction?.id}
             </DialogTitle>
           </DialogHeader>
           {selectedTransaction && (
@@ -164,7 +195,7 @@ export default function Transactions() {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <p className="text-sm font-medium text-gray-400">{t('dashboard.branchManager.transactions.dialog.cashier')}</p>
-                    <p className="text-gray-200">{selectedTransaction.cashierId}</p>
+                    <p className="text-gray-200">{selectedTransaction.cashierName || selectedTransaction.cashier?.fullName || "—"}</p>
                   </div>
                   <div>
                     <p className="text-sm font-medium text-gray-400">
@@ -223,7 +254,7 @@ export default function Transactions() {
 
                 <div>
                   <p className="text-sm font-medium text-gray-400">{t('dashboard.branchManager.transactions.dialog.customerName')}</p>
-                  <p className="text-gray-200">{selectedTransaction.customer?.fullName}</p>
+                    <p className="text-gray-200">{selectedTransaction.customer?.fullName || t('dashboard.cashier.paymentDialog.walkInCustomer')}</p>
                 </div>
 
                 {/* Additional details based on transaction type */}
@@ -243,10 +274,10 @@ export default function Transactions() {
                   <div className="pt-4 border-t border-white/10">
                     <h4 className="font-medium mb-2 text-gray-200">{t('dashboard.branchManager.transactions.dialog.refundDetails')}</h4>
                     <p className="text-sm text-gray-400">
-                      {t('dashboard.branchManager.transactions.dialog.originalInvoice')}: INV-001
+                      {t('dashboard.branchManager.transactions.dialog.originalInvoice')}: INV-{selectedTransaction.originalOrderId || selectedTransaction.id}
                     </p>
                     <p className="text-sm text-gray-400">
-                      {t('dashboard.branchManager.transactions.dialog.reason')}: Customer request
+                      {t('dashboard.branchManager.transactions.dialog.reason')}: {selectedTransaction.refundReason || "Customer request"}
                     </p>
                     <p className="text-sm text-gray-400">
                       {t('dashboard.branchManager.transactions.dialog.approvedBy')}: Jane Smith

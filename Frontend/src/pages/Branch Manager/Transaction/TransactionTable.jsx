@@ -21,22 +21,22 @@ const TransactionTable = ({ filteredTransactions, handleViewTransaction }) => {
       </TableHeader>
       <TableBody>
         {filteredTransactions.map((transaction) => (
-          <TableRow key={transaction.id} className="border-white/10">
+          <TableRow key={`${transaction.type || 'sale'}-${transaction.id}`} className="border-white/10">
             <TableCell className="text-gray-300">{new Date(transaction.createdAt).toLocaleString()}</TableCell>
             <TableCell>
-              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${transaction.type === 'Sale' ? 'bg-green-500/20 text-green-300' : transaction.type === 'Refund' ? 'bg-amber-500/20 text-amber-300' : transaction.type === 'Purchase' || transaction.type === 'Expense' ? 'bg-red-500/20 text-red-300' : 'bg-blue-500/20 text-blue-300'}`}>
-                #{transaction.cashierId}
+              <span className="text-gray-300">
+                {transaction.cashierName || transaction.cashier?.fullName || (transaction.cashierId ? `#${transaction.cashierId}` : "—")}
               </span>
             </TableCell>
-            <TableCell className="text-gray-300">{transaction.customer?.fullName}</TableCell>
+            <TableCell className="text-gray-300">{transaction.customer?.fullName || t('dashboard.cashier.paymentDialog.walkInCustomer')}</TableCell>
             <TableCell className={transaction.totalAmount > 0 ? 'text-emerald-400 font-medium' : 'text-red-400 font-medium'}>
-              {transaction.totalAmount > 0 
-                ? `+${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(transaction.totalAmount)}` 
+              {transaction.totalAmount > 0
+                ? `+${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(transaction.totalAmount)}`
                 : `-${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Math.abs(transaction.totalAmount))}`}
             </TableCell>
             <TableCell className="text-gray-300">{transaction.paymentType}</TableCell>
             <TableCell>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/20 text-green-300">
+              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${transaction.type === 'Refund' ? 'bg-amber-500/20 text-amber-300' : 'bg-green-500/20 text-green-300'}`}>
                 {transaction.status}
               </span>
             </TableCell>
@@ -58,4 +58,4 @@ const TransactionTable = ({ filteredTransactions, handleViewTransaction }) => {
   )
 }
 
-export default TransactionTable;
+export default TransactionTable;

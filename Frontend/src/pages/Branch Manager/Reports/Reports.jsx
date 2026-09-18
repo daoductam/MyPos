@@ -4,9 +4,32 @@ import { Button } from "@/components/ui/button";
 import { FileText, BarChart2, Users, Package, Download } from "lucide-react";
 import jsPDF from "jspdf";
 import { useTranslation } from "react-i18next";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+import { getDailySalesChart, getPaymentBreakdown, getTodayOverview } from "@/Redux Toolkit/features/branchAnalytics/branchAnalyticsThunks";
+import { getInventoryByBranch } from "@/Redux Toolkit/features/inventory/inventoryThunks";
+import { getOrdersByBranch } from "@/Redux Toolkit/features/order/orderThunks";
+import { findBranchEmployees } from "@/Redux Toolkit/features/employee/employeeThunks";
 
 export default function Reports() {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const branch = useSelector((state) => state.branch.branch);
+  const { dailySales, paymentBreakdown, todayOverview } = useSelector((state) => state.branchAnalytics);
+  const inventories = useSelector((state) => state.inventory.inventories || []);
+  const orders = useSelector((state) => state.order.orders || []);
+  const employees = useSelector((state) => state.employee.employees || []);
+
+  useEffect(() => {
+    if (!branch?.id) return;
+    const today = new Date().toISOString().slice(0, 10);
+    dispatch(getDailySalesChart({ branchId: branch.id, days: 7 }));
+    dispatch(getPaymentBreakdown({ branchId: branch.id, date: today }));
+    dispatch(getTodayOverview(branch.id));
+    dispatch(getInventoryByBranch(branch.id));
+    dispatch(getOrdersByBranch({ branchId: branch.id }));
+    dispatch(findBranchEmployees({ branchId: branch.id }));
+  }, [branch?.id, dispatch]);
 
   const reportTypes = [
     {
@@ -47,16 +70,59 @@ export default function Reports() {
     },
   ];
 
-  const handleGenerateReport = (reportTitle) => {
+  const handleGenerateReport = (report) => {
     const doc = new jsPDF();
     doc.setFontSize(22);
-    doc.text(`${reportTitle}`, 105, 20, null, null, "center");
+    doc.text(`${report.title}`, 105, 20, null, null, "center");
 
     doc.setFontSize(12);
-    doc.text(t('dashboard.branchManager.reports.placeholderText1'), 105, 30, null, null, "center");
-    doc.text(t('dashboard.branchManager.reports.placeholderText2'), 105, 35, null, null, "center");
+    doc.text(`Branch: ${branch?.name || "-"}`, 15, 32);
+    doc.text(`Generated: ${new Date().toLocaleString()}`, 15, 39);
 
-    doc.save(`${reportTitle.replace(/ /g, "_")}.pdf`);
+    const lines = [];
+    const money = (value) => new Intl.NumberFormat("vi-VN", {
+      style: "currency",
+      currency: "VND",
+    }).format(Number(value || 0));
+
+    if (report.id === "sales") {
+      lines.push(`Today sales: ${money(todayOverview?.totalSales)}`);
+      lines.push(`Orders today: ${todayOverview?.ordersToday ?? 0}`);
+      lines.push("Last 7 days:");
+      dailySales.forEach((item) => lines.push(`${item.date}: ${money(item.totalSales)}`));
+      lines.push("Payment breakdown:");
+      paymentBreakdown.forEach((item) => lines.push(`${item.type}: ${money(item.totalAmount)} (${item.transactionCount})`));
+    } else if (report.id === "inventory") {
+      lines.push(`Inventory items: ${inventories.length}`);
+      lines.push(`Total units: ${inventories.reduce((sum, item) => sum + Number(item.quantity || 0), 0)}`);
+      inventories.forEach((item) => lines.push(`Product ${item.productId}: ${item.quantity} units`));
+    } else if (report.id === "employee") {
+      lines.push(`Employees: ${employees.length}`);
+      employees.forEach((employee) => lines.push(`${employee.fullName} - ${employee.role}`));
+    } else if (report.id === "customer") {
+      const customers = new Map();
+      orders.forEach((order) => {
+        if (order.customer?.id) customers.set(order.customer.id, order.customer.fullName || order.customer.email || "Customer");
+      });
+      lines.push(`Customers in branch orders: ${customers.size}`);
+      [...customers.values()].forEach((name) => lines.push(name));
+    } else if (report.id === "transaction") {
+      lines.push(`Transactions: ${orders.length}`);
+      orders.forEach((order) => lines.push(`#ORD-${order.id}: ${money(order.totalAmount)} - ${order.status || "-"}`));
+    } else if (report.id === "tax") {
+      const gross = orders.reduce((sum, order) => sum + Number(order.totalAmount || 0), 0);
+      lines.push(`Gross sales (VAT included): ${money(gross)}`);
+      lines.push(`Estimated VAT 10%: ${money(gross * 10 / 110)}`);
+      lines.push("VAT is calculated from order totals using the configured 10% rate.");
+    }
+
+    let y = 50;
+    lines.slice(0, 45).forEach((line) => {
+      doc.text(String(line).slice(0, 110), 15, y);
+      y += 7;
+    });
+
+    doc.save(`${report.title.replace(/ /g, "_")}.pdf`);
   };
 
   return (
@@ -86,7 +152,7 @@ export default function Reports() {
               <Button
                 variant="outline"
                 className="w-full bg-transparent border-white/20 text-gray-300 hover:bg-white/10 hover:text-white"
-                onClick={() => handleGenerateReport(report.title)}
+                onClick={() => handleGenerateReport(report)}
               >
                 <Download className="w-4 h-4 mr-2" />
                 {t('dashboard.branchManager.reports.generate')}

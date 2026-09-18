@@ -22,6 +22,7 @@ const Reports = () => {
   const { toast } = useToast();
   
   const { userProfile } = useSelector((state) => state.user);
+  const { store } = useSelector((state) => state.store);
   const { 
     dailySales, 
     salesByBranch, 
@@ -76,8 +77,8 @@ const Reports = () => {
   const handleOpenReport = (report) => {
     setActiveReport(report);
     setIsModalOpen(true);
-    if (userProfile?.id) {
-      dispatch(report.thunk(userProfile.id));
+    if (store?.id) {
+      dispatch(report.thunk(store.id));
     }
   };
 

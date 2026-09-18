@@ -25,7 +25,7 @@ public interface RefundRepository extends JpaRepository<Refund, Long> {
     List<Refund> findByBranchId(Long branchId);
 
 //    store analysis
-    @Query("SELECT COUNT(r) FROM Refund r WHERE r.order.branch.store.storeAdmin.id = :storeAdminId")
+    @Query("SELECT COUNT(r) FROM Refund r WHERE r.order.branch.store.id = :storeAdminId")
     int countByStoreAdminId(@Param("storeAdminId") Long storeAdminId);
 
     @Query("""
@@ -40,7 +40,7 @@ public interface RefundRepository extends JpaRepository<Refund, Long> {
                   r.createdAt
               )
             FROM Refund r
-            WHERE r.order.branch.store.storeAdmin.id = :storeAdminId
+            WHERE r.order.branch.store.id = :storeAdminId
             GROUP BY FUNCTION('DATE', r.createdAt),\s
                          r.id, r.order.id, r.reason, r.amount,\s
                          r.order.cashier.fullName, r.shiftReport.id,\s

@@ -16,7 +16,7 @@ import { Label } from "@/components/ui/label";
 import { useTranslation } from "react-i18next";
 import { getAccessToken } from "@/utils/api";
 
-const EmployeeForm = ({ initialData, onSubmit, roles }) => {
+const EmployeeForm = ({ initialData, onSubmit, roles, branchScoped = false }) => {
   const { t } = useTranslation();
 
   const validationSchema = Yup.object({
@@ -28,7 +28,7 @@ const EmployeeForm = ({ initialData, onSubmit, roles }) => {
     role: Yup.string().required(t('storeModule.employees.validation.roleRequired')),
     branchId: Yup.string().when("role", {
       is: (role) => role === "ROLE_BRANCH_MANAGER" || role === "ROLE_BRANCH_CASHIER" || role === "ROLE_BRANCH_ADMIN",
-      then: (schema) => schema.required(t('storeModule.employees.validation.branchRequired')),
+      then: (schema) => branchScoped ? schema.notRequired() : schema.required(t('storeModule.employees.validation.branchRequired')),
       otherwise: (schema) => schema.notRequired(),
     }),
     password: Yup.string()
@@ -41,13 +41,15 @@ const EmployeeForm = ({ initialData, onSubmit, roles }) => {
   const { store } = useSelector((state) => state.store);
 
   useEffect(() => {
-    dispatch(
-      getAllBranchesByStore({
-        storeId: store?.id,
-        jwt: getAccessToken(),
-      })
-    );
-  }, [dispatch, store?.id]);
+    if (!branchScoped) {
+      dispatch(
+        getAllBranchesByStore({
+          storeId: store?.id,
+          jwt: getAccessToken(),
+        })
+      );
+    }
+  }, [branchScoped, dispatch, store?.id]);
 
 
 
@@ -168,7 +170,7 @@ const EmployeeForm = ({ initialData, onSubmit, roles }) => {
             <div className="text-red-400 text-sm">{formik.errors.role}</div>
           ) : null}
         </div>
-        {(formik.values.role === "ROLE_BRANCH_MANAGER" || formik.values.role === "ROLE_BRANCH_ADMIN" || formik.values.role === "ROLE_BRANCH_CASHIER") && (
+        {!branchScoped && (formik.values.role === "ROLE_BRANCH_MANAGER" || formik.values.role === "ROLE_BRANCH_ADMIN" || formik.values.role === "ROLE_BRANCH_CASHIER") && (
           <div className="space-y-2">
             <Label htmlFor="branchId" className="text-gray-300">{t('storeModule.employees.form.branch')}</Label>
             <Select

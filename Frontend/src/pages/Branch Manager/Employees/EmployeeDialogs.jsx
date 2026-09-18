@@ -19,6 +19,7 @@ export const AddEmployeeDialog = ({
   setIsAddDialogOpen,
   handleAddEmployee,
   roles,
+  branchScoped = false,
 }) => {
   const { t } = useTranslation();
   return (
@@ -37,6 +38,7 @@ export const AddEmployeeDialog = ({
           initialData={null}
           onSubmit={handleAddEmployee}
           roles={roles}
+          branchScoped={branchScoped}
         />
       </DialogContent>
     </Dialog>
@@ -49,6 +51,7 @@ export const EditEmployeeDialog = ({
   selectedEmployee,
   handleEditEmployee,
   roles,
+  branchScoped = false,
 }) => {
   const { t } = useTranslation();
   return (
@@ -70,6 +73,7 @@ export const EditEmployeeDialog = ({
             }
             onSubmit={handleEditEmployee}
             roles={roles}
+            branchScoped={branchScoped}
           />
         </DialogContent>
       </Dialog>

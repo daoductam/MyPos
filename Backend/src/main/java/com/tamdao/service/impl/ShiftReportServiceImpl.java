@@ -1,5 +1,6 @@
 package com.tamdao.service.impl;
 
+import com.tamdao.domain.OrderStatus;
 import com.tamdao.domain.PaymentType;
 import com.tamdao.exception.BusinessException;
 import com.tamdao.exception.ErrorCode;
@@ -7,6 +8,7 @@ import com.tamdao.modal.*;
 import com.tamdao.repository.*;
 import com.tamdao.service.ShiftReportService;
 import com.tamdao.service.UserService;
+import com.tamdao.util.SecurityUtil;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -25,6 +27,7 @@ public class ShiftReportServiceImpl implements ShiftReportService {
     private final OrderRepository orderRepository;
     private final RefundRepository refundRepository;
     private final UserService userService;
+    private final SecurityUtil securityUtil;
 
     @Override
     public ShiftReport startShift(Long cashierId,
@@ -73,6 +76,7 @@ public class ShiftReportServiceImpl implements ShiftReportService {
         List<Order> orders = orderRepository.findByCashierAndCreatedAtBetween(
                 shift.getCashier(), shift.getShiftStart(), shiftEnd
         );
+        List<Order> completedOrders = getCompletedOrders(orders);
 
         List<Refund> refunds = refundRepository.findByCashierAndCreatedAtBetween(
                 shift.getCashier(), shift.getShiftStart(), shiftEnd
@@ -82,17 +86,17 @@ public class ShiftReportServiceImpl implements ShiftReportService {
                 .mapToDouble(refund -> refund.getAmount() != null ? refund.getAmount() : 0.0)
                 .sum();
 
-        double totalSales = orders.stream().mapToDouble(Order::getTotalAmount).sum();
-        int totalOrders = orders.size();
+        double totalSales = completedOrders.stream().mapToDouble(Order::getTotalAmount).sum();
+        int totalOrders = completedOrders.size();
         double netSales = totalSales - totalRefunds;
 
         shift.setTotalSales(totalSales);
         shift.setTotalOrders(totalOrders);
         shift.setTotalRefunds(totalRefunds);
         shift.setNetSales(netSales);
-        shift.setRecentOrders(getRecentOrders(orders));
-        shift.setTopSellingProducts(getTopSellingProducts(orders));
-        shift.setPaymentSummaries(getPaymentSummaries(orders, totalSales));
+        shift.setRecentOrders(getRecentOrders(completedOrders));
+        shift.setTopSellingProducts(getTopSellingProducts(completedOrders));
+        shift.setPaymentSummaries(getPaymentSummaries(completedOrders, totalSales));
         shift.setRefunds(refunds);
 
         return shiftReportRepository.save(shift);
@@ -100,19 +104,24 @@ public class ShiftReportServiceImpl implements ShiftReportService {
 
     @Override
     public ShiftReport getShiftReportById(Long id) {
-        return shiftReportRepository.findById(id)
+        ShiftReport report = shiftReportRepository.findById(id)
                 .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Shift report not found"));
+        securityUtil.checkBranchAccess(report.getBranch());
+        return report;
     }
 
     @Override
     public List<ShiftReport> getAllShiftReports() {
-        return shiftReportRepository.findAll();
+        return shiftReportRepository.findAll().stream()
+                .filter(report -> isAccessible(report.getBranch()))
+                .collect(Collectors.toList());
     }
 
     @Override
     public List<ShiftReport> getShiftReportsByCashier(Long cashierId) {
         User cashier = userRepository.findById(cashierId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND, "Cashier not found"));
+        securityUtil.checkBranchAccess(cashier.getBranch());
         return shiftReportRepository.findByCashier(cashier);
     }
 
@@ -120,6 +129,7 @@ public class ShiftReportServiceImpl implements ShiftReportService {
     public List<ShiftReport> getShiftReportsByBranch(Long branchId) {
         Branch branch = branchRepository.findById(branchId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.BRANCH_NOT_FOUND, "Branch not found"));
+        securityUtil.checkBranchAccess(branch);
         return shiftReportRepository.findByBranch(branch);
     }
 
@@ -145,8 +155,9 @@ public class ShiftReportServiceImpl implements ShiftReportService {
                 cashier, shift.getShiftStart(), now
         );
 
-        double totalSales = orders.stream().mapToDouble(Order::getTotalAmount).sum();
-        int totalOrders = orders.size();
+        List<Order> completedOrders = getCompletedOrders(orders);
+        double totalSales = completedOrders.stream().mapToDouble(Order::getTotalAmount).sum();
+        int totalOrders = completedOrders.size();
         double totalRefunds = refunds.stream()
                 .mapToDouble(refund -> refund.getAmount() != null ? refund.getAmount() : 0.0)
                 .sum();
@@ -157,10 +168,10 @@ public class ShiftReportServiceImpl implements ShiftReportService {
         shift.setTotalOrders(totalOrders);
         shift.setTotalRefunds(totalRefunds);
         shift.setNetSales(netSales);
-        shift.setRecentOrders(getRecentOrders(orders));
-        shift.setTopSellingProducts(getTopSellingProducts(orders));
+        shift.setRecentOrders(getRecentOrders(completedOrders));
+        shift.setTopSellingProducts(getTopSellingProducts(completedOrders));
 
-        shift.setPaymentSummaries(getPaymentSummaries(orders, totalSales));
+        shift.setPaymentSummaries(getPaymentSummaries(completedOrders, totalSales));
         shift.setRefunds(refunds);
 
         return shift;
@@ -170,6 +181,7 @@ public class ShiftReportServiceImpl implements ShiftReportService {
     public ShiftReport getShiftReportByCashierAndDate(Long cashierId, LocalDateTime date) {
         User cashier = userRepository.findById(cashierId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND, "Cashier not found"));
+        securityUtil.checkBranchAccess(cashier.getBranch());
 
         LocalDateTime start = date.withHour(0).withMinute(0).withSecond(0);
         LocalDateTime end = date.withHour(23).withMinute(59).withSecond(59);
@@ -182,12 +194,28 @@ public class ShiftReportServiceImpl implements ShiftReportService {
     public void deleteShiftReport(Long id) {
         ShiftReport shiftReport = shiftReportRepository.findById(id)
                 .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Shift report not found"));
+        securityUtil.checkBranchAccess(shiftReport.getBranch());
         User currentUser = userService.getCurrentUser();
         shiftReport.setDeletedBy(currentUser.getId());
         shiftReportRepository.delete(shiftReport);
     }
 
     // ----------------- HELPER METHODS -----------------
+
+    private List<Order> getCompletedOrders(List<Order> orders) {
+        return orders.stream()
+                .filter(order -> order.getStatus() == null || order.getStatus() == OrderStatus.COMPLETED)
+                .collect(Collectors.toList());
+    }
+
+    private boolean isAccessible(Branch branch) {
+        try {
+            securityUtil.checkBranchAccess(branch);
+            return true;
+        } catch (BusinessException ex) {
+            return false;
+        }
+    }
 
     private List<Order> getRecentOrders(List<Order> orders) {
         return orders.stream()

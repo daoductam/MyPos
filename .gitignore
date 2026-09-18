@@ -36,6 +36,9 @@ bin/
 *.log
 logs/
 
+# Playwright MCP test artifacts
+.playwright-mcp/
+
 # Optional: System files
 .DS_Store
 Thumbs.db

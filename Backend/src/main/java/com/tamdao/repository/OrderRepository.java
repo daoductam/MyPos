@@ -24,11 +24,13 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
            "AND (:customerId IS NULL OR o.customer.id = :customerId) " +
            "AND (:cashierId IS NULL OR o.cashier.id = :cashierId) " +
            "AND (:paymentType IS NULL OR o.paymentType = :paymentType) " +
+           "AND (:status IS NULL OR o.status = :status) " +
            "ORDER BY o.createdAt DESC")
     List<Order> findOrdersFiltered(@Param("branchId") Long branchId,
                                    @Param("customerId") Long customerId,
                                    @Param("cashierId") Long cashierId,
-                                   @Param("paymentType") com.tamdao.domain.PaymentType paymentType);
+                                   @Param("paymentType") com.tamdao.domain.PaymentType paymentType,
+                                   @Param("status") com.tamdao.domain.OrderStatus status);
 
     List<Order> findByBranchIdAndCreatedAtBetween(Long branchId,
                                                   LocalDateTime start,
@@ -36,12 +38,20 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     List<Order> findByCashierAndCreatedAtBetween(User cashier,
                                                  LocalDateTime start,
                                                  LocalDateTime end);
-    List<Order> findTop5ByBranchIdOrderByCreatedAtDesc(Long branchId);
+    @Query("""
+        SELECT o
+        FROM Order o
+        WHERE o.branch.id = :branchId
+        AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
+        ORDER BY o.createdAt DESC
+    """)
+    List<Order> findTop5ByBranchIdOrderByCreatedAtDesc(@Param("branchId") Long branchId);
 
     @Query(""" 
             SELECT SUM(o.totalAmount) 
             FROM Order o 
             WHERE o.branch.id = :branchId  
+            AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
             AND o.createdAt BETWEEN :start AND :end
            """)
     Optional<BigDecimal> getTotalSalesBetween(@Param("branchId") Long branchId,
@@ -53,6 +63,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
         FROM Order o
         JOIN o.cashier u
         WHERE o.branch.id = :branchId
+        AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
         GROUP BY u.id, u.fullName
         ORDER BY totalRevenue DESC
     """)
@@ -62,6 +73,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
         SELECT COUNT(o)
         FROM Order o
         WHERE o.branch.id = :branchId
+        AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
         AND DATE(o.createdAt) = :date
     """)
     int countOrdersByBranchAndDate(@Param("branchId") Long branchId,
@@ -71,6 +83,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
         SELECT COUNT(DISTINCT o.cashier.id)
         FROM Order o
         WHERE o.branch.id = :branchId
+        AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
         AND DATE(o.createdAt) = :date
     """)
     int countDistinctCashiersByBranchAndDate(@Param("branchId") Long branchId,
@@ -80,6 +93,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     SELECT o.paymentType, SUM(o.totalAmount), COUNT(o)
     FROM Order o
     WHERE o.branch.id = :branchId
+    AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
     AND DATE(o.createdAt) = :date
     GROUP BY o.paymentType
 """)
@@ -91,16 +105,19 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     ////////////////////
 
 
-        @Query("SELECT SUM(o.totalAmount) FROM Order o WHERE o.branch.store.storeAdmin.id = :storeAdminId")
+        @Query("SELECT SUM(o.totalAmount) FROM Order o WHERE o.branch.store.id = :storeAdminId " +
+                "AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)")
         Optional<Double> sumTotalSalesByStoreAdmin(@Param("storeAdminId") Long storeAdminId);
 
-        @Query("SELECT COUNT(o) FROM Order o WHERE o.branch.store.storeAdmin.id = :storeAdminId")
+        @Query("SELECT COUNT(o) FROM Order o WHERE o.branch.store.id = :storeAdminId " +
+                "AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)")
         int countByStoreAdminId(@Param("storeAdminId") Long storeAdminId);
 //
 
     @Query("""
     SELECT o FROM Order o 
-    WHERE o.branch.store.storeAdmin.id = :storeAdminId 
+    WHERE o.branch.store.id = :storeAdminId
+    AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
     AND o.createdAt BETWEEN :start AND :end
 """)
     List<Order> findAllByStoreAdminAndCreatedAtBetween(@Param("storeAdminId") Long storeAdminId,
@@ -115,7 +132,8 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
         SUM(o.totalAmount)
     )
     FROM Order o
-    WHERE o.branch.store.storeAdmin.id = :storeAdminId
+     WHERE o.branch.store.id = :storeAdminId
+     AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
      AND o.createdAt BETWEEN :start AND :end
     GROUP BY o.createdAt
     ORDER BY o.createdAt
@@ -131,7 +149,8 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             SUM(o.totalAmount)
         )
         FROM Order o
-        WHERE o.branch.store.storeAdmin.id = :storeAdminId
+        WHERE o.branch.store.id = :storeAdminId
+        AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
         GROUP BY o.paymentType
     """)
         List<PaymentInsightDTO> getSalesByPaymentMethod(@Param("storeAdminId") Long storeAdminId);
@@ -142,7 +161,8 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             SUM(o.totalAmount)
         )
         FROM Order o
-        WHERE o.branch.store.storeAdmin.id = :storeAdminId
+        WHERE o.branch.store.id = :storeAdminId
+        AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
         GROUP BY o.branch.id
     """)
         List<BranchSalesDTO> getSalesByBranch(@Param("storeAdminId") Long storeAdminId);

@@ -161,3 +161,15 @@ export const getAllCustomers = createAsyncThunk(
     }
   }
 );
+
+export const getCustomersByBranch = createAsyncThunk(
+  'customer/getByBranch',
+  async (branchId, { rejectWithValue }) => {
+    try {
+      const res = await api.get(`/api/v1/customers/branch/${branchId}`, { headers: getAuthHeaders() });
+      return res.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data?.message || 'Failed to fetch branch customers');
+    }
+  }
+);

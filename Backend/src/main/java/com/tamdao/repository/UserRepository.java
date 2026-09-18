@@ -26,9 +26,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 @Query("""
         SELECT COUNT(u)
         FROM User u
-        WHERE u.id IN (
-            SELECT s.storeAdmin.id FROM Store s WHERE s.storeAdmin.id = :storeAdminId
-        )
+        WHERE (u.store.id = :storeAdminId OR u.branch.store.id = :storeAdminId)
         AND u.role IN (:roles)
     """)
 int countByStoreAdminIdAndRoles(@Param("storeAdminId") Long storeAdminId,
@@ -42,7 +40,7 @@ int countByStoreAdminIdAndRoles(@Param("storeAdminId") Long storeAdminId,
     )
     FROM User u
     WHERE u.lastLogin < :cutoffDate
-    AND u.branch.store.storeAdmin.id = :storeAdminId
+    AND u.branch.store.id = :storeAdminId
     AND u.role = com.tamdao.domain.UserRole.ROLE_BRANCH_CASHIER
 """)
 	List<UserDTO> findInactiveCashiers(@Param("storeAdminId") Long storeAdminId,

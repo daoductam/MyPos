@@ -3,6 +3,7 @@ package com.tamdao.controller;
 import com.tamdao.payload.StoreAnalysis.*;
 import com.tamdao.service.StoreAnalyticsService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/store/analytics")
 @RequiredArgsConstructor
+@PreAuthorize("hasAnyAuthority('ROLE_STORE_ADMIN', 'ROLE_STORE_MANAGER')")
 public class StoreAnalyticsController {
 
     private final StoreAnalyticsService storeAnalyticsService;

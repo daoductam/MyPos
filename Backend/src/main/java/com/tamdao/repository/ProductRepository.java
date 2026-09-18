@@ -27,7 +27,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
 // store analysis
 
-    @Query("SELECT COUNT(p) FROM Product p WHERE p.store.storeAdmin.id = :storeAdminId")
+    @Query("SELECT COUNT(p) FROM Product p WHERE p.store.id = :storeAdminId")
     int countByStoreAdminId(@Param("storeAdminId") Long storeAdminId);
 
     @Query("""
@@ -37,7 +37,9 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
         )
         FROM OrderItem oi
         JOIN oi.product p
-        WHERE p.store.storeAdmin.id = :storeAdminId
+        JOIN oi.order o
+        WHERE p.store.id = :storeAdminId
+        AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
         GROUP BY p.category.name
     """)
     List<CategorySalesDTO> getSalesGroupedByCategory(@Param("storeAdminId") Long storeAdminId);
@@ -59,7 +61,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
                 p.updatedAt
             )
         FROM Product p 
-        WHERE p.store.storeAdmin.id = :storeAdminId 
+        WHERE p.store.id = :storeAdminId
         AND p.id NOT IN (
             SELECT i.product.id 
             FROM Inventory i 

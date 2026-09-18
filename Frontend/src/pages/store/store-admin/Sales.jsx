@@ -22,6 +22,7 @@ export default function Sales() {
   const dispatch = useDispatch();
   const { toast } = useToast();
   const { userProfile } = useSelector((state) => state.user);
+  const { store } = useSelector((state) => state.store);
   const { 
     storeOverview, 
     dailySales, 
@@ -31,17 +32,17 @@ export default function Sales() {
 
 
   useEffect(() => {
-    if (userProfile?.id) {
+    if (store?.id) {
       fetchSalesData();
     }
-  }, [userProfile]);
+  }, [store?.id]);
 
   const fetchSalesData = async () => {
     try {
       await Promise.all([
-        dispatch(getStoreOverview(userProfile.id)).unwrap(),
-        dispatch(getDailySales(userProfile.id)).unwrap(),
-        dispatch(getSalesByPaymentMethod(userProfile.id)).unwrap(),
+        dispatch(getStoreOverview(store.id)).unwrap(),
+        dispatch(getDailySales(store.id)).unwrap(),
+        dispatch(getSalesByPaymentMethod(store.id)).unwrap(),
       ]);
     } catch (err) {
       toast({
@@ -117,7 +118,7 @@ export default function Sales() {
                 </h3>
                 <p className="text-xs text-emerald-500 mt-1">
                   {loading ? (
-                    <div className="h-4 w-16 bg-gray-200 rounded animate-pulse"></div>
+                    <span className="inline-block h-4 w-16 bg-gray-200 rounded animate-pulse"></span>
                   ) : (
                     formatChange(storeOverview?.totalSales, storeOverview?.previousPeriodSales)
                   )} {t('storeModule.sales.fromLastWeek')}
@@ -144,7 +145,7 @@ export default function Sales() {
                 </h3>
                 <p className="text-xs text-emerald-500 mt-1">
                   {loading ? (
-                    <div className="h-4 w-16 bg-gray-200 rounded animate-pulse"></div>
+                    <span className="inline-block h-4 w-16 bg-gray-200 rounded animate-pulse"></span>
                   ) : (
                     formatChange(storeOverview?.todayOrders, storeOverview?.yesterdayOrders)
                   )} {t('storeModule.sales.fromYesterday')}
@@ -171,7 +172,7 @@ export default function Sales() {
                 </h3>
                 <p className="text-xs text-gray-500 mt-1">
                   {loading ? (
-                    <div className="h-4 w-16 bg-gray-200 rounded animate-pulse"></div>
+                    <span className="inline-block h-4 w-16 bg-gray-200 rounded animate-pulse"></span>
                   ) : (
                     t('storeModule.sales.sameAsYesterday')
                   )}
@@ -198,7 +199,7 @@ export default function Sales() {
                 </h3>
                 <p className="text-xs text-emerald-500 mt-1">
                   {loading ? (
-                    <div className="h-4 w-16 bg-gray-200 rounded animate-pulse"></div>
+                    <span className="inline-block h-4 w-16 bg-gray-200 rounded animate-pulse"></span>
                   ) : (
                     formatChange(storeOverview?.averageOrderValue, storeOverview?.previousPeriodAverageOrderValue)
                   )} {t('storeModule.sales.fromLastWeek')}

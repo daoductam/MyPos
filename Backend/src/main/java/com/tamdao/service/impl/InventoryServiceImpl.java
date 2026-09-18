@@ -32,10 +32,13 @@ public class InventoryServiceImpl implements InventoryService {
     @Override
     @Transactional
     public InventoryDTO createInventory(InventoryDTO dto) {
+        validateInventoryRequest(dto);
         Branch branch = branchRepository.findById(dto.getBranchId())
                 .orElseThrow(() -> new BusinessException(ErrorCode.BRANCH_NOT_FOUND, "Branch not found"));
+        securityUtil.checkBranchAccess(branch);
         Product product = productRepository.findById(dto.getProductId())
                 .orElseThrow(() -> new BusinessException(ErrorCode.PRODUCT_NOT_FOUND, "Product not found"));
+        validateProductBelongsToBranch(product, branch);
 
         List<Inventory> existingInventories = inventoryRepository
                 .findAllByBranchIdAndProductId(dto.getBranchId(), dto.getProductId());
@@ -59,9 +62,19 @@ public class InventoryServiceImpl implements InventoryService {
     }
 
     @Override
+    @Transactional
     public InventoryDTO updateInventory(Long id, InventoryDTO dto) {
+        validateInventoryRequest(dto);
         Inventory inventory = inventoryRepository.findById(id)
                 .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Inventory not found"));
+        securityUtil.checkBranchAccess(inventory.getBranch());
+
+        if (dto.getBranchId() != null && !dto.getBranchId().equals(inventory.getBranch().getId())) {
+            throw new BusinessException(ErrorCode.INVALID_REQUEST, "Inventory cannot be moved to another branch");
+        }
+        if (dto.getProductId() != null && !dto.getProductId().equals(inventory.getProduct().getId())) {
+            throw new BusinessException(ErrorCode.INVALID_REQUEST, "Inventory product cannot be changed");
+        }
 
         inventory.setQuantity(dto.getQuantity());
         return InventoryMapper.toDto(inventoryRepository.save(inventory));
@@ -72,7 +85,7 @@ public class InventoryServiceImpl implements InventoryService {
         Inventory inventory = inventoryRepository.findById(id)
                 .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Inventory not found"));
 
-        securityUtil.checkAuthority(inventory);
+        securityUtil.checkBranchAccess(inventory.getBranch());
 
         inventory.setDeletedBy(userService.getCurrentUser().getId());
         inventoryRepository.delete(inventory);
@@ -82,12 +95,16 @@ public class InventoryServiceImpl implements InventoryService {
     public InventoryDTO getInventoryById(Long id) {
         Inventory inventory = inventoryRepository.findById(id)
                 .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Inventory not found"));
+        securityUtil.checkBranchAccess(inventory.getBranch());
 
         return InventoryMapper.toDto(inventory);
     }
 
     @Override
     public List<InventoryDTO> getInventoryByBranch(Long branchId) {
+        Branch branch = branchRepository.findById(branchId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.BRANCH_NOT_FOUND, "Branch not found"));
+        securityUtil.checkBranchAccess(branch);
         return inventoryRepository.findByBranchId(branchId)
                 .stream()
                 .map(InventoryMapper::toDto)
@@ -100,6 +117,23 @@ public class InventoryServiceImpl implements InventoryService {
         if (inventory == null) {
             throw new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Inventory not found for product id " + productId);
         }
+        securityUtil.checkBranchAccess(inventory.getBranch());
         return InventoryMapper.toDto(inventory);
+    }
+
+    private void validateInventoryRequest(InventoryDTO dto) {
+        if (dto == null || dto.getBranchId() == null || dto.getProductId() == null
+                || dto.getQuantity() == null || dto.getQuantity() < 0) {
+            throw new BusinessException(ErrorCode.INVALID_REQUEST,
+                    "Branch, product and a non-negative quantity are required");
+        }
+    }
+
+    private void validateProductBelongsToBranch(Product product, Branch branch) {
+        if (product.getStore() == null || branch.getStore() == null
+                || !product.getStore().getId().equals(branch.getStore().getId())) {
+            throw new BusinessException(ErrorCode.UNAUTHORIZED,
+                    "Product does not belong to this branch's store");
+        }
     }
 }

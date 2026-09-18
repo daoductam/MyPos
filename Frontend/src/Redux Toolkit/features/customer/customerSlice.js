@@ -4,7 +4,8 @@ import {
   updateCustomer,
   deleteCustomer,
   getCustomerById,
-  getAllCustomers
+  getAllCustomers,
+  getCustomersByBranch
 } from './customerThunks';
 
 const initialState = {
@@ -103,6 +104,18 @@ const customerSlice = createSlice({
         state.error = action.payload;
       })
 
+      .addCase(getCustomersByBranch.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(getCustomersByBranch.fulfilled, (state, action) => {
+        state.loading = false;
+        state.customers = action.payload;
+      })
+      .addCase(getCustomersByBranch.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
       // Generic error handling for all customer actions
       .addMatcher(
         (action) => action.type.startsWith('customer/') && action.type.endsWith('/rejected'),
@@ -114,4 +127,4 @@ const customerSlice = createSlice({
 });
 
 export const { clearCustomerState, clearSelectedCustomer } = customerSlice.actions;
-export default customerSlice.reducer; 
+export default customerSlice.reducer;

@@ -34,6 +34,7 @@ public class OrderServiceImpl implements OrderService {
     private final ProductRepository productRepository;
     private final BranchRepository branchRepository;
     private final InventoryRepository inventoryRepository;
+    private final CustomerRepository customerRepository;
     private final UserService userService;
     private final SecurityUtil securityUtil;
 
@@ -63,10 +64,22 @@ public class OrderServiceImpl implements OrderService {
                 .findByBranchIdAndProductIdInWithLock(branch.getId(), productIds).stream()
                 .collect(Collectors.toMap(inv -> inv.getProduct().getId(), Function.identity()));
 
+        Customer customer = null;
+        if (dto.getCustomer() != null) {
+            if (dto.getCustomer().getId() == null) {
+                throw new BusinessException(ErrorCode.INVALID_REQUEST, "Customer must be selected from the branch customer list.");
+            }
+            customer = customerRepository.findById(dto.getCustomer().getId())
+                    .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Customer not found"));
+            if (customer.getBranch() == null || !branch.getId().equals(customer.getBranch().getId())) {
+                throw new BusinessException(ErrorCode.UNAUTHORIZED, "Customer does not belong to the cashier's branch.");
+            }
+        }
+
         Order order = Order.builder()
                 .branch(branch)
                 .cashier(cashier)
-                .customer(dto.getCustomer())
+                .customer(customer)
                 .paymentType(dto.getPaymentType())
                 .build();
 
@@ -125,7 +138,7 @@ public class OrderServiceImpl implements OrderService {
                 .orElseThrow(() -> new BusinessException(ErrorCode.BRANCH_NOT_FOUND, "Branch not found"));
         securityUtil.checkBranchAccess(branch);
 
-        return orderRepository.findOrdersFiltered(branchId, customerId, cashierId, paymentType).stream()
+        return orderRepository.findOrdersFiltered(branchId, customerId, cashierId, paymentType, status).stream()
                 .map(OrderMapper::toDto)
                 .collect(Collectors.toList());
     }

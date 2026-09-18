@@ -23,7 +23,7 @@ import { getStatusColor } from "../../../utils/getStatusColor";
 import { calculateCustomerStats } from "../../cashier/customer/utils/customerUtils";
 import { useSelector, useDispatch } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { getAllCustomers } from "../../../Redux Toolkit/features/customer/customerThunks";
+import { getCustomersByBranch } from "../../../Redux Toolkit/features/customer/customerThunks";
 import { clearCustomerOrders } from "../../../Redux Toolkit/features/order/orderSlice";
 import { getOrdersByCustomer } from "../../../Redux Toolkit/features/order/orderThunks";
 
@@ -34,6 +34,7 @@ const Customers = () => {
   const dispatch = useDispatch();
   const { customers: reduxCustomers } = useSelector((state) => state.customer);
   const { customerOrders: reduxOrders } = useSelector((state) => state.order);
+  const branch = useSelector((state) => state.branch.branch);
   
   // Use Redux data
   const customers = reduxCustomers || [];
@@ -57,8 +58,8 @@ const Customers = () => {
   };
 
   useEffect(() => {
-    dispatch(getAllCustomers());
-  }, [dispatch]);
+    if (branch?.id) dispatch(getCustomersByBranch(branch.id));
+  }, [branch?.id, dispatch]);
 
   // Filter customers based on search term
   const filteredCustomers = customers.filter((customer) => {

@@ -16,13 +16,13 @@ public interface BranchRepository extends JpaRepository<Branch, Long> {
 
 
 
-    @Query("SELECT COUNT(b) FROM Branch b WHERE b.store.storeAdmin.id = :storeAdminId")
+    @Query("SELECT COUNT(b) FROM Branch b WHERE b.store.id = :storeAdminId")
     int countByStoreAdminId(@Param("storeAdminId") Long storeAdminId);
 
     @Query("""
         SELECT COUNT(b)
         FROM Branch b
-        WHERE b.store.storeAdmin.id = :storeAdminId
+        WHERE b.store.id = :storeAdminId
         AND MONTH(b.createdAt) = MONTH(CURRENT_DATE)
     """)
     int countNewBranchesThisMonth(@Param("storeAdminId") Long storeAdminId);
@@ -31,7 +31,13 @@ public interface BranchRepository extends JpaRepository<Branch, Long> {
         SELECT b.name
         FROM Branch b
         JOIN Order o ON o.branch.id = b.id
-        WHERE b.store.storeAdmin.id = :storeAdminId
+        WHERE b.store.id = :storeAdminId
+        AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
+        AND EXISTS (
+            SELECT 1 FROM Order completedOrder
+            WHERE completedOrder.branch.id = b.id
+            AND (completedOrder.status IS NULL OR completedOrder.status = com.tamdao.domain.OrderStatus.COMPLETED)
+        )
         GROUP BY b.id
         ORDER BY SUM(o.totalAmount) DESC
     """)
@@ -42,11 +48,12 @@ public interface BranchRepository extends JpaRepository<Branch, Long> {
         b.id, b.name, b.address
         )
         FROM Branch b
-        WHERE b.store.storeAdmin.id = :storeAdminId
+        WHERE b.store.id = :storeAdminId
         AND b.id NOT IN (
             SELECT DISTINCT o.branch.id
             FROM Order o
             WHERE DATE(o.createdAt) = CURRENT_DATE
+            AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
         )
     """)
     List<BranchDTO> findBranchesWithNoSalesToday(@Param("storeAdminId") Long storeAdminId);

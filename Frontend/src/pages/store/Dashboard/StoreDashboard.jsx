@@ -9,6 +9,7 @@ import { getStoreOverview, getMonthlySales } from "../../../Redux Toolkit/featur
 const StoreDashboard = () => {
   const dispatch = useDispatch();
   const { userProfile } = useSelector((state) => state.user);
+  const { store } = useSelector((state) => state.store);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -18,10 +19,16 @@ const StoreDashboard = () => {
       } else {
         dispatch(getStoreByEmployee());
       }
-      dispatch(getStoreOverview(userProfile.id));
-      dispatch(getMonthlySales(userProfile.id));
     }
   }, [dispatch, userProfile]);
+
+  useEffect(() => {
+    const storeId = store?.id || userProfile?.storeId;
+    if (storeId) {
+      dispatch(getStoreOverview(storeId));
+      dispatch(getMonthlySales(storeId));
+    }
+  }, [dispatch, store?.id, userProfile?.storeId]);
 
   useEffect(() => {
     const handleMouseMove = (event) => {

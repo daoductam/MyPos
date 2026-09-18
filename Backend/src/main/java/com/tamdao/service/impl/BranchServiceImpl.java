@@ -13,6 +13,7 @@ import com.tamdao.repository.StoreRepository;
 import com.tamdao.repository.UserRepository;
 import com.tamdao.service.BranchService;
 import com.tamdao.service.UserService;
+import com.tamdao.util.SecurityUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -29,6 +30,7 @@ public class BranchServiceImpl implements BranchService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final UserService userService;
+    private final SecurityUtil securityUtil;
 
     @Override
     public BranchDTO createBranch(BranchDTO branchDto, User user) {
@@ -45,6 +47,7 @@ public class BranchServiceImpl implements BranchService {
     public BranchDTO getBranchById(Long id) {
         Branch branch = branchRepository.findById(id)
                 .orElseThrow(() -> new BusinessException(ErrorCode.BRANCH_NOT_FOUND, "Branch not found"));
+        securityUtil.checkBranchAccess(branch);
         return BranchMapper.toDto(branch);
     }
 
@@ -103,6 +106,7 @@ public class BranchServiceImpl implements BranchService {
         Branch branch = branchRepository.findById(id)
                 .orElseThrow(() -> new BusinessException(ErrorCode.BRANCH_NOT_FOUND, "Branch not found"));
         User currentUser = userService.getCurrentUser();
+        securityUtil.checkBranchAccess(branch);
         branch.setDeletedBy(currentUser.getId());
         branchRepository.delete(branch);
     }

@@ -46,6 +46,9 @@ const BranchEmployees = () => {
   const { branch } = useSelector((state) => state.branch);
   const { employees } = useSelector((state) => state.employee)
   const { userProfile } = useSelector((state) => state.user);
+  const availableRoles = userProfile?.role === "ROLE_BRANCH_MANAGER"
+    ? ["ROLE_BRANCH_CASHIER"]
+    : branchAdminRole;
 
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);
@@ -155,7 +158,8 @@ const BranchEmployees = () => {
           isAddDialogOpen={isAddDialogOpen}
           setIsAddDialogOpen={setIsAddDialogOpen}
           handleAddEmployee={handleAddEmployee}
-          roles={branchAdminRole}
+          roles={availableRoles}
+          branchScoped
         />
       </div>
       <EmployeeStats employees={employees} />
@@ -177,7 +181,8 @@ const BranchEmployees = () => {
         setIsEditDialogOpen={setIsEditDialogOpen}
         selectedEmployee={selectedEmployee}
         handleEditEmployee={handleEditEmployee}
-        roles={branchAdminRole}
+        roles={availableRoles}
+        branchScoped
       />
 
       <ResetPasswordDialog

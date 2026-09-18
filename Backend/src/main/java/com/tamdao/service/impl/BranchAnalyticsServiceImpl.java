@@ -4,9 +4,11 @@ import com.tamdao.domain.PaymentType;
 import com.tamdao.modal.PaymentSummary;
 import com.tamdao.payload.dto.*;
 import com.tamdao.repository.InventoryRepository;
+import com.tamdao.repository.BranchRepository;
 import com.tamdao.repository.OrderItemRepository;
 import com.tamdao.repository.OrderRepository;
 import com.tamdao.service.BranchAnalyticsService;
+import com.tamdao.util.SecurityUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -26,9 +28,15 @@ public class BranchAnalyticsServiceImpl implements BranchAnalyticsService{
     private final OrderRepository orderRepository;
     private final OrderItemRepository orderItemRepository;
     private final InventoryRepository inventoryRepository;
+    private final BranchRepository branchRepository;
+    private final SecurityUtil securityUtil;
 
     @Override
     public List<DailySalesDTO> getDailySalesChart(Long branchId, int days) {
+        checkBranchAccess(branchId);
+        if (days < 1 || days > 366) {
+            throw new IllegalArgumentException("days must be between 1 and 366");
+        }
         LocalDate today = LocalDate.now();
         LocalDate startDate = today.minusDays(days - 1); // includes today
 
@@ -54,6 +62,7 @@ public class BranchAnalyticsServiceImpl implements BranchAnalyticsService{
 
     @Override
     public List<ProductPerformanceDTO> getTopProductsByQuantityWithPercentage(Long branchId) {
+        checkBranchAccess(branchId);
         List<Object[]> rawData = orderItemRepository.getTopProductsByQuantity(branchId);
 
         long totalQuantity = rawData.stream()
@@ -77,6 +86,7 @@ public class BranchAnalyticsServiceImpl implements BranchAnalyticsService{
 
     @Override
     public List<CashierPerformanceDTO> getTopCashierPerformanceByOrders(Long branchId) {
+        checkBranchAccess(branchId);
         List<Object[]> rawData = orderRepository.getTopCashiersByRevenue(branchId);
 
         return rawData
@@ -92,6 +102,10 @@ public class BranchAnalyticsServiceImpl implements BranchAnalyticsService{
 
     @Override
     public List<CategorySalesDTO> getCategoryWiseSalesBreakdown(Long branchId, LocalDate date) {
+        checkBranchAccess(branchId);
+        if (date == null) {
+            throw new IllegalArgumentException("date is required");
+        }
         LocalDateTime start = date.atStartOfDay();
         LocalDateTime end = date.atTime(LocalTime.MAX);
 
@@ -107,6 +121,10 @@ public class BranchAnalyticsServiceImpl implements BranchAnalyticsService{
 
     @Override
     public List<PaymentSummary> getPaymentMethodBreakdown(Long branchId, LocalDate date) {
+        checkBranchAccess(branchId);
+        if (date == null) {
+            throw new IllegalArgumentException("date is required");
+        }
         List<Object[]> rawData = orderRepository.getPaymentBreakdownByMethod(branchId, date);
 
         double total = rawData.stream()
@@ -129,6 +147,7 @@ public class BranchAnalyticsServiceImpl implements BranchAnalyticsService{
 
     @Override
     public BranchDashboardOverviewDTO getBranchOverview(Long branchId) {
+        checkBranchAccess(branchId);
         LocalDate today = LocalDate.now();
         LocalDate yesterday = today.minusDays(1);
 
@@ -155,7 +174,7 @@ public class BranchAnalyticsServiceImpl implements BranchAnalyticsService{
 
         // ---- Low Stock ----
         int todayLowStock = inventoryRepository.countLowStockItems(branchId);
-        int yesterdayLowStock = 12; // You may store yesterday's value in DB or Redis if needed.
+        int yesterdayLowStock = 0; // Historical low-stock snapshots are not stored yet.
         double lowStockGrowth = calculateGrowth(todayLowStock, yesterdayLowStock);
 
         return BranchDashboardOverviewDTO.builder()
@@ -173,6 +192,13 @@ public class BranchAnalyticsServiceImpl implements BranchAnalyticsService{
     private double calculateGrowth(Number today, Number yesterday) {
         if (yesterday == null || yesterday.doubleValue() == 0.0) return 0.0;
         return ((today.doubleValue() - yesterday.doubleValue()) / yesterday.doubleValue()) * 100;
+    }
+
+    private void checkBranchAccess(Long branchId) {
+        var branch = branchRepository.findById(branchId)
+                .orElseThrow(() -> new com.tamdao.exception.BusinessException(
+                        com.tamdao.exception.ErrorCode.BRANCH_NOT_FOUND, "Branch not found"));
+        securityUtil.checkBranchAccess(branch);
     }
 
 }

@@ -9,6 +9,14 @@ import java.util.List;
 
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
 
+    @Query("SELECT DISTINCT c FROM Customer c LEFT JOIN Order o ON o.customer.id = c.id " +
+            "WHERE c.deleted = false AND (c.branch.id = :branchId OR o.branch.id = :branchId)")
+    List<Customer> findByBranchId(@Param("branchId") Long branchId);
+
+    @Query("SELECT DISTINCT c FROM Customer c LEFT JOIN Order o ON o.customer.id = c.id " +
+            "WHERE c.deleted = false AND (c.branch.store.id = :storeId OR o.branch.store.id = :storeId)")
+    List<Customer> findByStoreId(@Param("storeId") Long storeId);
+
     List<Customer> findByFullNameContainingIgnoreCaseOrEmailContainingIgnoreCase(
             String fullName, String email);
 
@@ -16,7 +24,7 @@ public interface CustomerRepository extends JpaRepository<Customer, Long> {
 @Query("""
         SELECT COUNT(DISTINCT o.customer.id)
         FROM Order o
-        WHERE o.branch.store.storeAdmin.id = :storeAdminId
+        WHERE o.branch.store.id = :storeAdminId
     """)
 int countByStoreAdminId(@Param("storeAdminId") Long storeAdminId);
 

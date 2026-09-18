@@ -12,6 +12,7 @@ import com.tamdao.repository.BranchRepository;
 import com.tamdao.repository.StoreRepository;
 import com.tamdao.repository.UserRepository;
 import com.tamdao.service.EmployeeService;
+import com.tamdao.util.SecurityUtil;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -30,12 +31,14 @@ public class EmployeeServiceImpl implements EmployeeService {
     private final BranchRepository branchRepository;
     private final PasswordEncoder passwordEncoder;
     private final com.tamdao.service.UserService userService;
+    private final SecurityUtil securityUtil;
 
     @Override
     @Transactional
     public UserDTO createStoreEmployee(UserDTO dto, Long storeId) {
         Store store = storeRepository.findById(storeId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Store not found with ID: " + storeId));
+        securityUtil.checkAuthority(store);
 
         Branch branch = null;
 
@@ -46,6 +49,9 @@ public class EmployeeServiceImpl implements EmployeeService {
 
             branch = branchRepository.findById(dto.getBranchId())
                     .orElseThrow(() -> new BusinessException(ErrorCode.BRANCH_NOT_FOUND, "Branch not found with ID: " + dto.getBranchId()));
+            if (branch.getStore() == null || !store.getId().equals(branch.getStore().getId())) {
+                throw new BusinessException(ErrorCode.INVALID_REQUEST, "Branch does not belong to the selected store");
+            }
         }
 
         User employee = UserMapper.toEntity(dto);
@@ -54,8 +60,8 @@ public class EmployeeServiceImpl implements EmployeeService {
         employee.setPassword(passwordEncoder.encode(employee.getPassword()));
 
         User isExist = userRepository.findByEmail(dto.getEmail());
-        if (isExist != null) {
-            employee.setId(isExist.getId());
+        if (isExist != null && !Boolean.TRUE.equals(isExist.getDeleted())) {
+            throw new BusinessException(ErrorCode.INVALID_REQUEST, "An employee with this email already exists");
         }
 
         User savedEmployee = userRepository.save(employee);
@@ -72,17 +78,29 @@ public class EmployeeServiceImpl implements EmployeeService {
     public User createBranchEmployee(User employee, Long branchId) {
         Branch branch = branchRepository.findById(branchId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.BRANCH_NOT_FOUND, "Branch not found with ID: " + branchId));
+        securityUtil.checkBranchAccess(branch);
 
-        if (!(employee.getRole().equals(UserRole.ROLE_BRANCH_CASHIER) || employee.getRole().equals(UserRole.ROLE_BRANCH_MANAGER))) {
-            throw new BusinessException(ErrorCode.INVALID_REQUEST, "Invalid role for branch employee. Must be ROLE_BRANCH_ADMIN or ROLE_BRANCH_MANAGER");
+        User currentUser = userService.getCurrentUser();
+        UserRole requestedRole = employee.getRole();
+        if (requestedRole != UserRole.ROLE_BRANCH_CASHIER
+                && requestedRole != UserRole.ROLE_BRANCH_MANAGER
+                && requestedRole != UserRole.ROLE_BRANCH_ADMIN) {
+            throw new BusinessException(ErrorCode.INVALID_REQUEST,
+                    "Invalid role for branch employee");
+        }
+        if (currentUser.getRole() == UserRole.ROLE_BRANCH_MANAGER
+                && requestedRole != UserRole.ROLE_BRANCH_CASHIER) {
+            throw new BusinessException(ErrorCode.UNAUTHORIZED,
+                    "Branch managers can only create cashiers");
         }
 
         employee.setPassword(passwordEncoder.encode(employee.getPassword()));
         employee.setBranch(branch);
+        employee.setStore(branch.getStore());
 
         User isExist = userRepository.findByEmail(employee.getEmail());
-        if (isExist != null) {
-            employee.setId(isExist.getId());
+        if (isExist != null && !Boolean.TRUE.equals(isExist.getDeleted())) {
+            throw new BusinessException(ErrorCode.INVALID_REQUEST, "An employee with this email already exists");
         }
 
         return userRepository.save(employee);
@@ -91,6 +109,31 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public User updateEmployee(Long employeeId, User employeeDetails) {
         User existingEmployee = findEmployeeById(employeeId);
+        User currentUser = userService.getCurrentUser();
+
+        checkEmployeeScope(existingEmployee);
+
+        UserRole requestedRole = employeeDetails.getRole() != null
+                ? employeeDetails.getRole() : existingEmployee.getRole();
+        if (requestedRole != UserRole.ROLE_BRANCH_CASHIER
+                && requestedRole != UserRole.ROLE_BRANCH_MANAGER
+                && requestedRole != UserRole.ROLE_BRANCH_ADMIN
+                && requestedRole != UserRole.ROLE_STORE_MANAGER
+                && requestedRole != UserRole.ROLE_STORE_ADMIN) {
+            throw new BusinessException(ErrorCode.INVALID_REQUEST, "Invalid employee role");
+        }
+        if (currentUser.getRole() == UserRole.ROLE_BRANCH_MANAGER
+                && requestedRole != UserRole.ROLE_BRANCH_CASHIER) {
+            throw new BusinessException(ErrorCode.UNAUTHORIZED,
+                    "Branch managers can only manage cashiers");
+        }
+        if ((currentUser.getRole() == UserRole.ROLE_BRANCH_ADMIN
+                || currentUser.getRole() == UserRole.ROLE_BRANCH_MANAGER)
+                && (requestedRole == UserRole.ROLE_STORE_ADMIN
+                || requestedRole == UserRole.ROLE_STORE_MANAGER)) {
+            throw new BusinessException(ErrorCode.UNAUTHORIZED,
+                    "Branch staff cannot promote an employee to a store role");
+        }
 
         if (employeeDetails.getFullName() != null) {
             existingEmployee.setFullName(employeeDetails.getFullName());
@@ -109,7 +152,9 @@ public class EmployeeServiceImpl implements EmployeeService {
         if (employeeDetails.getBranch() != null && employeeDetails.getBranch().getId() != null) {
             Branch branch = branchRepository.findById(employeeDetails.getBranch().getId())
                     .orElseThrow(() -> new BusinessException(ErrorCode.BRANCH_NOT_FOUND, "Branch not found with ID: " + employeeDetails.getBranch().getId()));
+            securityUtil.checkBranchAccess(branch);
             existingEmployee.setBranch(branch);
+            existingEmployee.setStore(branch.getStore());
         } else if (existingEmployee.getRole() == UserRole.ROLE_STORE_ADMIN || existingEmployee.getRole() == UserRole.ROLE_STORE_MANAGER) {
             existingEmployee.setBranch(null);
         }
@@ -120,7 +165,11 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public void deleteEmployee(Long employeeId) {
         User employee = findEmployeeById(employeeId);
+        checkEmployeeScope(employee);
         User currentUser = userService.getCurrentUser();
+        if (employee.getId().equals(currentUser.getId())) {
+            throw new BusinessException(ErrorCode.INVALID_REQUEST, "You cannot delete your own account");
+        }
         employee.setDeletedBy(currentUser.getId());
         userRepository.delete(employee);
     }
@@ -141,6 +190,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         User currentUser = userService.getCurrentUser();
         List<User> allEmployees = userRepository.findByStoreId(storeId);
         return allEmployees.stream()
+                .filter(u -> !Boolean.TRUE.equals(u.getDeleted()))
                 .filter(u -> u.getRole() != UserRole.ROLE_ADMIN)
                 .filter(u -> u.getRole() != UserRole.ROLE_STORE_ADMIN)
                 .filter(u -> !u.getId().equals(currentUser.getId()))
@@ -151,7 +201,9 @@ public class EmployeeServiceImpl implements EmployeeService {
     public List<User> findBranchEmployees(Long branchId, UserRole role) {
         Branch branch = branchRepository.findById(branchId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.BRANCH_NOT_FOUND, "Branch not found with ID: " + branchId));
+        securityUtil.checkBranchAccess(branch);
         return userRepository.findByBranchId(branch.getId()).stream()
+                .filter(user -> !Boolean.TRUE.equals(user.getDeleted()))
                 .filter(user -> role == null || user.getRole() == role)
                 .collect(Collectors.toList());
     }
@@ -170,5 +222,17 @@ public class EmployeeServiceImpl implements EmployeeService {
         if (updated == 0) {
             throw new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Employee not found in trash");
         }
+    }
+
+    private void checkEmployeeScope(User employee) {
+        if (employee.getBranch() != null) {
+            securityUtil.checkBranchAccess(employee.getBranch());
+            return;
+        }
+        if (employee.getStore() != null) {
+            securityUtil.checkAuthority(employee.getStore());
+            return;
+        }
+        throw new BusinessException(ErrorCode.UNAUTHORIZED, "Employee is not assigned to an accessible store or branch");
     }
 }
