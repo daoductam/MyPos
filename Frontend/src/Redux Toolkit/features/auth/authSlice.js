@@ -1,5 +1,5 @@
 import { createSlice} from '@reduxjs/toolkit';
-import { login, signup, forgotPassword, resetPassword, refreshAccessToken } from './authThunk';
+import { login, googleLogin, signup, forgotPassword, resetPassword, refreshAccessToken } from './authThunk';
 import { clearAccessToken } from '../../../utils/api';
 
 // ✅ Auth Slice
@@ -80,6 +80,20 @@ const authSlice = createSlice({
         state.error = action.payload;
       })
 
+      .addCase(googleLogin.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(googleLogin.fulfilled, (state, action) => {
+        state.loading = false;
+        state.user = action.payload;
+        state.isAuthenticated = true;
+      })
+      .addCase(googleLogin.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
       // Forgot Password cases
       .addCase(forgotPassword.pending, (state) => {
         state.loading = true;
@@ -87,7 +101,7 @@ const authSlice = createSlice({
         state.forgotPasswordError = null;
         state.forgotPasswordSuccess = false;
       })
-      .addCase(forgotPassword.fulfilled, (state, action) => {
+      .addCase(forgotPassword.fulfilled, (state) => {
         state.loading = false;
         state.forgotPasswordLoading = false;
         state.forgotPasswordSuccess = true;
@@ -109,7 +123,7 @@ const authSlice = createSlice({
         state.resetPasswordError = null;
         state.resetPasswordSuccess = false;
       })
-      .addCase(resetPassword.fulfilled, (state, action) => {
+      .addCase(resetPassword.fulfilled, (state) => {
         state.loading = false;
         state.resetPasswordLoading = false;
         state.resetPasswordSuccess = true;

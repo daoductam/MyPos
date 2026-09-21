@@ -688,7 +688,10 @@
       "successTitle": "Success",
       "successDesc": "Login successful!",
       "errorTitle": "Error",
-      "errorDescFallback": "Login failed"
+      "errorDescFallback": "Login failed",
+      "googleUnavailable": "Google Sign-In unavailable",
+      "googleLoading": "Loading Google Sign-In",
+      "googleLoginError": "Google login failed"
     },
     "forgotPassword": {
       "title": "Reset Password",

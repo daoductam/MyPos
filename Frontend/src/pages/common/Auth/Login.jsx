@@ -11,11 +11,12 @@ import {
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { login, forgotPassword } from '@/Redux Toolkit/features/auth/authThunk';
+import { googleLogin, login, forgotPassword } from '@/Redux Toolkit/features/auth/authThunk';
 import { getUserProfile } from '@/Redux Toolkit/features/user/userThunks';
 import { startShift, getCurrentShiftProgress } from '@/Redux Toolkit/features/shiftReport/shiftReportThunks';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import GoogleLoginButton from '@/components/auth/GoogleLoginButton';
 
 const Login = () => {
   const { t } = useTranslation();
@@ -34,7 +35,7 @@ const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { error, loading } = useSelector((state) => state.auth);
+  const { loading } = useSelector((state) => state.auth);
 
   useEffect(() => {
     const handleMouseMove = (event) => {
@@ -55,58 +56,76 @@ const Login = () => {
     }));
   };
 
+  const handleSuccessfulLogin = async (authData) => {
+    toast({
+      title: t('auth.login.successTitle'),
+      description: t('auth.login.successDesc'),
+    });
+
+    const user = authData.user;
+    const accessToken = authData.accessToken || authData.jwt;
+    dispatch(getUserProfile(accessToken));
+
+    const userRole = user.role;
+    if (userRole === 'ROLE_ADMIN') {
+      navigate('/super-admin');
+    } else if (userRole === 'ROLE_BRANCH_CASHIER') {
+      try {
+        const currentShift = await dispatch(getCurrentShiftProgress()).unwrap();
+        if (!currentShift) {
+          await dispatch(startShift({ branchId: user.branchId, cashierId: user.id })).unwrap();
+        }
+      } catch {
+        console.log("Không tìm thấy ca làm việc hoạt động, đang bắt đầu ca mới.");
+        await dispatch(startShift({ branchId: user.branchId, cashierId: user.id })).unwrap();
+      }
+      navigate('/cashier');
+    } else if (userRole === 'ROLE_STORE_ADMIN' || userRole === 'ROLE_STORE_MANAGER') {
+      navigate('/store');
+    } else if (userRole === 'ROLE_BRANCH_MANAGER' || userRole === 'ROLE_BRANCH_ADMIN') {
+      navigate('/branch');
+    } else {
+      navigate('/');
+    }
+  };
+
+  const showLoginError = (message) => {
+    toast({
+      title: t('auth.login.errorTitle'),
+      description: message || t('auth.login.errorDescFallback'),
+      variant: "destructive",
+    });
+  };
+
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
       const resultAction = await dispatch(login(formData));
       if (login.fulfilled.match(resultAction)) {
-        toast({
-          title: t('auth.login.successTitle'),
-          description: t('auth.login.successDesc'),
-        });
-
-        const user = resultAction.payload.user;
-        const accessToken = resultAction.payload.accessToken || resultAction.payload.jwt;
-        dispatch(getUserProfile(accessToken)); 
-        
-        const userRole = user.role;
-        if (userRole === 'ROLE_ADMIN') {
-          navigate('/super-admin');
-        } else if (userRole === 'ROLE_BRANCH_CASHIER') {
-          try {
-            // First, try to get the current shift progress
-            const currentShift = await dispatch(getCurrentShiftProgress()).unwrap();
-            if (!currentShift) {
-              await dispatch(startShift({ branchId: user.branchId, cashierId: user.id })).unwrap();
-            }
-          } catch (shiftError) {
-            // If getting current shift fails (e.g., 404 Not Found), it means no shift is active.
-            // So, we start a new one.
-            console.log("Không tìm thấy ca làm việc hoạt động, đang bắt đầu ca mới.");
-            await dispatch(startShift({ branchId: user.branchId, cashierId: user.id })).unwrap();
-          }
-          navigate('/cashier');
-        } else if (userRole === 'ROLE_STORE_ADMIN' || userRole === 'ROLE_STORE_MANAGER') {
-          navigate('/store');
-        } else if (userRole === 'ROLE_BRANCH_MANAGER' || userRole === 'ROLE_BRANCH_ADMIN') {
-          navigate('/branch');
-        } else {
-          navigate('/');
-        }
+        await handleSuccessfulLogin(resultAction.payload);
       } else {
-        toast({
-          title: t('auth.login.errorTitle'),
-          description: resultAction.payload || t('auth.login.errorDescFallback'),
-          variant: "destructive",
-        });
+        showLoginError(resultAction.payload);
       }
     } catch (error) {
-      toast({
-        title: t('auth.login.errorTitle'),
-        description: error.message || t('auth.login.errorDescFallback'),
-        variant: "destructive",
-      });
+      showLoginError(error.message);
     }
+  };
+
+  const handleGoogleCredential = async (credential) => {
+    try {
+      const resultAction = await dispatch(googleLogin(credential));
+      if (googleLogin.fulfilled.match(resultAction)) {
+        await handleSuccessfulLogin(resultAction.payload);
+      } else {
+        showLoginError(resultAction.payload || t('auth.login.googleLoginError'));
+      }
+    } catch (error) {
+      showLoginError(error.message || t('auth.login.googleLoginError'));
+    }
+  };
+
+  const handleGoogleError = (googleError) => {
+    showLoginError(googleError?.message || t('auth.login.googleLoginError'));
   };
 
   const handleForgotPassword = async (e) => {
@@ -307,10 +326,16 @@ const Login = () => {
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
-                <Button variant="outline" className="border-white/20 text-white hover:bg-white/10">
-                  <svg className="mr-2 h-4 w-4" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512"><path fill="currentColor" d="M488 261.8C488 403.3 381.5 512 244 512 111.3 512 0 400.7 0 264.1 0 127.6 111.3 16 244 16c73.1 0 136.3 32.5 181.9 84.4l-67.9 67.9C289.5 139.6 268.3 128 244 128c-70.7 0-128 57.3-128 128s57.3 128 128 128c80.5 0 113.8-61.5 118.3-89.4H244v-71.4h238.9c1.3 12.2 2.1 24.8 2.1 37.8z"></path></svg>
-                  Google
-                </Button>
+                <div className="flex items-center justify-center">
+                  <GoogleLoginButton
+                    clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}
+                    disabled={loading}
+                    onCredential={handleGoogleCredential}
+                    onError={handleGoogleError}
+                    unavailableLabel={t('auth.login.googleUnavailable')}
+                    loadingLabel={t('auth.login.googleLoading')}
+                  />
+                </div>
                 <Button variant="outline" className="border-white/20 text-white hover:bg-white/10">
                   <svg className="mr-2 h-4 w-4" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="facebook-f" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M279.1 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.4 0 225.4 0c-73.22 0-121.1 44.38-121.1 124.7v70.62H22.89V288h81.39v224h100.2V288z"></path></svg>
                   Facebook

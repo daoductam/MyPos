@@ -2,6 +2,7 @@ package com.tamdao.controller;
 
 import com.tamdao.payload.dto.UserDTO;
 import com.tamdao.payload.request.ForgotPasswordRequest;
+import com.tamdao.payload.request.GoogleLoginRequest;
 import com.tamdao.payload.request.LoginDto;
 import com.tamdao.payload.request.LogoutRequest;
 import com.tamdao.payload.request.RefreshTokenRequest;
@@ -43,6 +44,15 @@ public class AuthController {
             @RequestBody LoginDto req,
             HttpServletResponse httpServletResponse) {
         AuthResponse response = authService.login(req.getEmail(), req.getPassword());
+        cookieUtil.setRefreshTokenCookie(httpServletResponse, response.getRefreshToken());
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/google")
+    public ResponseEntity<AuthResponse> googleLoginHandler(
+            @RequestBody @Valid GoogleLoginRequest req,
+            HttpServletResponse httpServletResponse) {
+        AuthResponse response = authService.loginWithGoogle(req.getCredential());
         cookieUtil.setRefreshTokenCookie(httpServletResponse, response.getRefreshToken());
         return ResponseEntity.ok(response);
     }

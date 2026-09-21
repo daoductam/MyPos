@@ -14,6 +14,8 @@ import com.tamdao.repository.PasswordResetTokenRepository;
 import com.tamdao.repository.UserRepository;
 import com.tamdao.service.AuthService;
 import com.tamdao.service.EmailService;
+import com.tamdao.service.GoogleIdentity;
+import com.tamdao.service.GoogleIdentityVerifier;
 import com.tamdao.service.RedisTokenService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -32,6 +34,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -47,6 +50,7 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordResetTokenRepository passwordResetTokenRepository;
     private final EmailService emailService;
     private final RedisTokenService redisTokenService;
+    private final GoogleIdentityVerifier googleIdentityVerifier;
 
     @Value("${app.frontend.reset-url}")
     private String frontendResetUrl;
@@ -129,6 +133,79 @@ public class AuthServiceImpl implements AuthService {
         response.setUser(UserMapper.toDTO(user));
 
         return response;
+    }
+
+    @Override
+    @Transactional
+    public AuthResponse loginWithGoogle(String credential) {
+        GoogleIdentity identity = googleIdentityVerifier.verify(credential);
+        if (identity == null
+                || identity.subject() == null
+                || identity.subject().isBlank()
+                || identity.email() == null
+                || identity.email().isBlank()) {
+            throw new BusinessException(ErrorCode.UNAUTHENTICATED, "Invalid Google identity");
+        }
+
+        User user = userRepository.findByGoogleSubject(identity.subject()).orElse(null);
+        if (user == null) {
+            user = userRepository.findByEmail(identity.email().trim().toLowerCase(Locale.ROOT));
+            if (user == null || !isAuthoritativeEmail(identity)) {
+                throw new BusinessException(ErrorCode.UNAUTHENTICATED, "Google account is not linked to an existing user");
+            }
+            if (user.getGoogleSubject() != null && !user.getGoogleSubject().equals(identity.subject())) {
+                throw new BusinessException(ErrorCode.UNAUTHENTICATED, "Google account is linked to another user");
+            }
+            user.setGoogleSubject(identity.subject());
+        }
+
+        ensureStoreIsActive(user);
+
+        Authentication authentication = new UsernamePasswordAuthenticationToken(
+                user.getEmail(),
+                null,
+                Collections.singletonList(new SimpleGrantedAuthority(user.getRole().name()))
+        );
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        user.setLastLogin(LocalDateTime.now());
+        User savedUser = userRepository.save(user);
+        String accessToken = jwtProvider.generateToken(authentication);
+        String refreshToken = generateAndSaveRefreshToken(savedUser.getId());
+
+        AuthResponse response = new AuthResponse();
+        response.setTitle("Login success");
+        response.setMessage("Welcome back " + savedUser.getEmail());
+        response.setAccessToken(accessToken);
+        response.setRefreshToken(refreshToken);
+        response.setUser(UserMapper.toDTO(savedUser));
+        return response;
+    }
+
+    private boolean isAuthoritativeEmail(GoogleIdentity identity) {
+        if (!identity.emailVerified() || identity.email() == null) {
+            return false;
+        }
+
+        String email = identity.email().trim().toLowerCase(Locale.ROOT);
+        return email.endsWith("@gmail.com")
+                || (identity.hostedDomain() != null && !identity.hostedDomain().isBlank());
+    }
+
+    private void ensureStoreIsActive(User user) {
+        if (user.getRole() == UserRole.ROLE_ADMIN || user.getRole() == UserRole.ROLE_STORE_ADMIN) {
+            return;
+        }
+
+        com.tamdao.modal.Store userStore = user.getStore();
+        if (userStore == null && user.getBranch() != null) {
+            userStore = user.getBranch().getStore();
+        }
+
+        if (userStore != null && userStore.getStatus() != com.tamdao.domain.StoreStatus.ACTIVE) {
+            throw new BusinessException(ErrorCode.UNAUTHORIZED,
+                    "Account is blocked because the store is not active: " + userStore.getStatus());
+        }
     }
 
     @Override

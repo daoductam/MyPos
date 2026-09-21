@@ -49,6 +49,8 @@ app:
       secure: ${COOKIE_SECURE:false}
       same-site: ${COOKIE_SAME_SITE:Lax}
       path: /
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
   frontend:
     reset-url: http://localhost:5173/auth/reset-password?token=
   security:

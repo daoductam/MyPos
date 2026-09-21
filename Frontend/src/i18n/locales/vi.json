@@ -723,7 +723,10 @@
       "successTitle": "Thành công",
       "successDesc": "Đăng nhập thành công!",
       "errorTitle": "Lỗi",
-      "errorDescFallback": "Đăng nhập thất bại"
+      "errorDescFallback": "Đăng nhập thất bại",
+      "googleUnavailable": "Đăng nhập Google hiện không khả dụng",
+      "googleLoading": "Đang tải đăng nhập Google",
+      "googleLoginError": "Đăng nhập Google thất bại"
     },
     "forgotPassword": {
       "title": "Đặt lại mật khẩu",

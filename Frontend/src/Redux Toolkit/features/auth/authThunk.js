@@ -42,6 +42,24 @@ export const login = createAsyncThunk(
   }
 );
 
+// Google Identity Services login
+export const googleLogin = createAsyncThunk(
+  "auth/googleLogin",
+  async (credential, { rejectWithValue }) => {
+    try {
+      const res = await api.post("/api/v1/auth/google", { credential });
+      const data = res.data;
+      const token = data.accessToken || data.jwt || data.token;
+      if (token) {
+        setAccessToken(token);
+      }
+      return data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data?.message || err.customMessage || "Google login failed");
+    }
+  }
+);
+
 // ✅ Forgot Password
 export const forgotPassword = createAsyncThunk(
   "auth/forgotPassword",

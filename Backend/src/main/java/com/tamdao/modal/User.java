@@ -38,6 +38,9 @@ public class User extends BaseEntity {
     @Email(message = "Email should be valid")
     private String email;
 
+    @Column(name = "google_subject", length = 255, unique = true)
+    private String googleSubject;
+
     private String phone;
 
     @ManyToOne

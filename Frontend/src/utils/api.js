@@ -60,6 +60,7 @@ api.interceptors.request.use(
     const token = getAccessToken();
     const isPublicAuthEndpoint =
       config.url?.includes('/api/v1/auth/login') ||
+      config.url?.includes('/api/v1/auth/google') ||
       config.url?.includes('/api/v1/auth/signup') ||
       config.url?.includes('/api/v1/auth/forgot-password') ||
       config.url?.includes('/api/v1/auth/reset-password');
