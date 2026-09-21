@@ -1,0 +1,235 @@
+= Sequence Diagram: Google Login
+:api: POST /api/v1/auth/google
+:author: Codex
+:revnumber: 1.0
+:revdate: 2026-09-21
+:toc:
+
+== Overview
+
+Mô tả flow đăng nhập Google theo thiết kế đã duyệt: Google Identity Services trả về ID token, frontend gửi credential tới DMart Backend, backend verify token, resolve `google_subject`, phát hành JWT và refresh cookie.
+
+== Participants
+
+|===
+| Name | Type | Description
+
+| User/Browser
+| Actor
+| Người dùng kích hoạt đăng nhập và nhận kết quả điều hướng
+
+| Frontend React
+| Client
+| Render GIS button, gửi credential, lưu access token trong memory và điều hướng theo role
+
+| Google Identity Services
+| External Identity Provider
+| Cấp Google ID token cho client; được xử lý như black box
+
+| DMart Backend
+| Service
+| `AuthController` và `AuthServiceImpl` xử lý endpoint Google Login
+
+| Google public keys
+| External Verification Boundary
+| Public keys/claims dùng để verify token; được xử lý như black box
+
+| MySQL
+| Database
+| Lưu user, role, store/branch relation và `google_subject`
+
+| Redis
+| Database/Cache
+| Lưu refresh token theo user/token id
+
+|===
+
+== L1 — System-Level Flow
+
+[plantuml, auth-google-l1, svg]
+....
+@startuml
+!theme toy
+autonumber
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+title Google Login — L1: System Flow
+
+actor "User/Browser" as user
+participant "Frontend React" as fe
+participant "Google Identity Services" as google
+participant "DMart Backend" as be
+participant "Google public keys" as keys
+database "MySQL" as db
+database "Redis" as redis
+
+user -> fe: Click Google login button
+fe -> google: [HTTPS] Render GIS button / start consent
+google --> fe: [HTTPS] CredentialResponse(credential)
+
+fe -> be: [HTTP/REST] POST /api/v1/auth/google\n{ credential }
+activate be
+be -> be: Validate non-blank credential
+
+alt Missing credential
+  be --> fe: HTTP 400 INVALID_REQUEST
+  fe --> user: Show validation error
+  deactivate be
+else Credential supplied
+  be -> keys: [HTTPS] Verify signature/claims\n(aud, iss, exp, email_verified)
+  keys --> be: Verified claims or invalid
+
+  alt Invalid token or unverified email
+    be --> fe: HTTP 401 UNAUTHENTICATED
+    fe --> user: Show Google login error
+  else Valid Google identity
+    be -> db: [JDBC] Find User by google_subject
+    db --> be: User or empty
+
+    alt Subject not linked
+      be -> be: Check Gmail/Workspace authoritative policy
+      be -> db: [JDBC] Find existing User by normalized email
+      db --> be: User or empty
+
+      alt Existing authoritative user without subject
+        be -> db: [JDBC] UPDATE User.google_subject
+        db --> be: Linked User
+      else Unknown/non-authoritative/conflicting user
+        be --> fe: HTTP 401 UNAUTHENTICATED
+        fe --> user: Request registration/password/link flow
+      end
+    end
+
+    opt User resolved
+      be -> db: [JDBC] Check store/branch status and role
+      db --> be: Active user context
+      be -> redis: [Redis] Save refresh token with TTL
+      redis --> be: Stored
+      be -> be: Generate application access JWT
+      be --> fe: HTTP 200 AuthResponse\n+Set-Cookie: refreshToken (HttpOnly)
+      deactivate be
+      fe -> fe: setAccessToken(accessToken)
+      fe --> user: Load profile, start cashier shift if needed, navigate by role
+    end
+  end
+end
+
+alt Unexpected backend error
+  be --> fe: HTTP 500 generic error
+  fe --> user: Show retry message
+end
+
+note over fe,be
+Security checkpoint:
+Only the backend verifies the Google ID token and reads role/store/branch
+from the database. The client never supplies authorization claims.
+end note
+
+@enduml
+....
+
+== L2 — Internal Flow (Backend)
+
+[plantuml, auth-google-l2, svg]
+....
+@startuml
+!theme toy
+autonumber
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+title Google Login — L2: Internal Backend Flow
+
+participant "AuthController" as ctrl
+participant "AuthServiceImpl" as svc
+participant "GoogleIdentityVerifier" as verifier
+database "MySQL" as db
+participant "JwtProvider" as jwt
+database "RedisTokenService" as redis
+participant "CookieUtil" as cookie
+
+ctrl -> ctrl: @Valid GoogleLoginRequest
+ctrl -> svc: loginWithGoogle(credential)
+activate svc
+
+svc -> verifier: verify(credential)
+activate verifier
+verifier -> verifier: Verify signature, audience, issuer, expiry
+verifier -> verifier: Require email_verified, subject and email
+verifier --> svc: GoogleIdentity(sub, email, hd)
+deactivate verifier
+
+alt Verification/configuration failure
+  verifier --> svc: BusinessException(UNAUTHENTICATED)
+  svc --> ctrl: Propagate auth error
+  ctrl --> ctrl: GlobalExceptionHandler maps ApiResponse
+else Verified identity
+  svc -> db: SELECT User WHERE google_subject = sub
+  db --> svc: Linked User / empty
+
+  alt No subject link
+    svc -> svc: Is Gmail or hd + email_verified?
+    alt Not authoritative
+      svc --> ctrl: BusinessException(UNAUTHENTICATED)
+      ctrl --> ctrl: GlobalExceptionHandler maps ApiResponse
+    else Authoritative bootstrap
+      svc -> db: SELECT User WHERE normalized email matches
+      db --> svc: Existing User / empty
+
+      alt No user
+        svc --> ctrl: BusinessException(UNAUTHENTICATED)
+        ctrl --> ctrl: GlobalExceptionHandler maps ApiResponse
+      else User has another subject
+        svc --> ctrl: BusinessException(UNAUTHENTICATED)
+        ctrl --> ctrl: Do not overwrite google_subject
+      else User has no subject
+        svc -> db: UPDATE User.google_subject = sub
+        db --> svc: Linked User
+      end
+    end
+  end
+
+  opt User resolved
+    svc -> db: Load/check User role and store/branch status
+    db --> svc: Active User context
+    alt Store inactive
+      svc --> ctrl: BusinessException(UNAUTHORIZED)
+      ctrl --> ctrl: GlobalExceptionHandler maps ApiResponse
+    else Store active
+      svc -> jwt: generateToken(Authentication)
+      jwt --> svc: accessToken
+      svc -> redis: saveRefreshToken(userId, tokenId, value, TTL)
+      redis --> svc: Saved
+      svc -> svc: Build AuthResponse(UserDTO, accessToken)\nrefreshToken remains write-only
+      svc --> ctrl: AuthResponse
+      deactivate svc
+      ctrl -> cookie: setRefreshTokenCookie(response, refreshToken)
+      cookie --> ctrl: Set-Cookie header
+      ctrl --> ctrl: Serialize AuthResponse without refreshToken
+    end
+  end
+end
+
+note right of verifier
+Google provider and public-key retrieval are
+external black-box boundaries. The verifier
+must never log the raw credential.
+end note
+
+note over ctrl,cookie
+Endpoint is permitted by existing /api/v1/auth/** security matcher.
+Refresh token is returned only through the configured HttpOnly cookie.
+end note
+
+@enduml
+....
+
+== Notes
+
+* This is an as-designed diagram for the planned endpoint; the endpoint does not exist in the current implementation yet.
+* Google Identity Services and Google public-key retrieval are intentionally treated as external black boxes.
+* Existing password login, refresh and logout flows remain unchanged.
+* Subject-first lookup is authoritative. Email is used only for the first link of an existing Gmail/Google Workspace account.
+* A non-authoritative third-party email, unknown user or subject conflict does not create or rebind a user.
+* Access JWT is held in frontend memory; refresh token is set as an HttpOnly cookie and is not serialized into `AuthResponse` JSON.
