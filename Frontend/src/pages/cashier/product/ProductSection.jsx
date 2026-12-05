@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,6 +23,7 @@ const ProductSection = ({searchInputRef}) => {
   const { branch } = useSelector((state) => state.branch);
   const { userProfile } = useSelector((state) => state.user);
   const [searchTerm, setSearchTerm] = useState("");
+  const debounceTimeoutRef = useRef(null);
   const {
     products,
     searchResults,
@@ -87,7 +88,7 @@ const ProductSection = ({searchInputRef}) => {
     };
 
     fetchProducts();
-  }, [dispatch, branch, userProfile, toast]);
+  }, [dispatch, branch, t, toast, userProfile]);
 
   // Debounced search function
   const debouncedSearch = useCallback(
@@ -113,10 +114,10 @@ const ProductSection = ({searchInputRef}) => {
                 });
               });
           }
-        }, 500); // 300ms debounce
+        }, 500);
       };
     })(),
-    [dispatch, branch, toast]
+    [branch, dispatch, t, toast]
   );
 
   // Handle search term changes
@@ -139,7 +140,7 @@ const ProductSection = ({searchInputRef}) => {
           variant: 'destructive',
         });
       }
-    }, [productsError, toast]);
+    }, [productsError, t, toast]);
 
   return (
     <div className="w-3/5 flex flex-col bg-black/10 border-r border-white/10">

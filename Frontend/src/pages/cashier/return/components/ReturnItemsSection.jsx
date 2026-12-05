@@ -34,7 +34,7 @@ const returnReasonsKeys = [
   "other",
 ];
 
-const ReturnItemsSection = ({ selectedOrder, setShowReceiptDialog }) => {
+const ReturnItemsSection = ({ selectedOrder, setShowReceiptDialog, setRefundDetails }) => {
   const { t } = useTranslation();
   const { toast } = useToast();
   const { userProfile } = useSelector((state) => state.user);
@@ -47,10 +47,26 @@ const ReturnItemsSection = ({ selectedOrder, setShowReceiptDialog }) => {
   const [processing, setProcessing] = useState(false);
 
   const processRefund = async () => {
-    if (!returnReason || !refundMethod) {
+    if (!returnReason) {
       toast({
-        title: t('common.error'),
-        description: "Vui lòng chọn lý do và phương thức hoàn tiền.",
+        title: t('dashboard.cashier.return.toast.failed'),
+        description: t('dashboard.cashier.return.validation.reasonRequired'),
+        variant: "destructive",
+      });
+      return;
+    }
+    if (returnReason === "other" && !otherReason.trim()) {
+      toast({
+        title: t('dashboard.cashier.return.toast.failed'),
+        description: t('dashboard.cashier.return.validation.otherReasonRequired'),
+        variant: "destructive",
+      });
+      return;
+    }
+    if (!refundMethod) {
+      toast({
+        title: t('dashboard.cashier.return.toast.failed'),
+        description: t('dashboard.cashier.return.validation.methodRequired'),
         variant: "destructive",
       });
       return;
@@ -64,11 +80,12 @@ const ReturnItemsSection = ({ selectedOrder, setShowReceiptDialog }) => {
 
       reason: returnReason === "other" ? otherReason : t(`dashboard.cashier.return.reasons.${returnReason}`),
       refundMethod:
-        refundMethod === "original" ? selectedOrder.paymentType : refundMethod,
+        (refundMethod === "original" ? selectedOrder.paymentType : refundMethod).toUpperCase(),
     };
     try {
       setProcessing(true);
-      await dispatch(createRefund(refundDTO)).unwrap();
+      const createdRefund = await dispatch(createRefund(refundDTO)).unwrap();
+      setRefundDetails({ ...createdRefund, ...refundDTO });
       setShowReceiptDialog(true);
       toast({
         title: t('dashboard.cashier.return.toast.processed'),

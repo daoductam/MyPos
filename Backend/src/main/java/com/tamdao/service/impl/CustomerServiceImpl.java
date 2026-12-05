@@ -31,9 +31,8 @@ public class CustomerServiceImpl implements CustomerService {
         Long currentUserId = currentUser.getId();
         customer.setCreatedBy(currentUserId);
         customer.setUpdatedBy(currentUserId);
-        if (currentUser.getBranch() != null) {
-            customer.setBranch(currentUser.getBranch());
-        }
+        customer.setStore(currentUser.getStore());
+        customer.setBranch(currentUser.getBranch());
         return customerRepository.save(customer);
     }
 
@@ -107,7 +106,12 @@ public class CustomerServiceImpl implements CustomerService {
 
     @Override
     public List<Customer> getDeletedCustomers() {
-        return customerRepository.findDeleted();
+        User currentUser = userService.getCurrentUser();
+        if (currentUser.getBranch() != null) {
+            return customerRepository.findDeletedByBranchId(currentUser.getBranch().getId());
+        }
+        return currentUser.getStore() == null ? List.of()
+                : customerRepository.findDeletedByStoreId(currentUser.getStore().getId());
     }
 
     @Override

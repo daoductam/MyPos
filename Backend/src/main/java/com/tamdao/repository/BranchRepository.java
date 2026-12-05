@@ -32,12 +32,7 @@ public interface BranchRepository extends JpaRepository<Branch, Long> {
         FROM Branch b
         JOIN Order o ON o.branch.id = b.id
         WHERE b.store.id = :storeAdminId
-        AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
-        AND EXISTS (
-            SELECT 1 FROM Order completedOrder
-            WHERE completedOrder.branch.id = b.id
-            AND (completedOrder.status IS NULL OR completedOrder.status = com.tamdao.domain.OrderStatus.COMPLETED)
-        )
+        AND o.status = com.tamdao.domain.OrderStatus.COMPLETED
         GROUP BY b.id
         ORDER BY SUM(o.totalAmount) DESC
     """)
@@ -52,8 +47,8 @@ public interface BranchRepository extends JpaRepository<Branch, Long> {
         AND b.id NOT IN (
             SELECT DISTINCT o.branch.id
             FROM Order o
-            WHERE DATE(o.createdAt) = CURRENT_DATE
-            AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
+            WHERE CAST(o.createdAt AS date) = CURRENT_DATE
+            AND o.status = com.tamdao.domain.OrderStatus.COMPLETED
         )
     """)
     List<BranchDTO> findBranchesWithNoSalesToday(@Param("storeAdminId") Long storeAdminId);

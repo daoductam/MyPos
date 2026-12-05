@@ -26,6 +26,7 @@ export default function StoreEmployees() {
   const dispatch = useDispatch();
   const { employees } = useSelector((state) => state.employee);
   const {store}=useSelector(state=>state.store)
+  const token = localStorage.getItem("jwt");
 
   useEffect(() => {
     if (store?.id) {

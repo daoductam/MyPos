@@ -27,7 +27,7 @@ const EmployeeForm = ({ initialData, onSubmit, roles, branchScoped = false }) =>
     phone: Yup.string().required(t('storeModule.employees.validation.phoneRequired')),
     role: Yup.string().required(t('storeModule.employees.validation.roleRequired')),
     branchId: Yup.string().when("role", {
-      is: (role) => role === "ROLE_BRANCH_MANAGER" || role === "ROLE_BRANCH_CASHIER" || role === "ROLE_BRANCH_ADMIN",
+      is: (role) => role === "ROLE_BRANCH_MANAGER" || role === "ROLE_BRANCH_CASHIER" || role === "ROLE_CASHIER" || role === "ROLE_BRANCH_ADMIN",
       then: (schema) => branchScoped ? schema.notRequired() : schema.required(t('storeModule.employees.validation.branchRequired')),
       otherwise: (schema) => schema.notRequired(),
     }),
@@ -70,13 +70,15 @@ const EmployeeForm = ({ initialData, onSubmit, roles, branchScoped = false }) =>
     },
   });
 
+  const { setValues, resetForm } = formik;
+
   useEffect(() => {
     if (initialData) {
-      formik.setValues(initialData);
+      setValues(initialData);
     } else {
-      formik.resetForm();
+      resetForm();
     }
-  }, [initialData]);
+  }, [initialData, resetForm, setValues]);
 
   return (
     <form onSubmit={formik.handleSubmit} className="space-y-6 py-2 pr-2">
@@ -149,7 +151,7 @@ const EmployeeForm = ({ initialData, onSubmit, roles, branchScoped = false }) =>
             value={formik.values.role}
             onValueChange={(value) => {
             formik.setFieldValue("role", value);
-            if (value !== "ROLE_BRANCH_MANAGER" && value !== "ROLE_BRANCH_CASHIER" && value !== "ROLE_BRANCH_ADMIN") {
+            if (value !== "ROLE_BRANCH_MANAGER" && value !== "ROLE_CASHIER") {
               formik.setFieldValue("branchId", "");
             }
           }}
@@ -170,7 +172,7 @@ const EmployeeForm = ({ initialData, onSubmit, roles, branchScoped = false }) =>
             <div className="text-red-400 text-sm">{formik.errors.role}</div>
           ) : null}
         </div>
-        {!branchScoped && (formik.values.role === "ROLE_BRANCH_MANAGER" || formik.values.role === "ROLE_BRANCH_ADMIN" || formik.values.role === "ROLE_BRANCH_CASHIER") && (
+        {!branchScoped && (formik.values.role === "ROLE_BRANCH_MANAGER" || formik.values.role === "ROLE_BRANCH_ADMIN" || formik.values.role === "ROLE_BRANCH_CASHIER" || formik.values.role === "ROLE_CASHIER") && (
           <div className="space-y-2">
             <Label htmlFor="branchId" className="text-gray-300">{t('storeModule.employees.form.branch')}</Label>
             <Select

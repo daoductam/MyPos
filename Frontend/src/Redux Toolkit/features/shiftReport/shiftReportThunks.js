@@ -148,8 +148,9 @@ export const getCurrentShiftProgress = createAsyncThunk(
         return null;
       }
       const message = extractError(err);
-      console.error('❌ Failed to fetch current shift progress:', { message });
-      return rejectWithValue(message);
+      const status = err?.response?.status;
+      console.error('❌ Failed to fetch current shift progress:', { message, status });
+      return rejectWithValue({ message, status });
     }
   }
 );

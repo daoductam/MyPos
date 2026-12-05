@@ -8,11 +8,9 @@ import { toast } from '@/components/ui/use-toast';
 import { useTranslation } from "react-i18next";
 import { getAccessToken } from "@/utils/api";
 
-const ProductTable = ({ products, loading, onEdit, onView, userRole }) => {
+const ProductTable = ({ products, loading, onEdit, onView }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
-
-  const isStoreAdmin = userRole === "ROLE_STORE_ADMIN";
 
   const handleDeleteProduct = async (id) => {
     try {

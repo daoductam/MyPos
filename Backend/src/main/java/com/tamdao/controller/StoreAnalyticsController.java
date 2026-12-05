@@ -10,8 +10,8 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/store/analytics")
+@PreAuthorize("@authorizationGuard.hasStorePermission(authentication, 'analytics.read', @resourceScopeResolver.storeIdByAdminId(#storeAdminId))")
 @RequiredArgsConstructor
-@PreAuthorize("hasAnyAuthority('ROLE_STORE_ADMIN', 'ROLE_STORE_MANAGER')")
 public class StoreAnalyticsController {
 
     private final StoreAnalyticsService storeAnalyticsService;

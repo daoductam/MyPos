@@ -16,7 +16,7 @@ public interface OrderItemRepository extends JpaRepository<OrderItem, Long> {
         JOIN oi.product p
         JOIN oi.order o
         WHERE o.branch.id = :branchId
-        AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
+        AND o.status = com.tamdao.domain.OrderStatus.COMPLETED
         GROUP BY p.id, p.name
         ORDER BY SUM(oi.quantity) DESC
     """)
@@ -29,8 +29,8 @@ public interface OrderItemRepository extends JpaRepository<OrderItem, Long> {
         JOIN p.category c
         JOIN oi.order o
         WHERE o.branch.id = :branchId
-          AND (o.status IS NULL OR o.status = com.tamdao.domain.OrderStatus.COMPLETED)
-          AND o.createdAt BETWEEN :start AND :end
+        AND o.createdAt BETWEEN :start AND :end
+        AND o.status = com.tamdao.domain.OrderStatus.COMPLETED
         GROUP BY c.name
         ORDER BY SUM(oi.quantity * oi.price) DESC
     """)

@@ -6,7 +6,7 @@ import StoreDetailsForm from './StoreDetailsForm';
 import { signup } from '../../Redux Toolkit/features/auth/authThunk';
 import { createStore, getStoreByAdmin } from '../../Redux Toolkit/features/store/storeThunks';
 import { getUserProfile } from '../../Redux Toolkit/features/user/userThunks';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { ShoppingCart } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
@@ -16,7 +16,7 @@ const Onboarding = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { loading, error, isCompleted } = useSelector((state) => state.onboarding);
+  const { error } = useSelector((state) => state.onboarding);
   
   const [step, setStep] = useState(1);
   const [fadeIn, setFadeIn] = useState(true);
@@ -55,14 +55,16 @@ const Onboarding = () => {
                 // No store, skip to store details
                 setStep(2);
               }
-            } catch (err) {
+            } catch {
               // No store found, skip to store details
               setStep(2);
             }
           } else {
             // Not an admin, or other role, start from step 1
           }
-        } catch (err) {
+        } catch {
+          // Invalid jwt or error, clear jwt and stay on step 1
+          localStorage.removeItem('jwt');
           setStep(1);
         } finally {
           setLocalLoading(false);
@@ -189,6 +191,7 @@ const Onboarding = () => {
         </div>
         <LanguageSwitcher />
       </div>
+      <LanguageSwitcher className="absolute top-6 right-6 z-20" />
 
       {/* Animated background from landing.jsx */}
       <div className="absolute inset-0 z-0 opacity-60" style={{ perspective: '1000px' }}>
@@ -231,17 +234,28 @@ const Onboarding = () => {
               
               {/* Title */}
               <h1 className="text-4xl font-extrabold mb-4 leading-tight tracking-tight">
+                {t('auth.onboarding.brandTitle')}
+                <span className="block text-green-300 mt-2">{t('auth.onboarding.brandTitleAccent')}</span>
                 {t('onboarding.leftTitle')}
                 <span className="block text-green-300 mt-2">{t('onboarding.leftHighlight')}</span>
               </h1>
               
               {/* Description */}
               <p className="text-lg text-green-100/90 mb-8 leading-relaxed">
+                {t('auth.onboarding.brandDescription')}
                 {t('onboarding.leftSubtitle')}
               </p>
               
               {/* Features List */}
               <div className="space-y-4 text-left">
+                <div className="flex items-center justify-center">
+                  <svg className="w-5 h-5 mr-3 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                  <span className="text-green-100/90">{t('auth.onboarding.features.adminProfile')}</span>
+                </div>
+                <div className="flex items-center justify-center">
+                  <svg className="w-5 h-5 mr-3 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                  <span className="text-green-100/90">{t('auth.onboarding.features.storeDetails')}</span>
+                </div>
                 <div className="flex items-center justify-center">
                   <svg className="w-5 h-5 mr-3 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                   <span className="text-green-100/90">{t('onboarding.features.profile')}</span>
@@ -307,7 +321,7 @@ const Onboarding = () => {
                   {step === 1 ? t('onboarding.step1Title') : t('onboarding.step2Title')}
                 </CardTitle>
                 <p className="text-gray-400 text-sm mt-1.5">
-                  {step === 1 
+                  {step === 1
                     ? t('onboarding.step1Subtitle')
                     : t('onboarding.step2Subtitle')
                   }
@@ -328,9 +342,9 @@ const Onboarding = () => {
             <div className="mt-6 text-center">
               <p className="text-sm text-gray-400">
                 {t('onboarding.alreadyAccount')}{' '}
-                <a href="/auth/login" className="font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
+                <Link to="/auth/login" className="font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
                   {t('onboarding.signInHere')}
-                </a>
+                </Link>
               </p>
             </div>
           </div>

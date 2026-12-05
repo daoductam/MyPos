@@ -12,6 +12,8 @@ import {
 import { Link, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { googleLogin, login, forgotPassword } from '@/Redux Toolkit/features/auth/authThunk';
+import { getAuthorizationProfile } from '@/Redux Toolkit/features/user/userThunks';
+import { getHomePath } from '@/utils/capabilities';
 import { getUserProfile } from '@/Redux Toolkit/features/user/userThunks';
 import { startShift, getCurrentShiftProgress } from '@/Redux Toolkit/features/shiftReport/shiftReportThunks';
 import { useTranslation } from 'react-i18next';
@@ -35,7 +37,7 @@ const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { loading } = useSelector((state) => state.auth);
+  const { error: authError, loading } = useSelector((state) => state.auth);
 
   useEffect(() => {
     const handleMouseMove = (event) => {
@@ -66,27 +68,28 @@ const Login = () => {
     const accessToken = authData.accessToken || authData.jwt;
     dispatch(getUserProfile(accessToken));
 
-    const userRole = user.role;
-    if (userRole === 'ROLE_ADMIN') {
-      navigate('/super-admin');
-    } else if (userRole === 'ROLE_BRANCH_CASHIER') {
+    const authorizationProfile = await dispatch(getAuthorizationProfile()).unwrap();
+
+    if (
+      authorizationProfile.capabilities?.includes('order.create') ||
+      user?.role === 'ROLE_BRANCH_CASHIER' ||
+      user?.role === 'ROLE_CASHIER'
+    ) {
       try {
-        const currentShift = await dispatch(getCurrentShiftProgress()).unwrap();
-        if (!currentShift) {
-          await dispatch(startShift({ branchId: user.branchId, cashierId: user.id })).unwrap();
+        await dispatch(getCurrentShiftProgress()).unwrap();
+      } catch (shiftError) {
+        console.warn("Không thể đọc ca hiện tại:", shiftError);
+        try {
+          if (shiftError?.status === 404 && user?.branchId) {
+            await dispatch(startShift({ branchId: user.branchId, cashierId: user.id })).unwrap();
+          }
+        } catch (err) {
+          console.warn("Không thể tự động bắt đầu ca:", err);
         }
-      } catch {
-        console.log("Không tìm thấy ca làm việc hoạt động, đang bắt đầu ca mới.");
-        await dispatch(startShift({ branchId: user.branchId, cashierId: user.id })).unwrap();
       }
-      navigate('/cashier');
-    } else if (userRole === 'ROLE_STORE_ADMIN' || userRole === 'ROLE_STORE_MANAGER') {
-      navigate('/store');
-    } else if (userRole === 'ROLE_BRANCH_MANAGER' || userRole === 'ROLE_BRANCH_ADMIN') {
-      navigate('/branch');
-    } else {
-      navigate('/');
     }
+
+    navigate(getHomePath(authorizationProfile, user));
   };
 
   const showLoginError = (message) => {
@@ -104,7 +107,7 @@ const Login = () => {
       if (login.fulfilled.match(resultAction)) {
         await handleSuccessfulLogin(resultAction.payload);
       } else {
-        showLoginError(resultAction.payload);
+        showLoginError(resultAction.payload || authError);
       }
     } catch (error) {
       showLoginError(error.message);
@@ -279,6 +282,7 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-900 text-white p-4 relative overflow-hidden">
+      <LanguageSwitcher className="absolute top-6 right-6 z-20" />
       {/* Top Header with Language Switcher */}
       <div className="absolute top-0 right-0 z-20 p-6">
         <LanguageSwitcher />

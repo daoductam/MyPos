@@ -51,6 +51,10 @@ public class OrderServiceImpl implements OrderService {
             throw new BusinessException(ErrorCode.INVALID_REQUEST, "Order items cannot be empty");
         }
 
+        if (dto.getPaymentType() == null) {
+            throw new BusinessException(ErrorCode.INVALID_REQUEST, "Payment type is required");
+        }
+
         List<Long> productIds = dto.getItems().stream()
                 .map(com.tamdao.payload.dto.OrderItemDTO::getProductId)
                 .collect(Collectors.toList());
@@ -81,10 +85,15 @@ public class OrderServiceImpl implements OrderService {
                 .cashier(cashier)
                 .customer(customer)
                 .paymentType(dto.getPaymentType())
+                .status(OrderStatus.COMPLETED)
                 .build();
 
         List<OrderItem> orderItems = new java.util.ArrayList<>();
         for (com.tamdao.payload.dto.OrderItemDTO itemDto : dto.getItems()) {
+            if (itemDto.getQuantity() == null || itemDto.getQuantity() <= 0) {
+                throw new BusinessException(ErrorCode.INVALID_REQUEST, "Order item quantity must be greater than zero");
+            }
+
             Product product = productMap.get(itemDto.getProductId());
             if (product == null) {
                 throw new BusinessException(ErrorCode.PRODUCT_NOT_FOUND, "Product not found with ID: " + itemDto.getProductId());
@@ -106,15 +115,30 @@ public class OrderServiceImpl implements OrderService {
             OrderItem orderItem = OrderItem.builder()
                     .product(product)
                     .quantity(itemDto.getQuantity())
-                    .price(product.getSellingPrice() * itemDto.getQuantity())
+                    .price(product.getSellingPrice())
                     .order(order)
                     .build();
             orderItems.add(orderItem);
         }
 
-        double subtotal = orderItems.stream().mapToDouble(OrderItem::getPrice).sum();
-        double total = subtotal * (1 + VAT_RATE);
+        double subtotal = orderItems.stream()
+                .mapToDouble(item -> item.getPrice() * item.getQuantity())
+                .sum();
+        double tax = subtotal * VAT_RATE;
+        double discount = dto.getDiscountAmount() == null ? 0d : dto.getDiscountAmount();
+        if (!Double.isFinite(discount) || discount < 0d || discount > subtotal + tax) {
+            throw new BusinessException(ErrorCode.INVALID_REQUEST, "Discount amount is invalid");
+        }
+
+        double total = subtotal + tax - discount;
+        if (dto.getTotalAmount() != null
+                && (!Double.isFinite(dto.getTotalAmount())
+                || Math.abs(dto.getTotalAmount() - total) > 0.01d)) {
+            throw new BusinessException(ErrorCode.INVALID_REQUEST, "Order total does not match the item prices");
+        }
         order.setTotalAmount(total);
+        order.setTaxAmount(tax);
+        order.setDiscountAmount(discount);
         order.setItems(orderItems);
 
         return OrderMapper.toDto(orderRepository.save(order));

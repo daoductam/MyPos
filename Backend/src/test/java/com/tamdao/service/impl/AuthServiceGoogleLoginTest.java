@@ -51,6 +51,8 @@ class AuthServiceGoogleLoginTest {
     private RedisTokenService redisTokenService;
     @Mock
     private GoogleIdentityVerifier googleIdentityVerifier;
+    @Mock
+    private com.tamdao.service.AuthorizationMutationService authorizationMutationService;
 
     private AuthServiceImpl authService;
 
@@ -64,7 +66,8 @@ class AuthServiceGoogleLoginTest {
                 passwordResetTokenRepository,
                 emailService,
                 redisTokenService,
-                googleIdentityVerifier
+                googleIdentityVerifier,
+                authorizationMutationService
         );
     }
 

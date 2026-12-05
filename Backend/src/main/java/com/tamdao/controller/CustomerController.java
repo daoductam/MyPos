@@ -1,6 +1,9 @@
 package com.tamdao.controller;
 
+import com.tamdao.mapper.CustomerMapper;
 import com.tamdao.modal.Customer;
+import com.tamdao.payload.dto.CustomerDTO;
+import jakarta.validation.Valid;
 import com.tamdao.service.CustomerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -17,23 +20,33 @@ public class CustomerController {
     private final CustomerService customerService;
 
     @PostMapping
-    @PreAuthorize("hasAuthority('ROLE_BRANCH_CASHIER')")
-    public ResponseEntity<Customer> create(
-            @RequestBody Customer customer) {
-        return ResponseEntity.ok(customerService.createCustomer(customer));
+    @PreAuthorize("@authorizationGuard.hasCurrentUserStorePermission(authentication, 'customer.write') or @authorizationGuard.hasCurrentUserBranchPermission(authentication, 'customer.write')")
+    public ResponseEntity<CustomerDTO> create(
+            @Valid @RequestBody CustomerDTO customer) {
+        Customer entity = new Customer();
+        entity.setFullName(customer.getFullName());
+        entity.setEmail(customer.getEmail());
+        entity.setPhone(customer.getPhone());
+        entity.setLoyaltyPoints(customer.getLoyaltyPoints());
+        return ResponseEntity.ok(CustomerMapper.toDto(customerService.createCustomer(entity)));
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority('ROLE_BRANCH_CASHIER', 'ROLE_BRANCH_MANAGER', 'ROLE_BRANCH_ADMIN', 'ROLE_STORE_MANAGER', 'ROLE_STORE_ADMIN')")
-    public ResponseEntity<Customer> update(
+    @PreAuthorize("@authorizationGuard.hasCustomerPermission(authentication, 'customer.write', #id)")
+    public ResponseEntity<CustomerDTO> update(
             @PathVariable Long id,
-            @RequestBody Customer customer
+            @Valid @RequestBody CustomerDTO customer
     ) {
-        return ResponseEntity.ok(customerService.updateCustomer(id, customer));
+        Customer entity = new Customer();
+        entity.setFullName(customer.getFullName());
+        entity.setEmail(customer.getEmail());
+        entity.setPhone(customer.getPhone());
+        entity.setLoyaltyPoints(customer.getLoyaltyPoints());
+        return ResponseEntity.ok(CustomerMapper.toDto(customerService.updateCustomer(id, entity)));
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority('ROLE_BRANCH_ADMIN', 'ROLE_STORE_ADMIN')")
+    @PreAuthorize("@authorizationGuard.hasCustomerPermission(authentication, 'customer.delete', #id)")
     public ResponseEntity<String> delete(
             @PathVariable Long id
     ) {
@@ -42,17 +55,17 @@ public class CustomerController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority('ROLE_BRANCH_CASHIER', 'ROLE_BRANCH_MANAGER', 'ROLE_BRANCH_ADMIN', 'ROLE_STORE_MANAGER', 'ROLE_STORE_ADMIN')")
-    public ResponseEntity<Customer> getById(
+    @PreAuthorize("@authorizationGuard.hasCustomerPermission(authentication, 'customer.read', #id)")
+    public ResponseEntity<CustomerDTO> getById(
             @PathVariable Long id
     ) {
-        return ResponseEntity.ok(customerService.getCustomerById(id));
+        return ResponseEntity.ok(CustomerMapper.toDto(customerService.getCustomerById(id)));
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyAuthority('ROLE_BRANCH_CASHIER', 'ROLE_BRANCH_MANAGER', 'ROLE_BRANCH_ADMIN', 'ROLE_STORE_MANAGER', 'ROLE_STORE_ADMIN')")
-    public ResponseEntity<List<Customer>> getAll() {
-        return ResponseEntity.ok(customerService.getAllCustomers());
+    @PreAuthorize("@authorizationGuard.hasCurrentUserStorePermission(authentication, 'customer.read') or @authorizationGuard.hasCurrentUserBranchPermission(authentication, 'customer.read')")
+    public ResponseEntity<List<CustomerDTO>> getAll() {
+        return ResponseEntity.ok(CustomerMapper.toDtoList(customerService.getAllCustomers()));
     }
 
     @GetMapping("/branch/{branchId}")
@@ -62,13 +75,13 @@ public class CustomerController {
     }
 
     @GetMapping("/trash")
-    @PreAuthorize("hasAnyAuthority('ROLE_STORE_ADMIN', 'ROLE_STORE_MANAGER')")
-    public ResponseEntity<List<Customer>> getDeletedCustomers() {
-        return ResponseEntity.ok(customerService.getDeletedCustomers());
+    @PreAuthorize("@authorizationGuard.hasCurrentUserStorePermission(authentication, 'customer.read') or @authorizationGuard.hasCurrentUserBranchPermission(authentication, 'customer.read')")
+    public ResponseEntity<List<CustomerDTO>> getDeletedCustomers() {
+        return ResponseEntity.ok(CustomerMapper.toDtoList(customerService.getDeletedCustomers()));
     }
 
     @PatchMapping("/restore/{id}")
-    @PreAuthorize("hasAnyAuthority('ROLE_STORE_ADMIN', 'ROLE_STORE_MANAGER')")
+    @PreAuthorize("@authorizationGuard.hasCustomerPermission(authentication, 'customer.restore', #id)")
     public ResponseEntity<Void> restoreCustomer(@PathVariable Long id) {
         customerService.restoreCustomer(id);
         return ResponseEntity.ok().build();
